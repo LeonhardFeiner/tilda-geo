@@ -39,6 +39,43 @@ describe('viewer smoke test (page from source, jsdom)', () => {
   )
 
   test(
+    'the direction setting is on by default, changes the value when switched off, and goes into the link',
+    async () => {
+      page = await bootViewer()
+      const p = page
+      const toggle = p.q<HTMLInputElement>('#likely-direction-toggle')
+      expect(toggle.checked).toBe(true)
+      expect(p.q('#counting-state-label').textContent).toBe('Standard')
+      const national = () => p.q('#national-context').textContent ?? ''
+      const before = national()
+      toggle.checked = false
+      toggle.dispatchEvent(new p.window.Event('change', { bubbles: true }))
+      await p.waitFor(() => national() !== before, 'the national value as tagged')
+      expect(p.q('#counting-state-label').textContent).toBe('Eigene Zählung')
+      await p.waitFor(
+        () => p.window.location.search.includes('richtung=eingetragen'),
+        'richtung=eingetragen in the address',
+      )
+      expect(p.errors).toEqual([])
+    },
+    TIMEOUT,
+  )
+
+  test(
+    'a link with richtung=eingetragen opens with the setting off',
+    async () => {
+      page = await bootViewer('?richtung=eingetragen')
+      const p = page
+      await p.waitFor(
+        () => !p.q<HTMLInputElement>('#likely-direction-toggle').checked,
+        'the setting off',
+      )
+      expect(p.errors).toEqual([])
+    },
+    TIMEOUT,
+  )
+
+  test(
     'the landing page draws from stats-core alone and loads the Gemeinden right after',
     async () => {
       page = await bootViewer()
@@ -892,6 +929,34 @@ describe('viewer smoke test (page from source, jsdom)', () => {
   )
 
   test(
+    'below 1200 px a desktop shows the region card at the top of the panel, not floating',
+    async () => {
+      page = await bootViewer(IN_LANDKREIS, { narrowDesktop: true })
+      const p = page
+      await p.waitFor(() => !p.q('#region-detail').hidden, 'the region card')
+      const doc = p.window.document
+      expect(doc.body.dataset.sheet).toBeUndefined()
+      expect(p.q('#region-detail').parentElement?.id).toBe('region-detail-mount')
+      expect(p.q('#region-detail-close').getAttribute('aria-label')).toBe('Zurück zur Karte')
+      expect(p.q<HTMLDetailsElement>('#panel-main').open).toBe(true)
+      // Closing puts the card back in its floating home spot.
+      p.q<HTMLButtonElement>('#region-detail-close').click()
+      await p.waitFor(() => p.q('#region-detail').hidden === true, 'the card to close')
+      expect(p.q('#region-detail').parentElement?.id).not.toBe('region-detail-mount')
+      expect(p.errors).toEqual([])
+      p.close()
+      // A wide desktop keeps the floating card.
+      page = await bootViewer(IN_LANDKREIS)
+      const q = page
+      await q.waitFor(() => !q.q('#region-detail').hidden, 'the region card')
+      expect(q.q('#region-detail').parentElement?.id).not.toBe('region-detail-mount')
+      expect(q.q('#region-detail-close').getAttribute('aria-label')).toBe('Schließen')
+      expect(q.errors).toEqual([])
+    },
+    TIMEOUT,
+  )
+
+  test(
     'a Gemeinde in a Landkreis with a routing graph links to the detour map; others do not',
     async () => {
       page = await bootViewer(IN_LANDKREIS)
@@ -980,6 +1045,19 @@ describe('viewer smoke test (page from source, jsdom)', () => {
       await p.waitFor(() => doc.body.dataset.regionDetail === '1', 'the region card')
       expect(p.q('#region-detail-title').textContent).toBe('Schweitenkirchen')
       expect(doc.activeElement).not.toBe(doc.body)
+      expect(p.errors).toEqual([])
+    },
+    TIMEOUT,
+  )
+
+  test(
+    'a basemap tile that never arrives does not keep the regions off the map',
+    async () => {
+      page = await bootViewer('', { stalledBasemap: true })
+      const p = page
+      const map = p.window.__map as unknown as { getSource: (id: string) => unknown }
+      await p.waitFor(() => Boolean(map.getSource('regions')), 'the regions on the map', 8000)
+      expect(p.cameraCalls().some((c) => c.startsWith('fitBounds'))).toBe(true)
       expect(p.errors).toEqual([])
     },
     TIMEOUT,

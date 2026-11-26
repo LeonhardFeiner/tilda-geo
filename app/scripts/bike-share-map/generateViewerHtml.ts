@@ -26,7 +26,7 @@ import {
   VIEWER_FILES,
 } from './constants'
 import { siteIconHeadLinks, siteLogoInlineSvg } from './siteIcon'
-import { COUNTING_VERSION } from './snapshotHistory'
+import { DISPLAY_COUNTING_VERSION } from './snapshotHistory'
 import {
   BIKELANE_CLASS_LABELS,
   BIKELANE_CLASS_ORDER,
@@ -51,6 +51,48 @@ const DESKTOP_MEDIA =
   '(min-width: 1025px) and (min-height: 501px), ' +
   '(min-width: 769px) and (min-height: 501px) and (pointer: fine), ' +
   '(min-width: 769px) and (min-height: 501px) and (pointer: none)'
+// Desktop layout below 1200 px (a laptop or projector at 1024x768): the 400 px panel and the
+// 460 px region card side by side leave almost no map, so the card moves into the top of the
+// panel, as in the phone sheet. Each DESKTOP_MEDIA clause with the width cap added.
+const MERGED_PANEL_MAX_WIDTH = 1199
+const MERGED_PANEL_MEDIA = DESKTOP_MEDIA.split(', ')
+  .map((clause) => `${clause} and (max-width: ${MERGED_PANEL_MAX_WIDTH}px)`)
+  .join(', ')
+// The region card as a block at the top of the panel (#region-detail-mount): the phone sheet
+// and the merged desktop panel share these rules.
+const REGION_DETAIL_IN_PANEL_CSS = `
+      #region-detail-mount:empty { display: none; }
+      /* A selected region owns the top of the panel; the intro line would only push it down. */
+      body[data-region-detail] .site-tagline { display: none; }
+      #region-detail-mount .region-detail {
+        position: static; z-index: auto;
+        width: auto; min-width: 0; max-width: none; max-height: none;
+        border: none; border-radius: 0;
+        border-bottom: 1px solid #e2e2e2;
+        box-shadow: none; overflow: visible;
+        margin: 0 0 10px; padding: 0 0 12px;
+        background: transparent;
+      }
+      /* The floating card's absolute "×" has no anchor here — replace it with a
+         full-width "back to map" bar at the very top of the card. */
+      #region-detail-mount .region-detail-close {
+        position: static;
+        display: flex; align-items: center;
+        width: calc(100% + 28px); margin: 0 -14px 10px; padding: 12px 14px; text-align: left;
+        border: none; border-bottom: 1px solid #d6e4f5;
+        background: #eef4fc; color: #1565c0;
+        font-size: 0; cursor: pointer;
+      }
+      #region-detail-mount .region-detail-close::before {
+        content: '‹ Zurück zur Karte';
+        font-size: 0.8125rem; font-weight: 600;
+      }
+      /* The floating card enlarges the "×" with an absolutely positioned ::after. The bar
+         above is static, so that ::after would be placed against the panel itself and lie
+         invisibly over the whole card — every tap in it ("Gemeinden anzeigen", neighbours,
+         …) then closed the card instead. The bar is already finger-sized; drop it. */
+      #region-detail-mount .region-detail-close::after { content: none; }
+      #region-detail-mount .region-detail-header { padding-right: 0; }`
 
 /** The context datasets the page loads by region id (gemeinde-*.json). */
 const CONTEXT_DATASET_KEYS = [
@@ -397,38 +439,7 @@ export function generateViewerHtml(
 
       /* On mobile a selected region is moved into the top of the sheet (placeRegionDetail),
          so render it as an inline block instead of the floating card. */
-      #region-detail-mount:empty { display: none; }
-      /* A selected region owns the top of the sheet; the intro line would only push it down. */
-      body[data-region-detail] .site-tagline { display: none; }
-      #region-detail-mount .region-detail {
-        position: static; z-index: auto;
-        width: auto; max-width: none; max-height: none;
-        border: none; border-radius: 0;
-        border-bottom: 1px solid #e2e2e2;
-        box-shadow: none; overflow: visible;
-        margin: 0 0 10px; padding: 0 0 12px;
-        background: transparent;
-      }
-      /* The floating card's absolute "×" has no anchor here — replace it with a
-         full-width "back to map" bar at the very top of the card. */
-      #region-detail-mount .region-detail-close {
-        position: static;
-        display: flex; align-items: center;
-        width: calc(100% + 28px); margin: 0 -14px 10px; padding: 12px 14px; text-align: left;
-        border: none; border-bottom: 1px solid #d6e4f5;
-        background: #eef4fc; color: #1565c0;
-        font-size: 0; cursor: pointer;
-      }
-      #region-detail-mount .region-detail-close::before {
-        content: '‹ Zurück zur Karte';
-        font-size: 0.8125rem; font-weight: 600;
-      }
-      /* The floating card enlarges the "×" with an absolutely positioned ::after. The bar
-         above is static, so that ::after would be placed against the sheet itself and lie
-         invisibly over the whole card — every tap in it ("Gemeinden anzeigen", neighbours,
-         …) then closed the card instead. The bar is already finger-sized; drop it. */
-      #region-detail-mount .region-detail-close::after { content: none; }
-      #region-detail-mount .region-detail-header { padding-right: 0; }
+${REGION_DETAIL_IN_PANEL_CSS}
 
       /* Share button, top-left over the map: a round twin of the search pill beside it. */
       #share-fab {
@@ -798,6 +809,12 @@ export function generateViewerHtml(
         min-width: 340px;
         max-height: calc(100vh - 110px);
       }
+    }
+    /* Below 1200 px the card moves into the top of the left panel (placeRegionDetail). */
+    @media ${MERGED_PANEL_MEDIA} {
+${REGION_DETAIL_IN_PANEL_CSS}
+      /* No card at the bottom right any more: the map controls stay in the corner. */
+      html body[data-region-detail] .maplibregl-ctrl-bottom-right { margin-right: 0; }
     }
     .region-detail-header {
       display: flex; align-items: flex-start; gap: 8px;
@@ -1802,7 +1819,7 @@ export function generateViewerHtml(
       <div class="settings-group" id="count-classes-details">
         <h2 class="settings-heading">Was zählt als Radinfrastruktur?</h2>
         <p class="counting-state">
-          <span id="counting-state-label">Radinfra.de-Standard</span>
+          <span id="counting-state-label">Standard</span>
           <button type="button" id="counting-reset" hidden>Zurücksetzen</button>
         </p>
         <p class="hint">Welche Klassen in den Wert „km Radinfra je 100 km Straße“ einfließen. Haken setzen oder entfernen:</p>
@@ -1813,6 +1830,13 @@ export function generateViewerHtml(
         <div class="counting-group" id="bikelane-class-group">
           <p class="counting-group-heading">Radinfrastruktur <span class="counting-count" id="bikelane-class-count"></span></p>
           <div class="class-filters" id="bikelane-class-filters"></div>
+        </div>
+        <div class="counting-group" id="direction-group">
+          <p class="counting-group-heading">Fahrtrichtung</p>
+          <div class="class-filters">
+            <label><input type="checkbox" id="likely-direction-toggle" checked> Radwege ohne Richtungsangabe außerorts und abseits von Straßen in beide Richtungen zählen</label>
+          </div>
+          <p class="hint">Ein Radweg für beide Richtungen zählt doppelt. In OpenStreetMap fehlt die Richtung oft, dann zählt er nur einfach. Außerorts und abseits von Straßen sind aber 9 von 10 Radwegen mit Richtungsangabe zweirichtig (Bayern). <a href="./methodik.html#fahrtrichtung">Mehr dazu</a></p>
         </div>
       </div>
       <div class="settings-group" id="color-options-details">
@@ -1918,7 +1942,7 @@ export function generateViewerHtml(
           <span class="choropleth-legend-title" id="choropleth-legend-title">Flächenfarbe (km Radinfra je 100 km Straße)</span>
           <p class="metric-definition" id="metric-definition">
             Länge der Radinfrastruktur ÷ Länge aller Straßen (km),
-            <span id="metric-definition-counting">nach Radinfra.de-Standard</span>.
+            <span id="metric-definition-counting">nach Standard-Zählung</span>.
             <a href="./methodik.html">So wird gezählt</a>
           </p>
           <div class="legend-bar" id="legend-bar" role="img" aria-labelledby="legend-sr"></div>
@@ -2007,7 +2031,7 @@ export function generateViewerHtml(
     </div>
     <p class="footer">
       ${dataDateLabel ? `OSM-Daten vom ${dataDateLabel} · ` : ''}Erstellt am ${generatedDateLabel} ·
-      <a href="./methodik.html#version" title="Zählversion – so lassen sich Zahlen zitieren">Zählversion ${COUNTING_VERSION}</a> ·
+      <a href="./methodik.html#version" title="Zählversion – so lassen sich Zahlen zitieren">Zählversion ${DISPLAY_COUNTING_VERSION}</a> ·
       <a href="./methodik.html">Methodik &amp; Datenquellen</a> ·
       <a href="./impressum.html">Impressum &amp; Datenschutz</a> ·
       Daten: © <a href="https://www.openstreetmap.org/copyright?locale=de" target="_blank" rel="noopener noreferrer">OpenStreetMap-Mitwirkende</a>
@@ -2757,6 +2781,15 @@ export function generateViewerHtml(
     const panelMain = document.getElementById('panel-main');
     const panelSummaryPreview = document.getElementById('panel-summary-preview');
     const panelMobileMq = window.matchMedia('${PHONE_MEDIA}');
+    const mergedPanelMq = window.matchMedia('${MERGED_PANEL_MEDIA}');
+    /** Desktop below 1200 px: the region card sits at the top of the left panel. */
+    function panelMergesCard() {
+      return (
+        mergedPanelMq.matches &&
+        !(typeof sheetEnabled === 'function' && sheetEnabled()) &&
+        !document.body.classList.contains('ui-minimal')
+      );
+    }
     if (scaleCapPctInput) scaleCapPctInput.value = String(CONFIG.defaultColorCapPct);
     if (scaleCapEnabledCb) scaleCapEnabledCb.checked = CONFIG.defaultColorCapEnabled;
     if (scaleRobustEnabledCb) scaleRobustEnabledCb.checked = CONFIG.defaultRobustScaleEnabled;
@@ -2820,13 +2853,14 @@ export function generateViewerHtml(
     regionDetailEl.parentNode.insertBefore(regionDetailAnchor, regionDetailEl);
 
     /**
-     * On mobile the selected-region card lives at the top of the settings sheet so its
-     * street-type breakdown and the region ranking scroll together; on desktop it stays
-     * the floating bottom-right card.
+     * On mobile (and on desktop below 1200 px) the selected-region card lives at the top of the
+     * panel so its street-type breakdown and the region ranking scroll together; on a wide
+     * desktop it stays the floating bottom-right card.
      */
     function placeRegionDetail() {
       const inSheet =
-        typeof sheetEnabled === 'function' && sheetEnabled() && !regionDetailEl.hidden;
+        ((typeof sheetEnabled === 'function' && sheetEnabled()) || panelMergesCard()) &&
+        !regionDetailEl.hidden;
       if (inSheet) {
         if (regionDetailEl.parentNode !== regionDetailMount) regionDetailMount.appendChild(regionDetailEl);
       } else if (regionDetailEl.parentNode !== regionDetailAnchor.parentNode) {
@@ -2858,7 +2892,8 @@ export function generateViewerHtml(
         const el = document.querySelector('[data-bikelane-class="' + opt.id + '"]');
         bikelane[opt.id] = el ? el.checked : false;
       }
-      return { road, bikelane };
+      const likely = document.getElementById('likely-direction-toggle');
+      return { road, bikelane, likelyDirection: likely ? likely.checked : !!CONFIG.radinfraDefaultFilter.likelyDirection };
     }
 
     function applyLengthClassFilterToUi(filter) {
@@ -2870,6 +2905,8 @@ export function generateViewerHtml(
         const el = document.querySelector('[data-bikelane-class="' + opt.id + '"]');
         if (el) el.checked = !!filter.bikelane[opt.id];
       }
+      const likely = document.getElementById('likely-direction-toggle');
+      if (likely) likely.checked = !!filter.likelyDirection;
       syncCountingUi();
     }
 
@@ -2939,14 +2976,14 @@ export function generateViewerHtml(
       const resetBtn = document.getElementById('counting-reset');
       const legendLabel = document.getElementById('metric-definition-counting');
       if (stateLabel) {
-        stateLabel.textContent = isStandard ? 'Radinfra.de-Standard' : 'Eigene Zählung';
+        stateLabel.textContent = isStandard ? 'Standard' : 'Eigene Zählung';
         stateLabel.parentElement?.classList.toggle('counting-state--custom', !isStandard);
       }
       if (resetBtn) resetBtn.hidden = isStandard;
       if (legendLabel) {
         legendLabel.textContent = isStandard
-          ? 'nach Radinfra.de-Standard'
-          : 'nach eigener Zählung (weicht vom Radinfra.de-Standard ab)';
+          ? 'nach Standard-Zählung'
+          : 'nach eigener Zählung (weicht von der Standard-Zählung ab)';
       }
       for (const [kind, options] of [
         ['road', CONFIG.roadClassOptions],
@@ -2958,6 +2995,9 @@ export function generateViewerHtml(
         if (count) count.textContent = '(' + on + ' von ' + options.length + ')';
         document.getElementById(kind + '-class-group')?.classList.toggle('counting-group--changed', changed);
       }
+      document
+        .getElementById('direction-group')
+        ?.classList.toggle('counting-group--changed', !!filter.likelyDirection !== !!CONFIG.radinfraDefaultFilter.likelyDirection);
     }
 
     // ==== Counting filter (Zählung) ====
@@ -2986,6 +3026,11 @@ export function generateViewerHtml(
         label.append(input, document.createTextNode(' ' + opt.label));
         bikeRoot.appendChild(label);
       }
+      const likely = document.getElementById('likely-direction-toggle');
+      if (likely) {
+        likely.checked = !!CONFIG.radinfraDefaultFilter.likelyDirection;
+        likely.addEventListener('change', onLengthClassFilterChange);
+      }
       document.getElementById('counting-reset')?.addEventListener('click', applyRadinfraDefaultCounting);
     }
 
@@ -3003,6 +3048,8 @@ export function generateViewerHtml(
     let historyIndex = null;
     let historyLoad = null;
 
+    // The snapshots only know the lengths as tagged, so the direction setting doesn't matter here
+    // (the line says so when the assumption is on).
     function isDefaultCountingFilter() {
       const def = CONFIG.radinfraDefaultFilter;
       return (
@@ -3050,7 +3097,8 @@ export function generateViewerHtml(
             ' km je 100 km Straße)' +
             // a loss is mostly re-tagging, not demolition
             (km > 0 ? ' – neu erfasst oder gebaut' : ' – entfernt oder anders eingeordnet') +
-            ', laut OpenStreetMap.');
+            ', laut OpenStreetMap' +
+            (lengthClassFilter.likelyDirection ? ' (Richtungen wie eingetragen).' : '.'));
       regionDetailMeta.appendChild(line);
     }
 
@@ -3072,20 +3120,21 @@ export function generateViewerHtml(
         !lengthClassFilter.road.residential_like &&
         isStdBike;
 
+      const likelySuffix = lengthClassFilter.likelyDirection ? 'Likely' : '';
       if (isStdRoad && isStdBike) {
         lastActiveModelSettings = {
-          modelType: 'standard',
+          modelType: 'standard' + likelySuffix,
           dynamicBaselines: null,
-          rse: RankingDisplay.STRUCTURAL_MODEL_CONFIGS.standard.residualStdErrorPct,
+          rse: RankingDisplay.STRUCTURAL_MODEL_CONFIGS['standard' + likelySuffix].residualStdErrorPct,
         };
         return lastActiveModelSettings;
       }
 
       if (isPrimaryOnly) {
         lastActiveModelSettings = {
-          modelType: 'primary',
+          modelType: 'primary' + likelySuffix,
           dynamicBaselines: null,
-          rse: RankingDisplay.STRUCTURAL_MODEL_CONFIGS.primary.residualStdErrorPct,
+          rse: RankingDisplay.STRUCTURAL_MODEL_CONFIGS['primary' + likelySuffix].residualStdErrorPct,
         };
         return lastActiveModelSettings;
       }
@@ -3097,11 +3146,7 @@ export function generateViewerHtml(
       const de = allFeatures.find((f) => String(f.properties?.level ?? '') === '2');
       let nationalPct = RankingDisplay.STRUCTURAL_MODEL_CONFIGS.standard.baselinePct;
       if (de?.properties) {
-        const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(
-          de.properties.road_length,
-          de.properties.bikelane_length,
-          lengthClassFilter,
-        );
+        const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(de.properties.road_length, de.properties.bikelane_length, lengthClassFilter, de.properties.bikelane_length_likely);
         if (roadKm > 0) nationalPct = (bikeKm / roadKm) * 100;
       }
 
@@ -3110,11 +3155,11 @@ export function generateViewerHtml(
       const landBaselines = {};
 
       const chosenModelType =
-        !lengthClassFilter.road.residential_like &&
+        (!lengthClassFilter.road.residential_like &&
         !lengthClassFilter.road.secondary_like &&
         lengthClassFilter.road.primary_like
           ? 'primary'
-          : 'standard';
+          : 'standard') + likelySuffix;
 
       const baseCfg =
         RankingDisplay.STRUCTURAL_MODEL_CONFIGS?.[chosenModelType] ||
@@ -3198,11 +3243,7 @@ export function generateViewerHtml(
       for (const f of allFeatures) {
         const p = f.properties || {};
         if (!isModelGemeinde(p)) continue;
-        const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(
-          p.road_length,
-          p.bikelane_length,
-          lengthClassFilter,
-        );
+        const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(p.road_length, p.bikelane_length, lengthClassFilter, p.bikelane_length_likely);
         const m = gemeindeModelPrediction(p, roadKm, bikeKm);
         if (!m) continue;
         for (const id of modelAncestorIds(p)) {
@@ -3215,11 +3256,7 @@ export function generateViewerHtml(
         const level = String(regionIndex.byId.get(id)?.properties?.level ?? '');
         if (!RankingDisplay.isAggregatedModelLevel(level)) continue;
         const rp = regionIndex.byId.get(id)?.properties || {};
-        const own = TildaStats.computeFilteredLengths(
-          rp.road_length,
-          rp.bikelane_length,
-          lengthClassFilter,
-        );
+        const own = TildaStats.computeFilteredLengths(rp.road_length, rp.bikelane_length, lengthClassFilter, rp.bikelane_length_likely);
         const draft = RankingDisplay.aggregateStructuralPredictions(parts, Infinity, own);
         if (!draft) continue;
         if (!draftsByLevel.has(level)) draftsByLevel.set(level, []);
@@ -3252,11 +3289,7 @@ export function generateViewerHtml(
 
     function enrichFeature(f) {
       const p = f.properties || {};
-      const { roadKm: road, bikeKm: bike } = TildaStats.computeFilteredLengths(
-        p.road_length,
-        p.bikelane_length,
-        lengthClassFilter,
-      );
+      const { roadKm: road, bikeKm: bike } = TildaStats.computeFilteredLengths(p.road_length, p.bikelane_length, lengthClassFilter, p.bikelane_length_likely);
       const pct = road > 0 ? (bike / road) * 100 : null;
       const lowRoad = TildaStats.isLowRoadNetworkForScale(road);
 
@@ -3562,7 +3595,7 @@ export function generateViewerHtml(
       const roadKm = p.roadSumKm ?? 0;
       const bikeKm = p.bikelaneSumKm ?? 0;
       const roadSums = TildaStats.getRoadSums(lengthRecordForStats(p.road_length));
-      const bikeSums = TildaStats.getBikelaneSums(lengthRecordForStats(p.bikelane_length));
+      const bikeSums = TildaStats.getBikelaneSums(TildaStats.bikelaneLengthsFor(p.bikelane_length, p.bikelane_length_likely, lengthClassFilter));
       const row = {
         rank: rank ?? '',
         id: p.id ?? '',
@@ -3782,7 +3815,7 @@ export function generateViewerHtml(
         } else {
           metricDef.innerHTML =
             'Länge der Radinfrastruktur ÷ Länge aller Straßen (km), ' +
-            '<span id="metric-definition-counting">nach Radinfra.de-Standard</span>. ' +
+            '<span id="metric-definition-counting">nach Standard-Zählung</span>. ' +
             '<a href="./methodik.html">So wird gezählt</a>';
         }
       }
@@ -5670,10 +5703,10 @@ export function generateViewerHtml(
         const filter = readLengthClassFilterFromUi();
         const byClass = el('div', 'ps-columns');
         appendLengthRows(byClass, 'Straßen nach Klasse', TildaStats.listFilteredRoadClassLengths(p.road_length, filter), null, overlayRoadColorInput.value);
-        appendLengthRows(byClass, 'Radinfrastruktur nach Klasse', TildaStats.listFilteredBikelaneClassLengths(p.bikelane_length, filter), null, overlayBikelaneColorInput.value);
+        appendLengthRows(byClass, 'Radinfrastruktur nach Klasse', TildaStats.listFilteredBikelaneClassLengths(p.bikelane_length, filter, p.bikelane_length_likely), null, overlayBikelaneColorInput.value);
         const byType = el('div', 'ps-columns');
         appendLengthRows(byType, 'Straßen nach Typ', TildaStats.listFilteredHighwayTagLengths(p.road_length, filter), null, overlayRoadColorInput.value);
-        appendLengthRows(byType, 'Radinfrastruktur nach Typ', TildaStats.listFilteredBikelaneTagLengths(p.bikelane_length, filter), null, overlayBikelaneColorInput.value);
+        appendLengthRows(byType, 'Radinfrastruktur nach Typ', TildaStats.listFilteredBikelaneTagLengths(p.bikelane_length, filter, p.bikelane_length_likely), null, overlayBikelaneColorInput.value);
         section('Längen', byClass, byType);
 
         // One small scatter per context metric, same comparison group as the card.
@@ -5701,7 +5734,7 @@ export function generateViewerHtml(
           'p',
           'ps-foot',
           'Kennzahl: Länge der Radinfrastruktur ÷ Länge aller Straßen (km), ' +
-            (document.getElementById('metric-definition-counting')?.textContent || 'nach Radinfra.de-Standard') +
+            (document.getElementById('metric-definition-counting')?.textContent || 'nach Standard-Zählung') +
             '. Daten: OpenStreetMap-Mitwirkende (ODbL), Stand ${dataDateLabel || generatedDateLabel}. ' +
             'Unvollständige OpenStreetMap-Daten können Werte verfälschen. Methodik und Ansicht online: ',
         );
@@ -6110,11 +6143,7 @@ export function generateViewerHtml(
       regionDetailModelGap.replaceChildren();
       ensureModelIndexes();
       const filter = readLengthClassFilterFromUi();
-      const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(
-        p.road_length,
-        p.bikelane_length,
-        filter,
-      );
+      const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(p.road_length, p.bikelane_length, filter, p.bikelane_length_likely);
       let m = modelPredictionFor(p, roadKm, bikeKm);
       if (!m) {
         regionDetailModelGap.hidden = true;
@@ -7370,11 +7399,7 @@ export function generateViewerHtml(
       for (const e of contextFullReference(metric, level, scope)) {
         const props = regionIndex?.byId.get(e.id)?.properties;
         if (!props) continue;
-        const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(
-          props.road_length,
-          props.bikelane_length,
-          lengthClassFilter,
-        );
+        const { roadKm, bikeKm } = TildaStats.computeFilteredLengths(props.road_length, props.bikelane_length, lengthClassFilter, props.bikelane_length_likely);
         // Same rule as the colour scale: a few km of road give meaningless shares (often >100 %).
         if (TildaStats.isLowRoadNetworkForScale(roadKm)) continue;
         entries.push({ ...e, bikeSharePct: (bikeKm / roadKm) * 100 });
@@ -7680,8 +7705,8 @@ export function generateViewerHtml(
         regionDetailBody,
         detailed ? 'Radinfrastruktur nach Typ' : 'Radinfrastruktur nach Klasse',
         detailed
-          ? TildaStats.listFilteredBikelaneTagLengths(p.bikelane_length, filter)
-          : TildaStats.listFilteredBikelaneClassLengths(p.bikelane_length, filter),
+          ? TildaStats.listFilteredBikelaneTagLengths(p.bikelane_length, filter, p.bikelane_length_likely)
+          : TildaStats.listFilteredBikelaneClassLengths(p.bikelane_length, filter, p.bikelane_length_likely),
         detailed ? 'bikelane-tag' : 'bikelane-class',
         overlayBikelaneColorInput.value,
       );
@@ -7788,6 +7813,13 @@ export function generateViewerHtml(
         // On a new selection show the card from its top (region name first), not wherever
         // scrollIntoView lands a tall card — but don't yank the user back up on a mere refresh.
         if (freshSelection && panelMain) panelMain.scrollTop = 0;
+      } else if (freshSelection && panelMergesCard()) {
+        // The card is the top of the panel: open the panel and show the card from its top.
+        if (panelMain) {
+          if (!panelMain.open) panelMain.open = true;
+          panelMain.scrollTop = 0;
+        }
+        syncMapViewport(true);
       } else if (freshSelection) {
         regionDetailEl.scrollIntoView?.({ block: 'nearest' });
         // The card now covers the right of the map: pad for it and keep the region visible.
@@ -7818,7 +7850,9 @@ export function generateViewerHtml(
       // Desktop: a region picked on the map or in the search may be far down the list; bring
       // its row into view ('nearest' leaves an already visible row, e.g. the one clicked, alone).
       // Not on the phone, where the card sits at the top of the same scrolling sheet.
-      syncRankingRowHighlights({ scrollIntoView: Boolean(id) && !sheetEnabled() });
+      syncRankingRowHighlights({
+        scrollIntoView: Boolean(id) && !sheetEnabled() && !panelMergesCard(),
+      });
       updatePanelSummaryPreview();
       syncExportDialogState();
       // A selection is a step the Back button should be able to undo.
@@ -7863,6 +7897,11 @@ export function generateViewerHtml(
       const leftPanel = document.getElementById('panel-main');
       const isPanelOpen = Boolean(leftPanel && leftPanel.open);
       const isDetailOpen = Boolean(document.body.dataset.regionDetail);
+      if (panelMergesCard()) {
+        // One panel on the left holds the card too; reserve what it really covers.
+        const panelRight = isPanelOpen ? leftPanel.getBoundingClientRect().right : 0;
+        return { top: 32, right: 24, bottom: 32, left: panelRight > 0 ? Math.round(panelRight) + 16 : 24 };
+      }
       const left = isPanelOpen ? Math.min(416, Math.round(window.innerWidth * 0.35)) : 24;
       const right = isDetailOpen ? Math.min(480, Math.round(window.innerWidth * 0.35)) : 24;
       return { top: 32, right, bottom: 32, left };
@@ -8583,6 +8622,16 @@ export function generateViewerHtml(
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+    }
+
+    // Adding sources and layers needs only the style document (MapLibre's 'style.load').
+    // isStyleLoaded() and 'load' also wait for every basemap tile and icon, and MapLibre has no
+    // timeout: one stalled tile on a bad connection kept the regions off the map for good
+    // (the menu worked, the map stayed empty). Stand-in maps (no WebGL, tests) have no style
+    // object (their catch-all proxies hand back a function).
+    function mapStyleReady() {
+      const style = map.style;
+      return style && typeof style === 'object' ? Boolean(style._loaded) : map.isStyleLoaded();
     }
 
     function raceTimeout(promise, ms) {
@@ -9386,6 +9435,12 @@ export function generateViewerHtml(
       });
 
       panelMobileMq.addEventListener('change', applyPanelViewportMode);
+      // Crossing 1200 px moves the card between the panel and the bottom-right corner.
+      mergedPanelMq.addEventListener('change', () => {
+        placeRegionDetail();
+        notifyMapResize();
+        syncMapViewport(false);
+      });
       // Turning the phone moves the open sheet between the bottom and the left side.
       shortLandscapeMq.addEventListener('change', () => {
         notifyMapResize();
@@ -9561,7 +9616,7 @@ export function generateViewerHtml(
       for (const opt of CONFIG.bikelaneClassOptions) {
         if (!!a.bikelane[opt.id] !== !!b.bikelane[opt.id]) return false;
       }
-      return true;
+      return !!a.likelyDirection === !!b.likelyDirection;
     }
 
     function enabledClassIds(filter, kind) {
@@ -9572,8 +9627,11 @@ export function generateViewerHtml(
     function applyLengthClassFilterFromUrl(params) {
       const roadParam = params.get('roadClasses');
       const bikeParam = params.get('bikelaneClasses');
-      if (roadParam == null && bikeParam == null) return false;
+      const directionParam = params.get('richtung');
+      if (roadParam == null && bikeParam == null && directionParam == null) return false;
       const filter = structuredClone(CONFIG.radinfraDefaultFilter);
+      if (directionParam === 'eingetragen') filter.likelyDirection = false;
+      else if (directionParam === 'wahrscheinlich') filter.likelyDirection = true;
       if (roadParam != null) {
         const enabled = new Set(roadParam.split(',').map((s) => s.trim()).filter(Boolean));
         for (const opt of CONFIG.roadClassOptions) {
@@ -9640,7 +9698,13 @@ export function generateViewerHtml(
           roadMinZoomFull: CONFIG.defaultOverlayMinZoom.roadFull,
         },
       );
-      if (!lengthClassFiltersEqual(filter, CONFIG.radinfraDefaultFilter)) {
+      if (!!filter.likelyDirection !== !!CONFIG.radinfraDefaultFilter.likelyDirection) {
+        params.set('richtung', filter.likelyDirection ? 'wahrscheinlich' : 'eingetragen');
+      } else {
+        params.delete('richtung');
+      }
+      const classesOnly = { ...filter, likelyDirection: CONFIG.radinfraDefaultFilter.likelyDirection };
+      if (!lengthClassFiltersEqual(classesOnly, CONFIG.radinfraDefaultFilter)) {
         const roads = enabledClassIds(filter, 'road');
         const bikes = enabledClassIds(filter, 'bikelane');
         if (roads.length) params.set('roadClasses', roads.join(','));
@@ -10771,12 +10835,8 @@ export function generateViewerHtml(
       // throw here skips bindRegionMapInteraction() right after it — permanently, since nothing
       // retries it — leaving the map with no click handler until an unrelated view change calls
       // us again once the style has since loaded. Defer instead of crashing.
-      if (
-        !map.getSource('regions') &&
-        typeof map.isStyleLoaded === 'function' &&
-        !map.isStyleLoaded()
-      ) {
-        map.once('idle', () => addRegionLayers(geojson, minPct, maxPct, labelMinZoom));
+      if (!map.getSource('regions') && !mapStyleReady()) {
+        map.once('style.load', () => addRegionLayers(geojson, minPct, maxPct, labelMinZoom));
         return;
       }
       lastPctRange = { min: minPct, max: maxPct, scaleCapped: false, dataMax: maxPct };
@@ -10984,25 +11044,25 @@ export function generateViewerHtml(
           fitMapToCurrentView();
         }
       };
-      if (map.isStyleLoaded()) {
+      if (mapStyleReady()) {
         run();
         return;
       }
-      // The style is still loading: draw on 'load', or after 2.5 s regardless (a basemap that
-      // never answers must not block the regions). Exactly once — the timer used to fire again
-      // after a normal 'load' and re-fit the camera, undoing what the visitor had done meanwhile.
+      // The style is still loading: draw on 'style.load', or after 2.5 s regardless. Exactly
+      // once — the timer used to fire again after a normal load and re-fit the camera, undoing
+      // what the visitor had done meanwhile.
       await new Promise((resolve) => {
         let settled = false;
         const finish = () => {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
-          map.off('load', finish);
+          map.off('style.load', finish);
           map.off('error', finish);
           run();
           resolve();
         };
-        map.once('load', finish);
+        map.once('style.load', finish);
         map.once('error', finish);
         const timer = setTimeout(finish, 2500);
       });
@@ -11015,11 +11075,15 @@ export function generateViewerHtml(
       const bearing = map.getBearing();
       const pitch = map.getPitch();
       map.setStyle(CONFIG.basemapStyles[id]);
-      map.once('idle', () => {
+      // setStyle diffs in place when it can (the style is ready at once) and otherwise builds a
+      // new style ('style.load'). Waiting for 'idle' instead meant waiting for every tile.
+      const restore = () => {
         map.jumpTo({ center, zoom, bearing, pitch });
         overlaysBound = false;
         void applyCurrentView({ keepCamera: true });
-      });
+      };
+      if (mapStyleReady()) setTimeout(restore, 0);
+      else map.once('style.load', restore);
       const meta = CONFIG.basemapOptions.find((b) => b.id === id);
       basemapHint.textContent = meta?.description || '';
     }
