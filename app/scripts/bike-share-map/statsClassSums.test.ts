@@ -235,7 +235,9 @@ describe('directionUncertainty (bikelane_length_implicit)', () => {
   })
 
   it('is null without paths lacking a direction or without roads', () => {
-    expect(directionUncertainty(road(100), tagged, null, likely, RADINFRA_DEFAULT_FILTER)).toBeNull()
+    expect(
+      directionUncertainty(road(100), tagged, null, likely, RADINFRA_DEFAULT_FILTER),
+    ).toBeNull()
     expect(directionUncertainty({}, tagged, implicit, likely, RADINFRA_DEFAULT_FILTER)).toBeNull()
   })
 })

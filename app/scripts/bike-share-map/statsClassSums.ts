@@ -406,7 +406,10 @@ export function directionUncertainty(
 ): DirectionUncertainty | null {
   if (!Object.keys(asLengthRecord(bikelane_length_implicit)).length) return null
   const on = { ...filter, likelyDirection: true }
-  const min = computeFilteredLengths(road_length, bikelane_length, { ...filter, likelyDirection: false })
+  const min = computeFilteredLengths(road_length, bikelane_length, {
+    ...filter,
+    likelyDirection: false,
+  })
   if (!(min.roadKm > 0)) return null
   const likely = computeFilteredLengths(road_length, bikelane_length, on, bikelane_length_likely)
   const max = computeFilteredLengths(road_length, bikelane_length, on, bikelane_length_implicit)

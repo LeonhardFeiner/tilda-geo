@@ -443,14 +443,19 @@ describe('viewer smoke test (page from source, jsdom)', () => {
     expect(direction()).toMatch(
       /^Ohne Richtungsangabe in OSM: [\d.,]+ km Radwege\. Davon [\d.,]+ km außerorts oder abseits von Straßen .*Gingen alle diese Wege nur in eine Richtung, wären es [\d,]+ km je 100 km Straße, in beide Richtungen [\d,]+\. Angezeigt: [\d,]+ \(außerorts sowie innerorts abseits/,
     )
-    const texts = (direction().match(/wären es ([\d,]+).*Richtungen ([\d,]+)\. Angezeigt: ([\d,]+)/) ?? []).slice(1)
+    const texts = (
+      direction().match(/wären es ([\d,]+).*Richtungen ([\d,]+)\. Angezeigt: ([\d,]+)/) ?? []
+    ).slice(1)
     const [low, high, shownOn] = texts.map((v) => Number(v.replace(',', '.')))
     expect(low).toBeLessThan(shownOn!)
     expect(shownOn).toBeLessThanOrEqual(high!)
     const likelyToggle = page.q('#likely-direction-toggle') as HTMLInputElement
     likelyToggle.checked = false
     likelyToggle.dispatchEvent(new window.Event('change'))
-    await page.waitFor(() => direction().includes('Einstellung „Fahrtrichtung“ aus'), 'the as-tagged wording')
+    await page.waitFor(
+      () => direction().includes('Einstellung „Fahrtrichtung“ aus'),
+      'the as-tagged wording',
+    )
     expect(direction()).toContain('Angezeigt: ' + texts[0] + ' (wie eingetragen')
 
     page.close()
