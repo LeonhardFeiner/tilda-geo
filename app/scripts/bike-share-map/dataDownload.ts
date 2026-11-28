@@ -111,7 +111,7 @@ export const DATA_DOWNLOAD_COLUMNS = {
   landkreis_id: 'OSM-Relation des Kreises',
   strassen_km: 'Straßennetz in km (Standard-Zählfilter)',
   radinfra_km:
-    'Radinfrastruktur in km (Standard-Zählfilter: Radwege ohne Richtungsangabe zählen außerorts und abseits von Straßen in beide Richtungen)',
+    'Radinfrastruktur in km (Standard-Zählfilter: Radwege ohne Richtungsangabe zählen außerorts sowie innerorts abseits von Straßen in beide Richtungen)',
   radinfra_anteil_pct:
     'km Radinfrastruktur je 100 km Straße (radinfra_km / strassen_km × 100). Kein Anteil der Straßen mit Radweg: beide Fahrtrichtungen und Wege abseits von Straßen zählen',
   radinfra_unklar_km: 'Davon „Klärung nötig“ (Radinfrastruktur ohne eindeutige Art), km',

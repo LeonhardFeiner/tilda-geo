@@ -9,6 +9,7 @@ import {
   bikelaneCategoryTags,
   bikelaneLengthsFor,
   computeFilteredLengths,
+  directionUncertainty,
   listFilteredBikelaneClassLengths,
   highwayClassDefinition,
   listFilteredBikelaneTagLengths,
@@ -207,5 +208,34 @@ describe('likely direction (bikelane_length_likely)', () => {
     expect(rows.reduce((t, r) => t + r.km, 0)).toBe(9)
     const tagRows = listFilteredBikelaneTagLengths(tagged, RADINFRA_DEFAULT_FILTER, likely)
     expect(tagRows.find((r) => r.key === 'footAndCyclewayShared_adjoining')?.km).toBe(7)
+  })
+})
+
+describe('directionUncertainty (bikelane_length_implicit)', () => {
+  // 4 km tagged shared path of which 3 km have no direction tag: 2 km away from roads / outside
+  // settlements (counted twice with the setting), 1 km inside beside a road.
+  const tagged = { footAndCyclewayShared_adjoining: 4, cyclewayOnHighway_advisory: 2 }
+  const implicit = { footAndCyclewayShared_adjoining: 3 }
+  const likely = { footAndCyclewayShared_adjoining: 2 }
+
+  it('splits the km and gives the value for one way, the setting and both ways', () => {
+    const d = directionUncertainty(road(100), tagged, implicit, likely, RADINFRA_DEFAULT_FILTER)
+    expect(d).toMatchObject({ implicitKm: 3, twoWayKm: 2, oneWayKm: 1 })
+    expect(d?.minPer100).toBeCloseTo(6)
+    expect(d?.likelyPer100).toBeCloseTo(8)
+    expect(d?.maxPer100).toBeCloseTo(9)
+  })
+
+  it('only counts the classes the filter counts', () => {
+    const filter = {
+      ...RADINFRA_DEFAULT_FILTER,
+      bikelane: { ...RADINFRA_DEFAULT_FILTER.bikelane, bike_next_to_foot_traffic: false },
+    }
+    expect(directionUncertainty(road(100), tagged, implicit, likely, filter)).toBeNull()
+  })
+
+  it('is null without paths lacking a direction or without roads', () => {
+    expect(directionUncertainty(road(100), tagged, null, likely, RADINFRA_DEFAULT_FILTER)).toBeNull()
+    expect(directionUncertainty({}, tagged, implicit, likely, RADINFRA_DEFAULT_FILTER)).toBeNull()
   })
 })

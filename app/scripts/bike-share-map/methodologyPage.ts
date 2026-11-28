@@ -95,7 +95,7 @@ export const COUNTING_VERSION_CHANGES: ReadonlyArray<{ version: string; text: st
   {
     version: 'richtung-2026-11',
     text:
-      'Radwege ohne Richtungsangabe zählen außerorts und abseits von Straßen in beide Richtungen ' +
+      'Radwege ohne Richtungsangabe zählen außerorts sowie innerorts abseits von Straßen in beide Richtungen ' +
       '(<a href="#fahrtrichtung">wahrscheinliche Fahrtrichtung</a>, in den Einstellungen abschaltbar). ' +
       'Längenmessung sonst wie <code>share-2026-10</code>; die Veränderung über die Zeit zählt weiter ' +
       'nach <code>share-2026-10</code>, also mit den Richtungen wie eingetragen.',
@@ -414,8 +414,11 @@ ${visitCounterHeadScript()}
     '<strong>außerorts</strong> neben einer Straße: 93&nbsp;% (1.193 von 1.284&nbsp;km)',
     '<strong>innerorts</strong> neben einer Straße: 41&nbsp;% (1.121 von 2.738&nbsp;km)',
   ])}
-  <p>Deshalb zählen Radwege ohne Richtungsangabe auf dieser Seite <strong>außerorts und abseits von
-  Straßen in beide Richtungen</strong>; innerorts bleibt es bei einer Richtung. Radfahrstreifen auf
+  <p>Deshalb zählen Radwege ohne Richtungsangabe auf dieser Seite <strong>außerorts sowie innerorts
+  abseits von Straßen in beide Richtungen</strong>; innerorts neben einer Straße bleibt es bei einer
+  Richtung. Wie viele Kilometer je Gebiet ohne Richtungsangabe sind und zwischen welchen Werten der
+  Wert damit liegen kann (alle in eine Richtung bis alle in beide), steht auf der Karte unter
+  „Mehr Zahlen“. Radfahrstreifen auf
   der Fahrbahn, Fahrradstraßen und Wege mit <code>oneway=yes</code> sind nicht betroffen, und jede
   eingetragene Richtung hat Vorrang. „Innerorts“ heißt: innerhalb der Siedlungsflächen, die TILDA
   aus OpenStreetMap ableitet (bebaute Flächen und Wohngebiete). Ein Weg, der aus einem Ort
@@ -680,7 +683,7 @@ ${visitCounterHeadScript()}
   <div class="caveat">
   ${li([
     `<strong>OpenStreetMap ist nicht überall gleich vollständig.</strong> In gut kartierten Regionen sind sowohl Straßen als auch Radwege genauer erfasst. Wo wenig kartiert ist, kann der Anteil in beide Richtungen verzerrt sein. Als Hinweis zeigt die Detailkarte die <em>Kartierungstiefe</em>: den Anteil der Straßenlänge (ohne Zufahrts-/Service-Wege und Autobahnen), für den Tempolimit, Belag und Beleuchtung erfasst sind – Merkmale, die wie Radwege vor Ort erhoben werden, aber nichts darüber sagen, ob es einen Radweg gibt. Ist sie im Vergleich gering, kann auch Radinfrastruktur fehlen. Auf dem Land ist sie von Natur aus etwas niedriger (unbeleuchtete Landstraßen, Tempo 100 ohne Schild), daher am besten mit ähnlichen Gemeinden vergleichen.`,
-    `<strong>Unklar getaggte Radwege:</strong> Manche Wege sind in OpenStreetMap als Radinfrastruktur erkennbar, aber so getaggt, dass sich nicht sagen lässt, um welche Art es sich handelt („Klärung nötig“). Sie zählen im Radinfra.de-Standard mit. Die Karte zeigt je Gebiet, wie groß dieser Anteil ist (Datenlage <em>gut</em> unter 15&nbsp;%, <em>mittel</em> bis 40&nbsp;%, <em>unsicher</em> darüber) und nennt bei <em>mittel</em> und <em>unsicher</em> den Anteil ohne diese Wege. Der wahre Wert liegt dann dazwischen. „Gut“ heißt dabei nur, dass die erfassten Wege eindeutig getaggt sind – nicht, dass alle Radwege erfasst sind; dafür steht die Kartierungstiefe.`,
+    `<strong>Unklar getaggte Radwege:</strong> Manche Wege sind in OpenStreetMap als Radinfrastruktur erkennbar, aber so getaggt, dass sich nicht sagen lässt, um welche Art es sich handelt („Klärung nötig“). Sie zählen im Radinfra.de-Standard mit. Die Karte zeigt je Gebiet, wie groß dieser Anteil ist (Datenlage <em>gut</em> unter 15&nbsp;%, <em>mittel</em> bis 40&nbsp;%, <em>unsicher</em> darüber) und nennt bei <em>mittel</em> und <em>unsicher</em> den Anteil ohne diese Wege. Der wahre Wert liegt dann dazwischen. „Gut“ heißt dabei nur, dass weniger als 15&nbsp;% der erfassten Wege unklar getaggt sind – nicht, dass jeder Weg eine Richtungsangabe hat, und nicht, dass alle Radwege erfasst sind; dafür steht die Kartierungstiefe.`,
     `<strong>Kaum Radinfrastruktur erfasst:</strong> Bei einem Straßennetz ab 20&nbsp;km mit weniger als 0,5&nbsp;km erfasster Radinfrastruktur lässt sich nicht unterscheiden, ob es keine gibt oder ob sie in OpenStreetMap fehlt. Solche Gebiete sind als „kaum erfasst“ markiert.`,
     `<strong>Kleines Straßennetz:</strong> Bei Gemeinden mit sehr wenig erfasstem Straßennetz ist der Prozentwert instabil (wenige Kilometer verschieben ihn stark). Gebiete mit weniger als 5&nbsp;km erfasster Straße bekommen deshalb keinen Rang und fließen weder in die Farbskala noch in Median und Spitzenwert der Vergleiche ein; auf der Karte und in der Detailkarte sind sie weiterhin zu sehen.`,
     `<strong>Momentaufnahme:</strong> Die Karte zeigt den Stand eines Datenabzugs, keine Live-Daten. Neu eingetragene Radwege erscheinen erst mit der nächsten Aktualisierung.`,

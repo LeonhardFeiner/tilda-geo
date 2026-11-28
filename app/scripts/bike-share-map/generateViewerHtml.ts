@@ -982,6 +982,7 @@ ${REGION_DETAIL_IN_PANEL_CSS}
       font-size: 0.7rem; font-weight: 700; color: #334155;
     }
     .ctx-hint { margin: 0 0 4px; font-size: 0.75rem; color: #475569; }
+    .ctx-direction { margin: 4px 0 6px; font-size: 0.75rem; color: #334155; line-height: 1.4; }
     /* Plain view: no model on the card. By id, so the PDF's id-less copy still prints it. */
     body:not(.ui-expert) #region-detail-model-gap { display: none !important; }
     .expert-toggle-label { display: flex !important; align-items: flex-start; gap: 6px; cursor: pointer; }
@@ -1834,7 +1835,7 @@ ${REGION_DETAIL_IN_PANEL_CSS}
         <div class="counting-group" id="direction-group">
           <p class="counting-group-heading">Fahrtrichtung</p>
           <div class="class-filters">
-            <label><input type="checkbox" id="likely-direction-toggle" checked> Radwege ohne Richtungsangabe außerorts und abseits von Straßen in beide Richtungen zählen</label>
+            <label><input type="checkbox" id="likely-direction-toggle" checked> Radwege ohne Richtungsangabe außerorts sowie innerorts abseits von Straßen in beide Richtungen zählen</label>
           </div>
           <p class="hint">Ein Radweg für beide Richtungen zählt doppelt. In OpenStreetMap fehlt die Richtung oft, dann zählt er nur einfach. Außerorts und abseits von Straßen sind aber 9 von 10 Radwegen mit Richtungsangabe zweirichtig (Bayern). <a href="./methodik.html#fahrtrichtung">Mehr dazu</a></p>
         </div>
@@ -5883,12 +5884,16 @@ ${REGION_DETAIL_IN_PANEL_CSS}
       if (q.level === 'good') {
         regionDetailQuality.className = 'region-detail-quality region-detail-quality--good';
         const head = document.createElement('strong');
-        head.textContent = 'Datenlage: eindeutig getaggt. ';
+        head.textContent = 'Datenlage: gut getaggt. ';
+        // Good = under 15 % "Klärung nötig", so not necessarily all; floor so it never says 100 % too early.
+        const clear = Math.floor((1 - q.unclearShare) * 100);
         regionDetailQuality.append(
           head,
           document.createTextNode(
-            'Alle erfassten Radwege sind in OpenStreetMap eindeutig eingeordnet. Ob Wege ganz ' +
-              'fehlen, zeigt das nicht (siehe Kartierungstiefe unter „Mehr Zahlen“).',
+            (clear >= 100 ? 'Alle' : clear + ' % der') +
+              ' erfassten Radwege sind in OpenStreetMap eindeutig nach ihrer Art eingeordnet. ' +
+              'Ob eine Richtungsangabe fehlt, zeigt das nicht, und auch nicht, ob Wege ganz fehlen ' +
+              '(siehe Kartierungstiefe unter „Mehr Zahlen“).',
           ),
         );
         regionDetailQuality.hidden = false;
@@ -7182,6 +7187,44 @@ ${REGION_DETAIL_IN_PANEL_CSS}
     const CONTEXT_CORE = new Set(RankingDisplay.CONTEXT_CORE_KEYS);
     let showAllContext = false;
 
+    /** Null when the region has no counted bike path without a direction tag (to 0.1 km). */
+    function directionUncertaintyBlock(p) {
+      const d = TildaStats.directionUncertainty(
+        p.road_length,
+        p.bikelane_length,
+        p.bikelane_length_implicit,
+        p.bikelane_length_likely,
+        lengthClassFilter,
+      );
+      if (!d || d.implicitKm < 0.05) return null;
+      const km = (v) => TildaStats.formatStatKm(v, TildaStats.STAT_KM_BIKE_UI_DECIMALS) + ' km';
+      const rate = (v) => deNumber(v, 1);
+      const block = document.createElement('div');
+      block.className = 'ctx-direction';
+      const head = document.createElement('strong');
+      head.textContent = 'Ohne Richtungsangabe in OSM: ' + km(d.implicitKm) + ' Radwege. ';
+      const parts = [];
+      if (d.twoWayKm >= 0.05) parts.push(km(d.twoWayKm) + ' außerorts oder abseits von Straßen (dort meist in beide Richtungen befahrbar)');
+      if (d.oneWayKm >= 0.05) parts.push(km(d.oneWayKm) + ' innerorts an Straßen (meist nur in eine Richtung)');
+      const shown = lengthClassFilter.likelyDirection ? d.likelyPer100 : d.minPer100;
+      block.append(
+        head,
+        document.createTextNode(
+          (parts.length ? 'Davon ' + parts.join(', ') + '. ' : '') +
+            'Gingen alle diese Wege nur in eine Richtung, wären es ' +
+            rate(d.minPer100) +
+            ' km je 100 km Straße, in beide Richtungen ' +
+            rate(d.maxPer100) +
+            '. Angezeigt: ' +
+            rate(shown) +
+            (lengthClassFilter.likelyDirection
+              ? ' (außerorts sowie innerorts abseits von Straßen in beide Richtungen gezählt, Einstellung „Fahrtrichtung“).'
+              : ' (wie eingetragen, Einstellung „Fahrtrichtung“ aus).'),
+        ),
+      );
+      return block;
+    }
+
     function renderRegionExtra(p) {
       // A plot left open on a folded row would be invisible: unfold for it.
       if (openContextPlotKey && !CONTEXT_CORE.has(openContextPlotKey)) showAllContext = true;
@@ -7201,6 +7244,15 @@ ${REGION_DETAIL_IN_PANEL_CSS}
         trafficTableDone = true;
         const table = trafficClassTable(p.id);
         if (table) regionDetailExtra.appendChild(table);
+      };
+      // Bike paths without a direction tag: how far the value can move with their real direction.
+      // Under the mapping depth (both say how far the number holds), else at the end.
+      let directionDone = false;
+      const appendDirection = () => {
+        if (directionDone) return;
+        directionDone = true;
+        const block = directionUncertaintyBlock(p);
+        if (block) regionDetailExtra.appendChild(block);
       };
       for (const metric of contextMetrics()) {
         const value = metric.get(p.id);
@@ -7328,8 +7380,10 @@ ${REGION_DETAIL_IN_PANEL_CSS}
           row.hidden = !showAllContext;
         }
         regionDetailExtra.appendChild(row);
+        if (metric.key === 'mappingDepth') appendDirection();
       }
       appendTrafficTable();
+      appendDirection();
       // A heading whose rows are all folded away goes too.
       for (const heading of regionDetailExtra.querySelectorAll('.ctx-group')) {
         let el = heading.nextElementSibling;
