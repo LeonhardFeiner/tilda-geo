@@ -135,16 +135,32 @@ jobs:
       MIRROR_DOMAIN: radweg.bfschweitenkirchen.de # also COUNTED_HOST in app/scripts/bike-share-map/visitCounter.ts
       SOURCE_BASE_URL: https://leonhardfeiner.github.io/tilda-geo/
       MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
+      # Hetzner Webhosting (Apache, SSH port 222), the same account as www.bfschweitenkirchen.de.
+      # HETZNER_DEPLOY_PATH is the subdomain's own folder; it must contain "radweg", because the
+      # upload runs rsync --delete and must never point at the www site's folder.
+      HETZNER_DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
+      HETZNER_DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
+      HETZNER_DEPLOY_KEY: ${{ secrets.HETZNER_DEPLOY_KEY }}
+      HETZNER_DEPLOY_PATH: ${{ secrets.HETZNER_DEPLOY_PATH }}
     steps:
-      - name: Check for deploy key
+      - name: Check for deploy keys
         id: key
         run: |
-          if [ -z "$MIRROR_DEPLOY_KEY" ]; then
-            echo "MIRROR_DEPLOY_KEY not set; skipping the mirror deploy."
-            echo "present=false" >> "$GITHUB_OUTPUT"
+          gh=false; hz=false
+          if [ -n "$MIRROR_DEPLOY_KEY" ]; then gh=true; else echo "MIRROR_DEPLOY_KEY not set; skipping the GitHub mirror repo."; fi
+          if [ -n "$HETZNER_DEPLOY_HOST" ] && [ -n "$HETZNER_DEPLOY_USER" ] && [ -n "$HETZNER_DEPLOY_KEY" ] && [ -n "$HETZNER_DEPLOY_PATH" ]; then
+            case "$HETZNER_DEPLOY_PATH" in
+              *radweg*) hz=true ;;
+              *) echo "::error::HETZNER_DEPLOY_PATH must name the radweg folder (contains 'radweg')"; exit 1 ;;
+            esac
           else
-            echo "present=true" >> "$GITHUB_OUTPUT"
+            echo "HETZNER_DEPLOY_* not set; skipping the Hetzner upload."
           fi
+          {
+            echo "github=$gh"
+            echo "hetzner=$hz"
+            if [ "$gh" = true ] || [ "$hz" = true ]; then echo "present=true"; else echo "present=false"; fi
+          } >> "$GITHUB_OUTPUT"
 
       - name: Download Pages artifact
         if: steps.key.outputs.present == 'true'
@@ -187,7 +203,7 @@ jobs:
       # Orphan force-push: the branch always holds one commit, so the mirror repo doesn't grow
       # by ~500 MB per deploy.
       - name: Push to mirror repo
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.github == 'true'
         run: |
           install -m 600 /dev/null ~/deploy_key
           printf '%s\n' "$MIRROR_DEPLOY_KEY" > ~/deploy_key
@@ -200,3 +216,27 @@ jobs:
           git commit -q -m "Deploy ${GITHUB_SHA}"
           git push --force "git@github.com:${MIRROR_REPO}.git" gh-pages
           rm -f ~/deploy_key
+
+      # Same files on Hetzner. Apache needs what GitHub Pages does by itself: /x serves x.html,
+      # 404.html, compression and types for the data files (app/scripts/bike-share-map/hetzner.htaccess).
+      # Until DNS points the subdomain at Hetzner this only fills the folder.
+      - name: Checkout (.htaccess for Hetzner)
+        if: steps.key.outputs.hetzner == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: _src
+          sparse-checkout: app/scripts/bike-share-map/hetzner.htaccess
+          sparse-checkout-cone-mode: false
+
+      - name: Upload to Hetzner
+        if: steps.key.outputs.hetzner == 'true'
+        run: |
+          cp _src/app/scripts/bike-share-map/hetzner.htaccess _site/.htaccess
+          rm -f _site/CNAME _site/.nojekyll
+          install -m 600 /dev/null ~/hetzner_key
+          printf '%s\n' "$HETZNER_DEPLOY_KEY" > ~/hetzner_key
+          mkdir -p ~/.ssh
+          ssh-keyscan -p 222 "$HETZNER_DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          rsync -az --delete --stats -e "ssh -p 222 -i $HOME/hetzner_key -o IdentitiesOnly=yes" \
+            _site/ "$HETZNER_DEPLOY_USER@$HETZNER_DEPLOY_HOST:$HETZNER_DEPLOY_PATH/" | tail -n 15
+          rm -f ~/hetzner_key

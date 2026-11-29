@@ -65,6 +65,11 @@ current export, so run the export first.
    (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). The mirror is the same build,
    local pages included (`/konzept`, `/station`, `/umweg`; GitHub Pages serves `x.html` at `/x`),
    but unlinked there: the `viewer-detour` and `viewer-local-pages` metas are flipped to `off`.
+   The same release job also uploads the build by rsync to Hetzner Webhosting (the BFS account)
+   once the `HETZNER_DEPLOY_{HOST,USER,KEY,PATH}` secrets exist; the path must contain `radweg`
+   (rsync `--delete`). `hetzner.htaccess` recreates GitHub Pages' behaviour on Apache (`/x` →
+   `x.html`, 404 page, compression). Until the subdomain's DNS points at Hetzner, that copy is
+   unused; afterwards the `LeonhardFeiner/radweg` mirror repo can go.
    Renamed pages can forward from their old name via `PAGE_REDIRECTS` in `constants.ts` (empty
    now: the old names were dropped on 2026-11-24). Debug on github.io first. The
    workflow fails before uploading if the deploy folder exceeds 900 MB (GitHub Pages allows 1 GB;

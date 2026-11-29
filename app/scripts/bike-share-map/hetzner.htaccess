@@ -1,0 +1,33 @@
+# radweg.bfschweitenkirchen.de on Hetzner Webhosting (Apache). Copied to the site root by the
+# "Upload to Hetzner" step of .github/workflows/pages-viewer.yml. Recreates what GitHub Pages
+# does by itself, so the same build works on both.
+
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+Options -MultiViews -Indexes
+
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# GitHub Pages serves x.html at /x (konzept, station, umweg, methodik, impressum, r/<id>)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.html -f
+RewriteRule ^(.*[^/])$ $1.html [L]
+
+AddType application/json .json
+AddType application/geo+json .geojson
+AddType application/octet-stream .msgpack .pbf
+AddType image/svg+xml .svg
+AddType text/javascript .js .mjs
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json application/geo+json application/octet-stream image/svg+xml
+</IfModule>
+
+# Like GitHub Pages: short cache, so a release shows within minutes.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 10 minutes"
+</IfModule>
