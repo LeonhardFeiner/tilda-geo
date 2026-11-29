@@ -53,6 +53,14 @@ log "DB now has OSM data from $after"
 if [ "$SKIP_PROCESSING" = 0 ] && [ "$after" = "$before" ]; then
   fail "processing did not bring newer OSM data"
 fi
+# Hand patches of newer OSM edits (_osm_patch_<date>, see export-stats-geojson.ts) are now part of
+# the extract: drop them, or the pages would keep saying "+ Korrekturen bis …".
+if [ "$SKIP_PROCESSING" = 0 ]; then
+  for t in $(docker exec db psql -d postgres -U postgres -Atc "select relname from pg_class where relkind = 'r' and relname like '\_osm\_patch\_%'"); do
+    log "drop hand patch $t"
+    docker exec db psql -d postgres -U postgres -c "DROP TABLE public.$t" >/dev/null
+  done
+fi
 
 run bun run bike-share-map:export-stats-geojson -- --geojson
 

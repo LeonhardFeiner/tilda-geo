@@ -24,6 +24,11 @@ export type AggregatedLengthExportRow = {
    * Null when that table is missing (older databases) or the region has none.
    */
   bikelane_length_likely: unknown
+  /**
+   * Fork-only, same table: all km of those paths (one direction, per category), whether they count
+   * twice or not. Minus `bikelane_length_likely` = the part inside settlements beside a road.
+   */
+  bikelane_length_implicit: unknown
 }
 
 export { levelKeyForAdminLevel as levelKeyFor }
@@ -37,6 +42,17 @@ export async function fetchAggregatedLengthRows() {
     SELECT to_regclass('public.aggregated_lengths_likely') IS NOT NULL AS present`
   const present = check[0]?.present ?? false
   const likelyColumn = present ? Prisma.sql`likely.extra` : Prisma.sql`NULL::jsonb`
+  const implicitPresent =
+    present &&
+    (
+      await geoDataClient.$queryRaw<{ present: boolean }[]>`
+        SELECT EXISTS (
+          SELECT 1 FROM information_schema.columns
+          WHERE table_schema = 'public' AND table_name = 'aggregated_lengths_likely'
+            AND column_name = 'implicit'
+        ) AS present`
+    )[0]?.present
+  const implicitColumn = implicitPresent ? Prisma.sql`likely.implicit` : Prisma.sql`NULL::jsonb`
   const likelyJoin = present
     ? Prisma.sql`LEFT JOIN public.aggregated_lengths_likely likely ON likely.id = a.id`
     : Prisma.empty
@@ -56,7 +72,8 @@ export async function fetchAggregatedLengthRows() {
       a.bikelane_length,
       a.road_length_by_authority,
       a.bikelane_length_by_road,
-      ${likelyColumn} AS bikelane_length_likely
+      ${likelyColumn} AS bikelane_length_likely,
+      ${implicitColumn} AS bikelane_length_implicit
     FROM public.aggregated_lengths a
     ${likelyJoin}
     LEFT JOIN LATERAL (

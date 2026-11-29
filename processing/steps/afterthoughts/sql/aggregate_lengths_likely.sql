@@ -15,7 +15,10 @@
 --
 -- Method: 10-m sample points along each path, each carrying its share of the path length, so a
 -- path that leaves a village counts with the part outside (same idea as tilda_measure_share).
--- OUTPUT: public.aggregated_lengths_likely (id = aggregated_lengths.id, extra: {category: km})
+-- OUTPUT: public.aggregated_lengths_likely (id = aggregated_lengths.id, extra: {category: km},
+--   implicit: {category: km} = all of these paths, one direction, so the viewer can show how much
+--   of a region's value depends on the direction: implicit − extra lies inside settlements beside a
+--   road and counts once either way)
 
 SET work_mem = '1GB';
 
@@ -48,7 +51,7 @@ UPDATE _likely_points s SET away = NOT s.on_road AND NOT EXISTS (
 -- outside settlements (_settlement_areas is EPSG:5243; a constant SRID keeps its index usable)
 UPDATE _likely_points s SET outside = NOT EXISTS (
   SELECT 1 FROM _settlement_areas a WHERE ST_Intersects(a.geom, ST_Transform(s.p, 5243)));
-CREATE INDEX ON _likely_points USING gist (p) WHERE away OR outside;
+CREATE INDEX ON _likely_points USING gist (p);
 ANALYZE _likely_points;
 
 -- Boundaries cut into small pieces: a point-in-polygon test against the whole of Germany (or a
@@ -64,13 +67,17 @@ ANALYZE _likely_boundary_pieces;
 DROP TABLE IF EXISTS aggregated_lengths_likely;
 CREATE TABLE aggregated_lengths_likely AS
 WITH per_class AS (
-  SELECT a.id, s.category, SUM(s.meters) / 1000.0 AS km
+  SELECT a.id, s.category,
+    SUM(s.meters) FILTER (WHERE s.away OR s.outside) / 1000.0 AS km,
+    SUM(s.meters) / 1000.0 AS implicit_km
   FROM _likely_points s
   JOIN _likely_boundary_pieces a ON ST_Intersects(a.geom, s.p)
-  WHERE s.away OR s.outside
   GROUP BY 1, 2
 )
-SELECT id, jsonb_object_agg(category, km) AS extra FROM per_class GROUP BY id;
+SELECT id,
+  jsonb_object_agg(category, km) FILTER (WHERE km > 0) AS extra,
+  jsonb_object_agg(category, implicit_km) AS implicit
+FROM per_class GROUP BY id;
 ALTER TABLE aggregated_lengths_likely ADD PRIMARY KEY (id);
 
 DO $$ DECLARE r RECORD; BEGIN

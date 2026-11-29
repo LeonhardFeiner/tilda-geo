@@ -379,6 +379,54 @@ export function computeFilteredLengths(
   return { roadKm, bikeKm }
 }
 
+export type DirectionUncertainty = {
+  /** km (one direction) of counted bike paths without a direction tag */
+  implicitKm: number
+  /** of those, away from roads or outside settlements: twice with "Fahrtrichtung" on */
+  twoWayKm: number
+  /** of those, inside settlements beside a road: once either way */
+  oneWayKm: number
+  /** km Radinfra je 100 km Straße if all of them ran one way, as the setting counts, and both ways */
+  minPer100: number
+  likelyPer100: number
+  maxPer100: number
+}
+
+/**
+ * How much of the region's value hangs on the direction of bike paths without a direction tag
+ * (`bikelane_length_implicit`, all of them; `bikelane_length_likely`, the part the setting counts
+ * twice), within the classes `filter` counts. Null when there are none or no road data.
+ */
+export function directionUncertainty(
+  road_length: unknown,
+  bikelane_length: unknown,
+  bikelane_length_implicit: unknown,
+  bikelane_length_likely: unknown,
+  filter: LengthClassFilter,
+): DirectionUncertainty | null {
+  if (!Object.keys(asLengthRecord(bikelane_length_implicit)).length) return null
+  const on = { ...filter, likelyDirection: true }
+  const min = computeFilteredLengths(road_length, bikelane_length, {
+    ...filter,
+    likelyDirection: false,
+  })
+  if (!(min.roadKm > 0)) return null
+  const likely = computeFilteredLengths(road_length, bikelane_length, on, bikelane_length_likely)
+  const max = computeFilteredLengths(road_length, bikelane_length, on, bikelane_length_implicit)
+  const implicitKm = max.bikeKm - min.bikeKm
+  if (!(implicitKm > 0.0005)) return null
+  const twoWayKm = Math.min(likely.bikeKm - min.bikeKm, implicitKm)
+  const per100 = (km: number) => (km / min.roadKm) * 100
+  return {
+    implicitKm,
+    twoWayKm,
+    oneWayKm: implicitKm - twoWayKm,
+    minPer100: per100(min.bikeKm),
+    likelyPer100: per100(likely.bikeKm),
+    maxPer100: per100(max.bikeKm),
+  }
+}
+
 /**
  * How far the bike-infrastructure figure can be trusted, judged from the data alone.
  *

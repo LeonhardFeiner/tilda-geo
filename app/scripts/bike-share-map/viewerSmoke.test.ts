@@ -432,11 +432,31 @@ describe('viewer smoke test (page from source, jsdom)', () => {
     // Landkreis Pfaffenhofen a.d. Ilm, Zählung 2021 (fetchTrafficVolumes.ts, byDtv).
     expect(rows).toEqual([
       ['unter 1.000', '49 km', '9 %'],
-      ['1.000–2.500', '110 km', '20 %'],
-      ['2.500–5.000', '118 km', '37 %'],
+      ['1.000–2.500', '110 km', '21 %'],
+      ['2.500–5.000', '118 km', '38 %'],
       ['5.000–10.000', '61 km', '36 %'],
       ['über 10.000', '48 km', '11 %'],
     ])
+
+    // Bike paths without a direction tag: km split and the range of the value, following the setting.
+    const direction = () => page!.q('#region-detail-extra .ctx-direction').textContent ?? ''
+    expect(direction()).toMatch(
+      /^Ohne Richtungsangabe in OSM: [\d.,]+ km Radwege\. Davon [\d.,]+ km außerorts oder abseits von Straßen .*Gingen alle diese Wege nur in eine Richtung, wären es [\d,]+ km je 100 km Straße, in beide Richtungen [\d,]+\. Angezeigt: [\d,]+ \(außerorts sowie innerorts abseits/,
+    )
+    const texts = (
+      direction().match(/wären es ([\d,]+).*Richtungen ([\d,]+)\. Angezeigt: ([\d,]+)/) ?? []
+    ).slice(1)
+    const [low, high, shownOn] = texts.map((v) => Number(v.replace(',', '.')))
+    expect(low).toBeLessThan(shownOn!)
+    expect(shownOn).toBeLessThanOrEqual(high!)
+    const likelyToggle = page.q('#likely-direction-toggle') as HTMLInputElement
+    likelyToggle.checked = false
+    likelyToggle.dispatchEvent(new window.Event('change'))
+    await page.waitFor(
+      () => direction().includes('Einstellung „Fahrtrichtung“ aus'),
+      'the as-tagged wording',
+    )
+    expect(direction()).toContain('Angezeigt: ' + texts[0] + ' (wie eingetragen')
 
     page.close()
     page = await bootViewer(IN_LANDKREIS)

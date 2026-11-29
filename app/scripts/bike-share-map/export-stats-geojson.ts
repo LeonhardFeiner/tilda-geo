@@ -151,6 +151,9 @@ const features = rows
         ? { bikelane_length_by_road: mainRoadEntriesOnly(row.bikelane_length_by_road) }
         : {}),
       ...(row.bikelane_length_likely ? { bikelane_length_likely: row.bikelane_length_likely } : {}),
+      ...(row.bikelane_length_implicit
+        ? { bikelane_length_implicit: row.bikelane_length_implicit }
+        : {}),
     })
   })
   .filter((f) => f != null)
