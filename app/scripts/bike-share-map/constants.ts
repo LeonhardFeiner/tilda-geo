@@ -44,6 +44,14 @@ export const SHARE_PAGE_BASE_URL =
   process.env.BIKE_SHARE_PAGE_BASE_URL || 'https://leonhardfeiner.github.io/tilda-geo/'
 
 /**
+ * The BFS site's Hetzner webspace serves a copy under this host and path (the release job's
+ * HETZNER_BASE_URL in .github/workflows/pages-viewer.yml; hetzner.htaccess). No visit counting
+ * there: Hetzner's own access logs (anonymised IPs, AWStats) cover it.
+ */
+export const BFS_SITE_HOST = 'www.bfschweitenkirchen.de'
+export const BFS_SITE_PATH = '/radweg/'
+
+/**
  * Bundesländer (OSM relation ids) that get a rendered per-region Open Graph image on their
  * share pages; regions elsewhere fall back to the generic card. Default `all`: every German
  * region (~11k palette PNGs, ~250 MB, a few minutes per build). Narrow it with a comma-separated

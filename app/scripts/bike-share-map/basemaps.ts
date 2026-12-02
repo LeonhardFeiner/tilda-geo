@@ -2,9 +2,10 @@ import OPENFREEMAP_POSITRON from './openfreemap-positron.style.json'
 /**
  * MapTiler key of the viewer's own account (not the main app's key in
  * `src/.../Map/utils/maptilerApiKey.const.ts`), used for the Voyager raster tiles only. This
- * value ships in the generated static HTML, so the key is locked to leonhardfeiner.github.io and
- * radweg.bfschweitenkirchen.de in the MapTiler dashboard (API keys → Allowed HTTP Origins); other
- * origins get 403, and the key has a monthly quota.
+ * value ships in the generated static HTML, so the key is locked to leonhardfeiner.github.io,
+ * radweg.bfschweitenkirchen.de and www.bfschweitenkirchen.de (the /radweg/ copy) in the MapTiler
+ * dashboard (API keys → Allowed HTTP Origins); other origins get 403, and the key has a monthly
+ * quota.
  */
 const MAPTILER_KEY = 'dqv1OYKsRa6PDhSk0rNV'
 

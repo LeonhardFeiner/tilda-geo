@@ -1,14 +1,17 @@
-# radweg.bfschweitenkirchen.de on Hetzner Webhosting (Apache). Copied to the site root by the
-# "Upload to Hetzner" step of .github/workflows/pages-viewer.yml. Recreates what GitHub Pages
-# does by itself, so the same build works on both.
+# www.bfschweitenkirchen.de/radweg/ on the BFS site's Hetzner Webhosting (Apache). Copied into
+# that folder by the "Upload to Hetzner" step of .github/workflows/pages-viewer.yml. Recreates what
+# GitHub Pages does by itself, so the same build works on both. A RewriteEngine here replaces the
+# BFS site's own rules for this folder, so the https/www redirect is repeated.
 
-ErrorDocument 404 /404.html
+ErrorDocument 404 /radweg/404.html
 DirectoryIndex index.html
 Options -MultiViews -Indexes
 
 RewriteEngine On
-RewriteCond %{HTTPS} off
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteBase /radweg/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^bfschweitenkirchen\.de$ [NC]
+RewriteRule ^ https://www.bfschweitenkirchen.de%{REQUEST_URI} [L,R=301]
 
 # GitHub Pages serves x.html at /x (konzept, station, umweg, methodik, impressum, r/<id>)
 RewriteCond %{REQUEST_FILENAME} !-f

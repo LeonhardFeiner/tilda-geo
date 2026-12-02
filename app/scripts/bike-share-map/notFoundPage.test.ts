@@ -30,6 +30,9 @@ describe('404.html', () => {
     expect(redirectFor('https://leonhardfeiner.github.io/tilda-geo/m%C3%BCnchen').target).toBe(
       '/tilda-geo/index.html?ort=m%C3%BCnchen',
     )
+    expect(redirectFor('https://www.bfschweitenkirchen.de/radweg/schweitenkirchen').target).toBe(
+      '/radweg/index.html?ort=schweitenkirchen',
+    )
   })
   test('a missing file or a deeper path is just "not found", with the right way home', () => {
     expect(redirectFor('https://radweg.bfschweitenkirchen.de/alt.html')).toEqual({
@@ -43,6 +46,10 @@ describe('404.html', () => {
     expect(redirectFor('https://radweg.bfschweitenkirchen.de/%E0%A4%A')).toEqual({
       target: null,
       home: '/',
+    })
+    expect(redirectFor('https://www.bfschweitenkirchen.de/radweg/r/relation-1.html')).toEqual({
+      target: null,
+      home: '/radweg/',
     })
   })
 })

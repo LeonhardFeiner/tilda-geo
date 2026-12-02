@@ -135,9 +135,12 @@ jobs:
       MIRROR_DOMAIN: radweg.bfschweitenkirchen.de # also COUNTED_HOST in app/scripts/bike-share-map/visitCounter.ts
       SOURCE_BASE_URL: https://leonhardfeiner.github.io/tilda-geo/
       MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
-      # Hetzner Webhosting (Apache, SSH port 222), the same account as www.bfschweitenkirchen.de.
-      # HETZNER_DEPLOY_PATH is the subdomain's own folder; it must contain "radweg", because the
-      # upload runs rsync --delete and must never point at the www site's folder.
+      # Hetzner Webhosting (Apache, SSH port 222): the BFS site's webspace, served there as
+      # www.bfschweitenkirchen.de/radweg/ (HETZNER_BASE_URL; BFS_SITE_HOST/BFS_SITE_PATH in
+      # constants.ts). HETZNER_DEPLOY_PATH is that folder, e.g. public_html/radweg; it must end in
+      # "radweg", because the upload runs rsync --delete and must never point at the www site's root.
+      # The BFS site's own deploy leaves the folder alone (rsync --filter='P /radweg/').
+      HETZNER_BASE_URL: https://www.bfschweitenkirchen.de/radweg/
       HETZNER_DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
       HETZNER_DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
       HETZNER_DEPLOY_KEY: ${{ secrets.HETZNER_DEPLOY_KEY }}
@@ -149,9 +152,9 @@ jobs:
           gh=false; hz=false
           if [ -n "$MIRROR_DEPLOY_KEY" ]; then gh=true; else echo "MIRROR_DEPLOY_KEY not set; skipping the GitHub mirror repo."; fi
           if [ -n "$HETZNER_DEPLOY_HOST" ] && [ -n "$HETZNER_DEPLOY_USER" ] && [ -n "$HETZNER_DEPLOY_KEY" ] && [ -n "$HETZNER_DEPLOY_PATH" ]; then
-            case "$HETZNER_DEPLOY_PATH" in
-              *radweg*) hz=true ;;
-              *) echo "::error::HETZNER_DEPLOY_PATH must name the radweg folder (contains 'radweg')"; exit 1 ;;
+            case "${HETZNER_DEPLOY_PATH%/}" in
+              *radweg) hz=true ;;
+              *) echo "::error::HETZNER_DEPLOY_PATH must be the radweg folder (end in 'radweg')"; exit 1 ;;
             esac
           else
             echo "HETZNER_DEPLOY_* not set; skipping the Hetzner upload."
@@ -217,9 +220,11 @@ jobs:
           git push --force "git@github.com:${MIRROR_REPO}.git" gh-pages
           rm -f ~/deploy_key
 
-      # Same files on Hetzner. Apache needs what GitHub Pages does by itself: /x serves x.html,
-      # 404.html, compression and types for the data files (app/scripts/bike-share-map/hetzner.htaccess).
-      # Until DNS points the subdomain at Hetzner this only fills the folder.
+      # Same files on Hetzner, under www.bfschweitenkirchen.de/radweg/. Apache needs what GitHub Pages
+      # does by itself: /x serves x.html, 404.html, compression and types for the data files
+      # (app/scripts/bike-share-map/hetzner.htaccess). Until www points at Hetzner this only fills the
+      # folder. Afterwards radweg.bfschweitenkirchen.de redirects there (bfs repo,
+      # hosting/radweg-subdomain.htaccess) and the mirror repo can go.
       - name: Checkout (.htaccess for Hetzner)
         if: steps.key.outputs.hetzner == 'true'
         uses: actions/checkout@v4
@@ -233,6 +238,13 @@ jobs:
         run: |
           cp _src/app/scripts/bike-share-map/hetzner.htaccess _site/.htaccess
           rm -f _site/CNAME _site/.nojekyll
+          # canonical/og:* point at the www address, not the subdomain the mirror step put in
+          mirror_base="https://${MIRROR_DOMAIN}/"
+          grep -rlF --include='*.html' "$mirror_base" _site | xargs -r sed -i "s#${mirror_base}#${HETZNER_BASE_URL}#g"
+          if grep -rqF --include='*.html' "$mirror_base" _site; then
+            echo "::error::Subdomain base URL still present after rewrite"
+            exit 1
+          fi
           install -m 600 /dev/null ~/hetzner_key
           printf '%s\n' "$HETZNER_DEPLOY_KEY" > ~/hetzner_key
           mkdir -p ~/.ssh

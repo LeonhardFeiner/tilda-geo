@@ -1,4 +1,5 @@
 import { siteIconHeadLinks } from './siteIcon'
+import { BFS_SITE_HOST, BFS_SITE_PATH } from './constants'
 import { COUNTED_HOST, visitCounterHeadScript } from './visitCounter'
 
 export type LegalPageInput = {
@@ -76,20 +77,32 @@ ${visitCounterHeadScript()}
   <h2>Datenschutz</h2>
   <p>Diese Seite setzt keine Cookies und erkennt Sie bei späteren Besuchen nicht wieder.</p>
   <ul>
-    <li><strong>Besucherzählung:</strong> Unter ${COUNTED_HOST} zählen wir Seitenaufrufe mit
-    <a href="https://www.goatcounter.com/">GoatCounter</a> (Martin Tournoij, Irland; Server bei
-    Hetzner in Deutschland und Finnland). Die Seite lädt dafür kein Skript von GoatCounter und liest
-    keine Geräteinformationen aus, sondern schickt bei jedem Aufruf eine Anfrage mit der aufgerufenen
-    Seite (ohne die gewählte Region) und, wenn Sie von einer anderen Website kommen, deren Adresse.
-    Wie bei jedem Abruf übermittelt Ihr Browser dabei IP-Adresse, Browserkennung und
-    Spracheinstellung; GoatCounter leitet daraus Browser, Betriebssystem, Sprache und Land ab.
-    GoatCounter speichert davon nur zusammengefasste Zahlen, weder die IP-Adresse noch eine Kennung,
-    und setzt keine Cookies. Um doppelte Zählungen zu vermeiden, hält GoatCounter IP-Adresse und
-    Browserkennung höchstens acht Stunden im Arbeitsspeicher. Siehe die
-    <a href="https://www.goatcounter.com/help/privacy">Datenschutzerklärung von GoatCounter</a>.</li>
-    <li><strong>Hosting:</strong> Die Seite liegt bei GitHub Pages (GitHub Inc., USA). Beim Aufruf
-    verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse, siehe die
-    <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</li>
+    <li><strong>Besucherzählung:</strong> Die Seite ist unter mehreren Adressen erreichbar und zählt
+    je nach Adresse unterschiedlich.
+    <ul>
+      <li>Unter ${BFS_SITE_HOST}${BFS_SITE_PATH} zählt die Seite selbst nicht. Der Hosting-Anbieter
+      Hetzner speichert Zugriffe in Server-Logfiles mit gekürzter IP-Adresse und erstellt daraus eine
+      zusammengefasste Statistik (AWStats), etwa wie oft welche Seite aufgerufen wurde. Siehe die
+      <a href="https://${BFS_SITE_HOST}/datenschutz/">Datenschutzerklärung der BFS-Website</a>.</li>
+      <li>Unter ${COUNTED_HOST} zählen wir Seitenaufrufe mit
+      <a href="https://www.goatcounter.com/">GoatCounter</a> (Martin Tournoij, Irland; Server bei
+      Hetzner in Deutschland und Finnland). Die Seite lädt dafür kein Skript von GoatCounter und liest
+      keine Geräteinformationen aus, sondern schickt bei jedem Aufruf eine Anfrage mit der aufgerufenen
+      Seite (ohne die gewählte Region) und, wenn Sie von einer anderen Website kommen, deren Adresse.
+      Wie bei jedem Abruf übermittelt Ihr Browser dabei IP-Adresse, Browserkennung und
+      Spracheinstellung; GoatCounter leitet daraus Browser, Betriebssystem, Sprache und Land ab.
+      GoatCounter speichert davon nur zusammengefasste Zahlen, weder die IP-Adresse noch eine Kennung,
+      und setzt keine Cookies. Um doppelte Zählungen zu vermeiden, hält GoatCounter IP-Adresse und
+      Browserkennung höchstens acht Stunden im Arbeitsspeicher. Siehe die
+      <a href="https://www.goatcounter.com/help/privacy">Datenschutzerklärung von GoatCounter</a>.</li>
+      <li>Unter allen anderen Adressen wird nicht gezählt.</li>
+    </ul></li>
+    <li><strong>Hosting:</strong> Unter ${BFS_SITE_HOST}${BFS_SITE_PATH} liegt die Seite auf dem
+    Webspace der BFS-Website bei der Hetzner Online GmbH (Gunzenhausen, Deutschland), unter allen
+    anderen Adressen bei GitHub Pages (GitHub Inc., USA). Beim Aufruf verarbeitet der jeweilige
+    Anbieter technisch notwendige Daten wie die IP-Adresse, siehe die
+    <a href="https://www.hetzner.com/de/legal/privacy-policy/">Datenschutzerklärung von Hetzner</a>
+    bzw. die <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</li>
     <li><strong>Hintergrundkarte:</strong> Die Kartenkacheln lädt Ihr Browser je nach gewählter
     Hintergrundkarte direkt von <a href="https://openfreemap.org/">OpenFreeMap</a> (Standard),
     von <a href="https://www.maptiler.com/privacy-policy/">MapTiler</a> (Schweiz), vom <a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy">OpenStreetMap-Kartenserver</a>

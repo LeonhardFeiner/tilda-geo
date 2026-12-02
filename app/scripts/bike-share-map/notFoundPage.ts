@@ -1,6 +1,9 @@
+import { BFS_SITE_HOST, BFS_SITE_PATH } from './constants'
+
 /**
  * 404.html: GitHub Pages serves it for every missing path, on github.io (under /tilda-geo/) and
- * on the mirror's own domain (at /). A single word after the site root is read as a place name,
+ * on the mirror's own domain (at /); Apache on the BFS site for every missing path under /radweg/
+ * (hetzner.htaccess). A single word after the site root is read as a place name,
  * so `/schweitenkirchen` on a flyer opens that Gemeinde (index.html?ort=…, see applyOrtFromUrl in
  * generateViewerHtml.ts); anything else gets a plain "not found" with a link to the map.
  *
@@ -17,10 +20,12 @@ export function notFoundPageHtml() {
 <title>Seite nicht gefunden – Radinfra-Vergleich</title>
 <script>
   (function () {
-    // github.io serves the project under its first path segment; the mirror's domain at the root
+    // github.io serves the project under its first path segment, the BFS site under /radweg/; the
+    // mirror's domain at the root
     var parts = location.pathname.split('/').filter(Boolean);
     var base = '/';
     if (/\\.github\\.io$/.test(location.hostname) && parts.length) base = '/' + parts.shift() + '/';
+    else if (location.hostname === ${JSON.stringify(BFS_SITE_HOST)} && '/' + parts[0] + '/' === ${JSON.stringify(BFS_SITE_PATH)}) base = '/' + parts.shift() + '/';
     var word = '';
     try {
       word = parts.length === 1 ? decodeURIComponent(parts[0]) : '';

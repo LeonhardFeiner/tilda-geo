@@ -65,11 +65,17 @@ current export, so run the export first.
    (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). The mirror is the same build,
    local pages included (`/konzept`, `/station`, `/umweg`; GitHub Pages serves `x.html` at `/x`),
    but unlinked there: the `viewer-detour` and `viewer-local-pages` metas are flipped to `off`.
-   The same release job also uploads the build by rsync to Hetzner Webhosting (the BFS account)
-   once the `HETZNER_DEPLOY_{HOST,USER,KEY,PATH}` secrets exist; the path must contain `radweg`
-   (rsync `--delete`). `hetzner.htaccess` recreates GitHub Pages' behaviour on Apache (`/x` →
-   `x.html`, 404 page, compression). Until the subdomain's DNS points at Hetzner, that copy is
-   unused; afterwards the `LeonhardFeiner/radweg` mirror repo can go.
+   The same release job also uploads the build by rsync to Hetzner Webhosting (the BFS site's
+   account) as `https://www.bfschweitenkirchen.de/radweg/` once the
+   `HETZNER_DEPLOY_{HOST,USER,KEY,PATH}` secrets exist; the path is that folder and must end in
+   `radweg` (rsync `--delete`; the BFS site's own deploy protects it with `--filter='P /radweg/'`).
+   Canonical/og URLs are rewritten to the www address. `hetzner.htaccess` recreates GitHub Pages'
+   behaviour on Apache under `/radweg/` (`/x` → `x.html`, `/radweg/404.html`, compression); the
+   404 page knows the `/radweg/` prefix, so `/radweg/schweitenkirchen` opens that Gemeinde. Until
+   www points at Hetzner, that copy is unused; afterwards `radweg.bfschweitenkirchen.de` redirects
+   there (bfs repo, `hosting/radweg-subdomain.htaccess`), and the `LeonhardFeiner/radweg` mirror
+   repo and GoatCounter can go. The MapTiler key needs `www.bfschweitenkirchen.de` as an allowed
+   origin (`basemaps.ts`).
    Renamed pages can forward from their old name via `PAGE_REDIRECTS` in `constants.ts` (empty
    now: the old names were dropped on 2026-11-24). Debug on github.io first. The
    workflow fails before uploading if the deploy folder exceeds 900 MB (GitHub Pages allows 1 GB;
@@ -87,10 +93,12 @@ after changing a bundled module.
 
 Page views on `radweg.bfschweitenkirchen.de` go to GoatCounter (cookie-less, no stored IPs):
 dashboard at `https://radweg-bfs.goatcounter.com`. `visitCounter.ts` adds the loader to the
-viewer, Methodik, Impressum, station and detour pages; it only runs on that host, so github.io and
-local builds never count. The share stubs under `r/` aren't counted (they redirect straight into
-the viewer, which counts). Changing the site code or host: `visitCounter.ts`, and the Datenschutz
-text in `legalPage.ts` describes the counting.
+viewer, Methodik, Impressum, station and detour pages; it only runs on that host, so github.io,
+local builds and the copy at `www.bfschweitenkirchen.de/radweg/` never count. That copy is covered
+by Hetzner's access logs (anonymised IPs, AWStats in konsoleH), so the page itself runs no counter
+there; once the subdomain only redirects, GoatCounter can go. The share stubs under `r/` aren't
+counted (they redirect straight into the viewer, which counts). Changing the site code or host:
+`visitCounter.ts`, and the Datenschutz text in `legalPage.ts` describes the counting.
 
 ## Detour map (`umweg.html`)
 
