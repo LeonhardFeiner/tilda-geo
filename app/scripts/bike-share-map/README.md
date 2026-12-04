@@ -65,10 +65,12 @@ current export, so run the export first.
    (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). The mirror is the same build,
    local pages included (`/konzept`, `/station`, `/umweg`; GitHub Pages serves `x.html` at `/x`),
    but unlinked there: the `viewer-detour` and `viewer-local-pages` metas are flipped to `off`.
-   The same release job also uploads the build by rsync to Hetzner Webhosting (the BFS site's
-   account) as `https://www.bfschweitenkirchen.de/radweg/` once the
-   `HETZNER_DEPLOY_{HOST,USER,KEY,PATH}` secrets exist; the path is that folder and must end in
-   `radweg` (rsync `--delete`; the BFS site's own deploy protects it with `--filter='P /radweg/'`).
+   The same release job also uploads the build by FTPS (`lftp mirror`, Webhosting S has no SSH) to
+   Hetzner Webhosting (the BFS site's account) as `https://www.bfschweitenkirchen.de/radweg/` once
+   the `HETZNER_DEPLOY_{HOST,USER,PASSWORD,PATH}` secrets exist; the path must be
+   `public_html/radweg` (mirror `--delete`; the BFS site's own deploy skips it with `--exclude ^radweg/`).
+   File times are derived from the content, so after the first upload (~23 000 files, 1–2 h) only
+   changed files are sent.
    Canonical/og URLs are rewritten to the www address. `hetzner.htaccess` recreates GitHub Pages'
    behaviour on Apache under `/radweg/` (`/x` → `x.html`, `/radweg/404.html`, compression); the
    404 page knows the `/radweg/` prefix, so `/radweg/schweitenkirchen` opens that Gemeinde. Until

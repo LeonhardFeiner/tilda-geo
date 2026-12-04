@@ -128,22 +128,23 @@ jobs:
   mirror:
     if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.mirror)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The first FTPS upload to Hetzner (~23 000 files) takes 1–2 h; later ones only send changes.
+    timeout-minutes: 180
     needs: build
     env:
       MIRROR_REPO: LeonhardFeiner/radweg
       MIRROR_DOMAIN: radweg.bfschweitenkirchen.de # also COUNTED_HOST in app/scripts/bike-share-map/visitCounter.ts
       SOURCE_BASE_URL: https://leonhardfeiner.github.io/tilda-geo/
       MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
-      # Hetzner Webhosting (Apache, SSH port 222): the BFS site's webspace, served there as
+      # Hetzner Webhosting S (Apache, no SSH: upload by FTPS): the BFS site's webspace, served there as
       # www.bfschweitenkirchen.de/radweg/ (HETZNER_BASE_URL; BFS_SITE_HOST/BFS_SITE_PATH in
-      # constants.ts). HETZNER_DEPLOY_PATH is that folder, e.g. public_html/radweg; it must end in
-      # "radweg", because the upload runs rsync --delete and must never point at the www site's root.
-      # The BFS site's own deploy leaves the folder alone (rsync --filter='P /radweg/').
+      # constants.ts). HETZNER_DEPLOY_PATH is that folder, public_html/radweg; nothing else is
+      # accepted, because the upload runs mirror --delete and must never point at the www site's root
+      # or the home directory. The BFS site's own deploy leaves the folder alone (--exclude ^radweg/).
       HETZNER_BASE_URL: https://www.bfschweitenkirchen.de/radweg/
       HETZNER_DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
       HETZNER_DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
-      HETZNER_DEPLOY_KEY: ${{ secrets.HETZNER_DEPLOY_KEY }}
+      HETZNER_DEPLOY_PASSWORD: ${{ secrets.HETZNER_DEPLOY_PASSWORD }}
       HETZNER_DEPLOY_PATH: ${{ secrets.HETZNER_DEPLOY_PATH }}
     steps:
       - name: Check for deploy keys
@@ -151,10 +152,10 @@ jobs:
         run: |
           gh=false; hz=false
           if [ -n "$MIRROR_DEPLOY_KEY" ]; then gh=true; else echo "MIRROR_DEPLOY_KEY not set; skipping the GitHub mirror repo."; fi
-          if [ -n "$HETZNER_DEPLOY_HOST" ] && [ -n "$HETZNER_DEPLOY_USER" ] && [ -n "$HETZNER_DEPLOY_KEY" ] && [ -n "$HETZNER_DEPLOY_PATH" ]; then
+          if [ -n "$HETZNER_DEPLOY_HOST" ] && [ -n "$HETZNER_DEPLOY_USER" ] && [ -n "$HETZNER_DEPLOY_PASSWORD" ] && [ -n "$HETZNER_DEPLOY_PATH" ]; then
             case "${HETZNER_DEPLOY_PATH%/}" in
-              *radweg) hz=true ;;
-              *) echo "::error::HETZNER_DEPLOY_PATH must be the radweg folder (end in 'radweg')"; exit 1 ;;
+              public_html/radweg|*/public_html/radweg) hz=true ;;
+              *) echo "::error::HETZNER_DEPLOY_PATH must be public_html/radweg"; exit 1 ;;
             esac
           else
             echo "HETZNER_DEPLOY_* not set; skipping the Hetzner upload."
@@ -245,10 +246,20 @@ jobs:
             echo "::error::Subdomain base URL still present after rewrite"
             exit 1
           fi
-          install -m 600 /dev/null ~/hetzner_key
-          printf '%s\n' "$HETZNER_DEPLOY_KEY" > ~/hetzner_key
-          mkdir -p ~/.ssh
-          ssh-keyscan -p 222 "$HETZNER_DEPLOY_HOST" >> ~/.ssh/known_hosts 2>/dev/null
-          rsync -az --delete --stats -e "ssh -p 222 -i $HOME/hetzner_key -o IdentitiesOnly=yes" \
-            _site/ "$HETZNER_DEPLOY_USER@$HETZNER_DEPLOY_HOST:$HETZNER_DEPLOY_PATH/" | tail -n 15
-          rm -f ~/hetzner_key
+          # Every build gives every file a new mtime and mirror re-sends files whose time differs:
+          # derive the time from the content instead, so only files that really changed are sent.
+          find _site -type f -print0 | xargs -0 sha256sum | while read -r h f; do
+            touch -d "@$((946684800 + 16#${h:0:7}))" "$f"
+          done
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          set -o pipefail # an lftp failure must fail the step despite | tail
+          export LFTP_PASSWORD="$HETZNER_DEPLOY_PASSWORD"
+          lftp -u "$HETZNER_DEPLOY_USER" --env-password "$HETZNER_DEPLOY_HOST" <<LFTP | tail -n 15
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set net:max-retries 5
+          set net:timeout 30
+          mirror --reverse --delete --parallel=8 --verbose=1 _site/ "$HETZNER_DEPLOY_PATH/"
+          bye
+          LFTP
