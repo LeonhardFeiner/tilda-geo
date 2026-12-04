@@ -69,8 +69,13 @@ current export, so run the export first.
    Hetzner Webhosting (the BFS site's account) as `https://www.bfschweitenkirchen.de/radweg/` once
    the `HETZNER_DEPLOY_{HOST,USER,PASSWORD,PATH}` secrets exist; the path must be
    `public_html/radweg` (mirror `--delete`; the BFS site's own deploy skips it with `--exclude ^radweg/`).
-   File times are derived from the content, so after the first upload (~23 000 files, 1–2 h) only
-   changed files are sent.
+   Once www is served by that webspace, the release uploads one `site.zip` instead plus
+   `hetzner-unpack.php` (into a random `radweg-deploy-*` folder, with a one-time token whose hash
+   is put into the script), unpacks it over HTTPS in ~20 s steps into `radweg.new`, swaps it for
+   `radweg` and deletes the old copy and the work folder: a few minutes even when a new OSM extract
+   changes every share page. Until then, or if that path fails before the swap, it falls back to
+   the file-by-file mirror (file times derived from the content, so only changed files are sent;
+   the first full upload of ~23 000 files takes 1–2 h).
    Canonical/og URLs are rewritten to the www address. `hetzner.htaccess` recreates GitHub Pages'
    behaviour on Apache under `/radweg/` (`/x` → `x.html`, `/radweg/404.html`, compression); the
    404 page knows the `/radweg/` prefix, so `/radweg/schweitenkirchen` opens that Gemeinde. Until

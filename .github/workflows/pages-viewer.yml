@@ -231,7 +231,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: _src
-          sparse-checkout: app/scripts/bike-share-map/hetzner.htaccess
+          sparse-checkout: |
+            app/scripts/bike-share-map/hetzner.htaccess
+            app/scripts/bike-share-map/hetzner-unpack.php
           sparse-checkout-cone-mode: false
 
       - name: Upload to Hetzner
@@ -246,20 +248,60 @@ jobs:
             echo "::error::Subdomain base URL still present after rewrite"
             exit 1
           fi
-          # Every build gives every file a new mtime and mirror re-sends files whose time differs:
-          # derive the time from the content instead, so only files that really changed are sent.
-          find _site -type f -print0 | xargs -0 sha256sum | while read -r h f; do
-            touch -d "@$((946684800 + 16#${h:0:7}))" "$f"
-          done
-          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp zip >/dev/null
           set -o pipefail # an lftp failure must fail the step despite | tail
           export LFTP_PASSWORD="$HETZNER_DEPLOY_PASSWORD"
-          lftp -u "$HETZNER_DEPLOY_USER" --env-password "$HETZNER_DEPLOY_HOST" <<LFTP | tail -n 15
-          set ftp:ssl-force true
-          set ftp:ssl-protect-data true
-          set ssl:verify-certificate true
-          set net:max-retries 5
-          set net:timeout 30
-          mirror --reverse --delete --parallel=8 --verbose=1 _site/ "$HETZNER_DEPLOY_PATH/"
-          bye
-          LFTP
+          ftp() {
+            lftp -u "$HETZNER_DEPLOY_USER" --env-password "$HETZNER_DEPLOY_HOST" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; set ssl:verify-certificate true; set net:max-retries 5; set net:timeout 30; $1; bye"
+          }
+          parent=$(dirname "${HETZNER_DEPLOY_PATH%/}")   # public_html = web root of www
+          target=$(basename "${HETZNER_DEPLOY_PATH%/}")  # radweg
+          site_root="${HETZNER_BASE_URL%/${target}/}/"
+
+          # Fast path: one archive by FTPS, unpacked on the server by hetzner-unpack.php (called
+          # over HTTPS with a one-time token), then swapped in whole. Needs the www domain to be
+          # served by this webspace; until then (or if anything in it fails before the swap)
+          # fall back to the file-by-file mirror below. The work folder starts with the target's
+          # name, so the BFS site's deploy (--exclude "^radweg(/|\.new/|\.old/|-deploy-)") leaves it alone.
+          work="${target}-deploy-$(openssl rand -hex 12)"
+          token=$(openssl rand -hex 32)
+          echo "::add-mask::$token"
+          sed -e "s/__TOKEN_SHA256__/$(printf '%s' "$token" | sha256sum | cut -c1-64)/" \
+              -e "s/__TARGET__/${target}/" \
+              _src/app/scripts/bike-share-map/hetzner-unpack.php > unpack.php
+          (cd _site && zip -q -r -X -0 ../site.zip .)   # -0: mostly PNG/msgpack, compression gains little
+          ls -l site.zip
+          call() { curl -sS --fail-with-body --max-time 55 -X POST --data-urlencode "token=$token" "$@" "${site_root}${work}/unpack.php"; }
+          cleanup_work() { ftp "rm -r -f \"$parent/$work\"" || echo "::warning::could not remove $parent/$work"; }
+          trap cleanup_work EXIT
+          fast=false
+          if ftp "mkdir -p \"$parent/$work\"; put -O \"$parent/$work\" unpack.php" \
+             && ping=$(call -d action=ping) && echo "ping: $ping" && grep -q '"zip":true' <<<"$ping" \
+             && ftp "put -O \"$parent/$work\" site.zip" \
+             && check=$(call -d action=check) && echo "check: $check" && grep -q '"ok":true' <<<"$check"; then
+            next=0
+            while :; do
+              r=$(call -d action=extract -d from=$next) || { echo "::warning::extract failed: $r"; break; }
+              echo "extract: $r"
+              next=$(jq -r .next <<<"$r")
+              if [ "$(jq -r .done <<<"$r")" = true ]; then fast=true; break; fi
+            done
+          else
+            echo "Archive unpacking not available (domain not on Hetzner yet?); using the file-by-file upload."
+          fi
+
+          if [ "$fast" = true ]; then
+            call -d action=swap
+            echo
+            for _ in $(seq 1 30); do
+              r=$(call -d action=cleanup) && echo "cleanup: $r"
+              [ "$(jq -r .done <<<"$r")" = true ] && break
+            done
+          else
+            # Slow path. Every build gives every file a new mtime and mirror re-sends files whose
+            # time differs: derive the time from the content instead, so only changed files are sent.
+            find _site -type f -print0 | xargs -0 sha256sum | while read -r h f; do
+              touch -d "@$((946684800 + 16#${h:0:7}))" "$f"
+            done
+            ftp "mirror --reverse --delete --parallel=8 --verbose=1 _site/ \"$HETZNER_DEPLOY_PATH/\"" | tail -n 15
+          fi
