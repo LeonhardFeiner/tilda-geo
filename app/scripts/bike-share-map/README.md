@@ -32,8 +32,9 @@ Until 2026-12-11 `output/` was committed on `local`; those commits are still in 
 | `siteIcon.ts`                                  | Favicon, touch icon, header logo (BFS/SPD/Grüne chevrons + bike); `icon.svg` by build.                     |
 | `constants.ts`                                 | `VIEWER_FILES` (output file names) and `VIEWER_PASS_THROUGH_DATASETS`.                                     |
 
-`output/` is committed except `output/stats.geojson`, `output/viewer/r/`, `output/viewer/daten/`
-and `output/viewer/vendor/`, which the build regenerates.
+`output/` is not in this branch: it lives on the orphan branch `data` (`dataBranch.sh`, see
+"Refreshing the data"), without `output/stats.geojson`, `output/viewer/r/`, `output/viewer/daten/`
+and `output/viewer/vendor/`, which the build regenerates. Get it with `bun run bike-share-map:data`.
 
 ## Refreshing the data
 
