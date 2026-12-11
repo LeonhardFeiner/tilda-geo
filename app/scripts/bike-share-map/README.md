@@ -72,7 +72,7 @@ current export, so run the export first.
    minutes). The BFS subdomain (`radweg.bfschweitenkirchen.de`) only changes on a release:
    publish a GitHub Release on the fork, or run the workflow by hand with `mirror` ticked
    (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). The mirror is the same build,
-   local pages included (`/konzept`, `/station`, `/umweg`; GitHub Pages serves `x.html` at `/x`),
+   local pages included (`/station`, `/umweg`; GitHub Pages serves `x.html` at `/x`),
    but unlinked there: the `viewer-detour` and `viewer-local-pages` metas are flipped to `off`.
    The same release job also uploads the build by FTPS (`lftp mirror`, Webhosting S has no SSH) to
    Hetzner Webhosting (the BFS site's account) as `https://www.bfschweitenkirchen.de/radweg/` once
@@ -136,68 +136,11 @@ The stress model and cost formula live in `detourRouting.ts` (tested in `detourR
 after changing it, rebuild the viewer before running `detourPage.test.ts` — the page test loads
 the built `detourRouting.js`.
 
-## Radwege tracker (`konzept.html`, served at `/konzept`)
+## Radwege tracker (moved)
 
-Every route of the Schweitenkirchen Radwegekonzept (WipflerPLAN, 07.06.2024, Lagepläne 5/1 and
-5/2) on a map, with what has publicly happened to it. One plan at a time; a bar of the progress
-groups is summary, legend and filter at once; "Neueste Vorgänge" lists the latest events; network,
-Baulastträger and the route list sit under "Mehr Filter". A click on a line replaces the overview
-with the route: status, latest event, announced date, then the timeline and the sources.
-"Ansicht: Dauer" (`?ansicht=dauer`) shows, for the routes the filters let through, a solid bar from the
-first to the last certain step (or the opening), pale from there to `stand`, the KUS-announced year dashed after it
-(`announcedYear`), and the routes without a step counted from the concept date.
-Unlisted and `noindex`; the mirror job in `pages-viewer.yml` deletes the page and its data.
+The Radwegekonzept tracker (formerly `konzept.html`) moved to the BFS site repo in 2026-12
+(`LeonhardFeiner/bfs`, `werkzeuge/radwegekonzept/`, history included) and is served at
+https://www.bfschweitenkirchen.de/radwegekonzept/. `/konzept` here forwards there
+(`PAGE_REDIRECTS`; on Hetzner a 301 in `hetzner.htaccess`). Its line extraction still reads this
+repo's database and `routing/cache/places-de.json`.
 
-- `radwege/routes.json`: the routes and their dated events (each with a public URL), transcribed
-  from schweitenkirchen-research (`Radwege-Schweitenkirchen-Aussagen-der-Gemeinde.md`). Edit
-  this to record progress; the build validates it (`radwegeData.ts`).
-- `radwege/lines.geojson`: the route lines, extracted from the vector Lagepläne
-  (`radwege/README.md`). Regenerate only when the plans or the route list change.
-- `radwege/gemeinde.geojson`: the Gemeinde boundary drawn as context (written by the extraction).
-- The group of a line is derived, never typed in (`radwegeStatus.ts`): built → "Vorhanden"; else
-  the latest certain step (Programm, Beschluss, Grunderwerb, Planung, Haushalt, Bau, Eröffnung)
-  on/after 07.06.2024 → "Schritte seit dem Konzept", before it → "Nur Schritte vor dem Konzept"
-  (a partial date counts as "since" only if all of it lies after), none → "Kein Schritt
-  gefunden". The latest step, not the first, so a route with one Beschluss in 2019 and nothing
-  since does not look like it is moving. "Was zu tun ist" (`?farbe=bedarf`) is the separate
-  question of what the plan needs: lines on an existing way (plan 5/1, dashed in 5/2) only need a
-  Freigabe, split by the surface the way keeps (asphalt / unbefestigt / nicht erfasst, from OSM; a
-  dashed 5/2 line without an OSM surface counts as asphalt, as its legend says), the rest "Aus-
-  oder Neubau nötig" (solid in 5/2, and 5/1 pieces that follow no way or only a
-  Staats-/Kreisstraße). There is no "Belag/Wegart geplant" mode on purpose: 5/1 paves nothing and
-  5/2 only recommends asphalt for new paths, so it would repeat this view; the map popup says per
-  piece what the plan says (`PLAN_SAYS`). A "Vorhanden" line that is no usable cycle path is
-  dashed in both views and listed apart in the totals (`vorhandenOhneRadweg`): usable is a path of
-  its own, signed or not, or an asphalt farm track; not usable is the carriageway, gravel/earth
-  (the Waldroute) or no OSM way. The Landkreis network of plan 5/2
-  (`radwege/landkreis.geojson`) is a context layer, on by default with plan 5/2
-  and "Beide" and off with 5/1 (the Lageplan 5/1 does not draw it); `?landkreis=an|aus` overrides
-  that until the plan changes.
-- Numbers and map stop at the Gemeinde boundary by default (`?gemeinde=alle` shows the parts
-  outside). Above the bar: the total km, number of routes, plan and scope (in the OSM modes also
-  "laut OpenStreetMap"); each group with km only, the shares are in the bar (tooltip). The checking
-  aids (Unsichere Stellen, Lage wie im Plan) sit in "Mehr Filter"; a link with one on opens it.
-- `baulast` is who builds and maintains; `grunderwerb` who buys the land, where a source says so
-  (often the Gemeinde for a Radweg along a Kreis- or Staatsstraße). The detail view shows both.
-- `korrekturen` in `routes.json`: dated corrections, listed under "Wer steht dahinter?" with the
-  author's disclosure and the contact for errors. Add one whenever a published entry changes.
-- "Neueste Vorgänge" shows the latest 8; `?seit=YYYY-MM-DD` (or the link under the list) every
-  event since that date.
-- "Einfärben nach" (`?farbe=weg|belag`, filter `?nur=`) colours bar, legend and lines by what
-  the route runs on today instead: OSM way class (`WEG`) or surface (`BELAG`), from the map
-  matching in `radwege/pipeline/assign.py`.
-- "Plan: Beide" (`?plan=beide`) shows each stretch once: Bestand, then plan 5/2, then what plan
-  5/1 adds where neither lies within 30 m (`kombi`); with "Trassen" set to Haupt or ergänzend, only the 5/2 lines of that kind count
-  (`kombiHaupt`, `kombiErgaenzend`), since a route can be Haupttrasse in one plan and ergänzend in
-  the other (Dietersdorf–Schweitenkirchen). "Nur innerhalb der Gemeindegrenze"
-  (`?gemeinde=innen`) hides what lies outside (`innen`) from map and all numbers. Both flags come
-  from cutting the lines in `radwegeData.ts` (`radwegeGeometry.ts`).
-- "Trassen" (`?netz=haupt|ergaenzend`): only the Haupt- or only the ergänzende Trassen (the
-  latter also without the Landkreis route); Bestand always shows. "Ansicht: Luftbild"
-  (`?ansicht=luftbild`): DOP20 orthophotos of the Bayerische Vermessungsverwaltung (open data). A new path beside a road is drawn offset to the side the plan
-  draws it on (`seite`, `richtung`, `strasse` from `assign.py`). "Prüfstellen" (`?pruefen=an`,
-  `radwege/pruefen.geojson` from `pipeline/check.py`) marks where the matching may be wrong.
-  Statements, citizen questions, announcements and events marked `uncertain` never count.
-
-`buildViewer.ts` writes the page and `konzept.json`; tests:
-`radwegeStatus.test.ts`, `radwegePage.test.ts` (jsdom, needs the built data file).

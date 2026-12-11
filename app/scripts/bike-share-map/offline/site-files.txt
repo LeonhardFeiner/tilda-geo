@@ -334,7 +334,6 @@ icon.svg
 impressum.html
 index.html
 konzept.html
-konzept.json
 lazy-darstellung-presence.json
 manifest.json
 methodik.html

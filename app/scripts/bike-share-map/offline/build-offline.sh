@@ -56,7 +56,4 @@ elif [ ! -e "$OFF/.deutschland" ]; then
   $PY fetch_tiles.py ofm "$OFF/basemap.mbtiles" 11.26 48.24 12.06 48.84 13 14
 fi
 
-step "Luftbild Konzeptgebiet (DOP20, ~800 MB)"
-$PY fetch_tiles.py dop "$OFF/dop.mbtiles" 11.52 48.45 11.69 48.575 10 18
-
 step "Fertig. Starten: start-windows.bat doppelklicken (oder: python3 serve.py)"

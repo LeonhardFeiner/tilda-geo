@@ -31,14 +31,15 @@ offline-karte/
   offline/
     basemap.mbtiles     "Hell" basemap, OpenMapTiles vector tiles (gzip pbf)
     ne2.mbtiles         shaded relief, low zooms
-    dop.mbtiles         DOP20 aerial images (Luftbild on /konzept)
     static/fonts, static/sprites
 ```
 
-`serve.py` serves `site/` at http://localhost:8000/ and rewrites the basemap and Luftbild URLs
-in the HTML it serves to `/offline/…` (the files on disk stay as deployed). Only "Hell" and the
-konzept page's Luftbild work offline; the other basemaps still need the internet. Tiles
-outside the downloaded area come back empty (HTTP 204).
+`serve.py` serves `site/` at http://localhost:8000/ and rewrites the basemap URLs in the HTML
+it serves to `/offline/…` (the files on disk stay as deployed). Only "Hell" works offline; the
+other basemaps still need the internet. Tiles outside the downloaded area come back empty (HTTP
+204). The Radwegekonzept page moved to the BFS site (2026-12); its folder there
+(`public/radwegekonzept/`) is self-contained, local tiles included, and runs offline from any
+static web server.
 
 ## Building it
 
@@ -54,8 +55,6 @@ python3 -I $S/fetch_tiles.py ne2 $OUT/offline/ne2.mbtiles 0 44 25 58 5 6
 # basemap: Germany at low zooms, Landkreise Pfaffenhofen + Freising in full detail
 python3 -I $S/fetch_tiles.py ofm $OUT/offline/basemap.mbtiles 5.8 47.2 15.1 55.1 0 9
 python3 -I $S/fetch_tiles.py ofm $OUT/offline/basemap.mbtiles 11.26 48.24 12.06 48.84 10 14
-# aerial images: konzept area (lines.geojson + ~1 km), native DOP20 resolution at zoom 18
-python3 -I $S/fetch_tiles.py dop $OUT/offline/dop.mbtiles 11.52 48.45 11.69 48.575 10 18
 ```
 
 All of Germany in full detail is ~200k tiles: don't scrape OpenFreeMap for that. Build
