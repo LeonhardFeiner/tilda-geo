@@ -13,10 +13,7 @@ RewriteCond %{HTTPS} off [OR]
 RewriteCond %{HTTP_HOST} ^bfschweitenkirchen\.de$ [NC]
 RewriteRule ^ https://www.bfschweitenkirchen.de%{REQUEST_URI} [L,R=301]
 
-# The Radwege tracker moved to the BFS site itself (konzept.html is a JS redirect for GitHub Pages)
-RewriteRule ^konzept(\.html)?$ https://www.bfschweitenkirchen.de/radwegekonzept/ [L,R=301]
-
-# GitHub Pages serves x.html at /x (station, umweg, methodik, impressum, r/<id>)
+# GitHub Pages serves x.html at /x (konzept, station, umweg, methodik, impressum, r/<id>)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}.html -f

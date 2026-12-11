@@ -1,0 +1,4711 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [715786203],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.55524, 48.518158],
+          [11.555582, 48.518124],
+          [11.556754, 48.518055],
+          [11.557306, 48.518032],
+          [11.557926, 48.517992]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [260654976],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.560236, 48.493367],
+          [11.55983, 48.49332],
+          [11.559376, 48.493335],
+          [11.558854, 48.493414],
+          [11.557938, 48.493624],
+          [11.557468, 48.493686],
+          [11.556969, 48.493685]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [377120739, 377123403],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.558883, 48.517865],
+          [11.559317, 48.517769],
+          [11.5597, 48.517668],
+          [11.560264, 48.5175],
+          [11.560711, 48.517383],
+          [11.5611, 48.517292],
+          [11.56143, 48.517228],
+          [11.561795, 48.517175]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [260654976],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.564172, 48.4943],
+          [11.563103, 48.493928],
+          [11.561963, 48.493646],
+          [11.561052, 48.493495]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [376971770, 398560232],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.562773, 48.517075],
+          [11.563383, 48.517013],
+          [11.563653, 48.516978],
+          [11.564318, 48.516867],
+          [11.565027, 48.516696],
+          [11.565597, 48.516539],
+          [11.566099, 48.516391]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [260654976],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.56834, 48.494647],
+          [11.567758, 48.494781],
+          [11.567598, 48.494795],
+          [11.567441, 48.494791],
+          [11.565602, 48.494583],
+          [11.564992, 48.494499]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [376971770],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.566861, 48.516163],
+          [11.568773, 48.515589],
+          [11.568559, 48.515476]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "feldweg",
+        "belag": "schotter",
+        "fromPlan": 0.0,
+        "osmWays": [627525499],
+        "flur": "genutzt"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.568559, 48.515476],
+          [11.568549, 48.515341],
+          [11.568561, 48.515274],
+          [11.568681, 48.51496],
+          [11.56881, 48.514702],
+          [11.568873, 48.514626],
+          [11.569251, 48.514459],
+          [11.569289, 48.514393],
+          [11.569244, 48.51417],
+          [11.569246, 48.513971]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "feldweg",
+        "belag": "schotter",
+        "fromPlan": 0.0,
+        "osmWays": [627525499, 994938773],
+        "flur": "genutzt"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.569435, 48.513438],
+          [11.569743, 48.513255],
+          [11.569797, 48.51323],
+          [11.570674, 48.512896],
+          [11.571303, 48.51271],
+          [11.571428, 48.51266],
+          [11.571502, 48.512624],
+          [11.571663, 48.512485],
+          [11.572087, 48.512274],
+          [11.572214, 48.51224]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [260654976],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.572306, 48.495078],
+          [11.571911, 48.49499],
+          [11.571649, 48.494916],
+          [11.57079, 48.49462],
+          [11.570611, 48.494567],
+          [11.570433, 48.494526],
+          [11.570031, 48.494505],
+          [11.56949, 48.49452],
+          [11.56915, 48.494538]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "feldweg",
+        "belag": "schotter",
+        "fromPlan": 0.0,
+        "osmWays": [42873220, 1000314648],
+        "flur": "genutzt"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.572789, 48.511829],
+          [11.572918, 48.511673],
+          [11.573924, 48.511017],
+          [11.573976, 48.510995],
+          [11.574144, 48.510961],
+          [11.574427, 48.510961],
+          [11.574829, 48.510923],
+          [11.574917, 48.51091],
+          [11.575361, 48.510815],
+          [11.575556, 48.510784]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [260654976],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.576495, 48.49556],
+          [11.576401, 48.49557],
+          [11.575522, 48.495551],
+          [11.574438, 48.495489],
+          [11.573965, 48.495422],
+          [11.573119, 48.495247]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "feldweg",
+        "belag": "schotter",
+        "fromPlan": 0.0,
+        "osmWays": [1000314647],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.576385, 48.510743],
+          [11.577765, 48.510733],
+          [11.577897, 48.510716],
+          [11.577966, 48.510698],
+          [11.578093, 48.510664],
+          [11.578199, 48.510624],
+          [11.578224, 48.510644]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23269502],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.578224, 48.510644],
+          [11.578279, 48.51068],
+          [11.578413, 48.510737],
+          [11.578552, 48.510771],
+          [11.578705, 48.510785],
+          [11.579058, 48.51077],
+          [11.579328, 48.510747],
+          [11.57967, 48.510707]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [260654976],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.580474, 48.495169],
+          [11.579696, 48.495229],
+          [11.578415, 48.495353],
+          [11.577348, 48.495405],
+          [11.576495, 48.49556]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.03,
+        "osmWays": [23269502, 292229339],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.580492, 48.510557],
+          [11.580935, 48.510445],
+          [11.581122, 48.510404],
+          [11.581389, 48.510379],
+          [11.58152, 48.51038],
+          [11.581543, 48.510392],
+          [11.581571, 48.510661],
+          [11.5816, 48.510762]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kein",
+        "belag": "kein",
+        "fromPlan": 0.14,
+        "osmWays": [55571732],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.5816, 48.510762],
+          [11.582611, 48.510934],
+          [11.582676, 48.510984]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [957014105],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.582676, 48.510984],
+          [11.58305, 48.510722],
+          [11.583263, 48.510547],
+          [11.583544, 48.510292],
+          [11.583679, 48.510136],
+          [11.583927, 48.509814],
+          [11.58423, 48.509361],
+          [11.584407, 48.509068]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195270],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.582473, 48.496265],
+          [11.582326, 48.496316],
+          [11.581971, 48.49639],
+          [11.581849, 48.49641],
+          [11.581454, 48.49645],
+          [11.581323, 48.49647]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [25399967],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.581323, 48.49647],
+          [11.581114, 48.496228],
+          [11.581096, 48.496148],
+          [11.581263, 48.495298],
+          [11.581263, 48.495255],
+          [11.581248, 48.495211]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [26717740],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585426, 48.498106],
+          [11.585142, 48.497997],
+          [11.584953, 48.497946],
+          [11.5847, 48.497901],
+          [11.584572, 48.497882],
+          [11.584308, 48.497863],
+          [11.584116, 48.497862],
+          [11.583993, 48.497874],
+          [11.583923, 48.497777]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195271],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.583923, 48.497777],
+          [11.583596, 48.497331],
+          [11.583316, 48.496834]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [378310362, 378445283],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.584591, 48.508518],
+          [11.58493, 48.50793],
+          [11.585055, 48.507732],
+          [11.585173, 48.507569],
+          [11.585486, 48.50722],
+          [11.586105, 48.506571]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [25480050, 590159219],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.586562, 48.506101],
+          [11.587488, 48.505145],
+          [11.587574, 48.505075],
+          [11.587772, 48.504949],
+          [11.588058, 48.504825],
+          [11.588309, 48.504752],
+          [11.588571, 48.5047]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [26717740],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.586207, 48.49835],
+          [11.586666, 48.498426],
+          [11.586998, 48.498473],
+          [11.589501, 48.498863]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4356116, 378310928],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.589898, 48.504648],
+          [11.592748, 48.504575]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [26717740, 49195272, 260656363],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.593356, 48.499545],
+          [11.593131, 48.49947],
+          [11.59289, 48.499404],
+          [11.591704, 48.499219],
+          [11.591119, 48.499117],
+          [11.590328, 48.49899]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48057070],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.593617, 48.504622],
+          [11.59389, 48.504611],
+          [11.594096, 48.504618],
+          [11.594979, 48.504563],
+          [11.596957, 48.504484]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [28405807],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.597626, 48.499682],
+          [11.596624, 48.49996],
+          [11.596359, 48.50001],
+          [11.596159, 48.500035],
+          [11.595874, 48.50005],
+          [11.595392, 48.500033],
+          [11.595179, 48.50001],
+          [11.594984, 48.499973],
+          [11.594349, 48.499795]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23141414, 23949569],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.600216, 48.553015],
+          [11.600003, 48.553398],
+          [11.599559, 48.554475],
+          [11.599524, 48.554583],
+          [11.600042, 48.554688],
+          [11.60085, 48.555011],
+          [11.601938, 48.55548],
+          [11.60226, 48.55563]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23141414],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.601483, 48.55029],
+          [11.601425, 48.550603],
+          [11.601285, 48.550998],
+          [11.601089, 48.551476],
+          [11.600722, 48.552154],
+          [11.600525, 48.55249]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48057070],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.597818, 48.504461],
+          [11.598711, 48.504461],
+          [11.599334, 48.504474],
+          [11.59942, 48.504429],
+          [11.599463, 48.504397],
+          [11.600138, 48.504438]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [514868275],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.600138, 48.504438],
+          [11.600684, 48.504484],
+          [11.60109, 48.50453]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [28405782, 1563978426],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.600849, 48.500264],
+          [11.60079, 48.500134],
+          [11.60066, 48.499929],
+          [11.600114, 48.499344],
+          [11.599443, 48.499437],
+          [11.598506, 48.499514]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23141414],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.601766, 48.547494],
+          [11.601647, 48.548032],
+          [11.601613, 48.548257],
+          [11.60157, 48.548709],
+          [11.601552, 48.549931],
+          [11.601483, 48.55029]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23141414],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.602433, 48.544736],
+          [11.602308, 48.54509],
+          [11.602195, 48.545493],
+          [11.602119, 48.545808],
+          [11.601883, 48.546935]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [204043058],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.602527, 48.555711],
+          [11.603028, 48.555946],
+          [11.603426, 48.55612],
+          [11.603598, 48.556194],
+          [11.604013, 48.556351],
+          [11.604198, 48.556409],
+          [11.604701, 48.556549],
+          [11.605087, 48.556638],
+          [11.605463, 48.556745]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23141414],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.604612, 48.542443],
+          [11.604536, 48.542518],
+          [11.602945, 48.543828],
+          [11.60291, 48.543866],
+          [11.602653, 48.544238]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [28405782, 1581546222, 1581546423],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.602072, 48.502602],
+          [11.601894, 48.502104],
+          [11.601781, 48.501896],
+          [11.60153, 48.501576],
+          [11.601086, 48.50112],
+          [11.600995, 48.50099],
+          [11.60096, 48.500891],
+          [11.600944, 48.5008],
+          [11.600898, 48.500392],
+          [11.600849, 48.500264]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [514868275, 1195266640],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.601893, 48.504636],
+          [11.602222, 48.504696],
+          [11.602802, 48.50483],
+          [11.60313, 48.504893],
+          [11.603398, 48.504928],
+          [11.603904, 48.504974],
+          [11.604213, 48.505018],
+          [11.604529, 48.505078],
+          [11.605137, 48.505217]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23141414],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.605581, 48.539657],
+          [11.605484, 48.54102],
+          [11.60515, 48.541807],
+          [11.604612, 48.542443]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [28405279],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.60421, 48.504774],
+          [11.603737, 48.5044],
+          [11.603295, 48.503886],
+          [11.602779, 48.50336]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [204043058],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606241, 48.557025],
+          [11.606469, 48.557122],
+          [11.606801, 48.557279],
+          [11.607222, 48.557506],
+          [11.607869, 48.557903],
+          [11.608769, 48.558516],
+          [11.609359, 48.559009]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23141414, 514019618],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.605465, 48.536858],
+          [11.605437, 48.537087],
+          [11.605441, 48.53759],
+          [11.605621, 48.539096]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51396899],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606071, 48.534361],
+          [11.605765, 48.535104],
+          [11.605664, 48.535597],
+          [11.605557, 48.536279]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51396900],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.607061, 48.531365],
+          [11.607007, 48.531821],
+          [11.606915, 48.532275],
+          [11.60638, 48.5336]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51396900],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.607845, 48.528683],
+          [11.607598, 48.529107],
+          [11.607315, 48.529856],
+          [11.607219, 48.530168],
+          [11.607127, 48.530801]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4356114, 953730303],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606129, 48.50518],
+          [11.606336, 48.504885],
+          [11.60691, 48.504165],
+          [11.607238, 48.50381],
+          [11.607334, 48.503746]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51014891],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606097, 48.505289],
+          [11.60637, 48.505296],
+          [11.606585, 48.50533],
+          [11.606817, 48.505389],
+          [11.607236, 48.505522],
+          [11.607669, 48.505648]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [1195266637],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.607669, 48.505648],
+          [11.607336, 48.505905],
+          [11.607105, 48.506181],
+          [11.607056, 48.506265],
+          [11.606985, 48.506439],
+          [11.606894, 48.506748],
+          [11.606838, 48.506787]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [155847379],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606838, 48.506787],
+          [11.606813, 48.506921],
+          [11.606777, 48.507553],
+          [11.606782, 48.507823]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51264300, 1583732030],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606745, 48.510658],
+          [11.606723, 48.510838],
+          [11.606744, 48.510966],
+          [11.606795, 48.511081],
+          [11.606905, 48.511226],
+          [11.607034, 48.511328],
+          [11.607626, 48.51171],
+          [11.607748, 48.511873],
+          [11.607803, 48.512005],
+          [11.60783, 48.512186],
+          [11.607814, 48.512642]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [155847379],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606782, 48.507823],
+          [11.606826, 48.508601],
+          [11.606697, 48.508665]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48043051, 155847383],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.606697, 48.508665],
+          [11.606696, 48.509596],
+          [11.606804, 48.509656],
+          [11.606803, 48.509828],
+          [11.606757, 48.510097]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [204043058],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.609359, 48.559009],
+          [11.609945, 48.559509],
+          [11.610351, 48.559814],
+          [11.610917, 48.560205],
+          [11.611604, 48.560645]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51396900],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.61004, 48.526301],
+          [11.609871, 48.526501],
+          [11.609412, 48.526901],
+          [11.609092, 48.527199],
+          [11.60844, 48.5279],
+          [11.608222, 48.528186]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51264300],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.607802, 48.513201],
+          [11.607794, 48.513744],
+          [11.607743, 48.514195],
+          [11.607685, 48.514509],
+          [11.607482, 48.515129],
+          [11.607509, 48.515262],
+          [11.607553, 48.515348]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51264300],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.608011, 48.51574],
+          [11.608194, 48.515874],
+          [11.608391, 48.515992],
+          [11.608633, 48.516086],
+          [11.608725, 48.516069]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [1583672365],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.608725, 48.516069],
+          [11.609308, 48.516284],
+          [11.609878, 48.516632]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [514017716],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.609878, 48.516632],
+          [11.610105, 48.516846],
+          [11.610206, 48.516961],
+          [11.610329, 48.517122],
+          [11.610434, 48.517289]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4356114],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.608148, 48.503489],
+          [11.608291, 48.503392],
+          [11.608423, 48.50329],
+          [11.608647, 48.503064],
+          [11.60889, 48.502793],
+          [11.609041, 48.502592],
+          [11.609661, 48.501829]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51396900],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.61038, 48.523425],
+          [11.610361, 48.525236],
+          [11.610312, 48.525688]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [204043058],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.612233, 48.561028],
+          [11.613041, 48.561525],
+          [11.613375, 48.561756],
+          [11.613793, 48.56206],
+          [11.614542, 48.562716]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51396900],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.610308, 48.520596],
+          [11.610438, 48.521457],
+          [11.610453, 48.522003],
+          [11.610395, 48.522867]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51396900],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.610754, 48.517811],
+          [11.610821, 48.51794],
+          [11.610915, 48.518485],
+          [11.61085, 48.518753],
+          [11.610777, 48.518976],
+          [11.61045, 48.519477],
+          [11.610287, 48.519825],
+          [11.610264, 48.51996],
+          [11.610251, 48.520142],
+          [11.610308, 48.520596]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [47894542, 1570452234],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.610153, 48.500926],
+          [11.610397, 48.500429],
+          [11.610804, 48.499871],
+          [11.611553, 48.498945],
+          [11.611578, 48.498902]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [47894542],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.611882, 48.498375],
+          [11.611976, 48.498205],
+          [11.612886, 48.496219]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [47894542],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.613132, 48.495684],
+          [11.613736, 48.49437],
+          [11.613978, 48.493941],
+          [11.614174, 48.49355]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [47894542, 259741806],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.614501, 48.493119],
+          [11.614633, 48.493016],
+          [11.614874, 48.492856],
+          [11.615237, 48.492651],
+          [11.61545, 48.492539],
+          [11.615728, 48.492409],
+          [11.616183, 48.49221],
+          [11.616537, 48.492075],
+          [11.616779, 48.491993],
+          [11.61709, 48.491902],
+          [11.617605, 48.491784],
+          [11.617866, 48.491734]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [259741805, 259741806, 953799524],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.617866, 48.491734],
+          [11.61898, 48.491519],
+          [11.619496, 48.491401],
+          [11.619999, 48.49126],
+          [11.620239, 48.491174],
+          [11.620697, 48.490977],
+          [11.620966, 48.490838],
+          [11.621064, 48.490774]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [259741805, 475288955],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.621672, 48.490284],
+          [11.621797, 48.490123],
+          [11.621884, 48.489951],
+          [11.621936, 48.489819],
+          [11.622006, 48.48955],
+          [11.622082, 48.489329],
+          [11.622174, 48.48911],
+          [11.622332, 48.48881],
+          [11.622648, 48.488357],
+          [11.622749, 48.488238],
+          [11.622992, 48.488019],
+          [11.623084, 48.487951],
+          [11.62322, 48.48788]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [97874078, 829412806],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.623248, 48.48787],
+          [11.623491, 48.487789],
+          [11.623689, 48.487752],
+          [11.624089, 48.487696],
+          [11.624415, 48.487631],
+          [11.624971, 48.487459],
+          [11.625032, 48.487436],
+          [11.62536, 48.487275],
+          [11.62623, 48.486766],
+          [11.626859, 48.486592]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195277],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.627811, 48.486256],
+          [11.627848, 48.48603],
+          [11.627878, 48.485942],
+          [11.627947, 48.485813],
+          [11.628314, 48.48543],
+          [11.628679, 48.485021]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195279, 97874080],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.629277, 48.484204],
+          [11.629941, 48.483248],
+          [11.630018, 48.48312],
+          [11.630086, 48.48299],
+          [11.630435, 48.482057]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195279],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.630708, 48.481559],
+          [11.630733, 48.481516],
+          [11.631687, 48.480304],
+          [11.632216, 48.479561]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [259747391],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.632755, 48.478802],
+          [11.633278, 48.478066],
+          [11.63368, 48.477591],
+          [11.63439, 48.476925],
+          [11.634674, 48.47667]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [35470520, 259747391],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.634674, 48.47667],
+          [11.635081, 48.476306],
+          [11.635161, 48.476214],
+          [11.635487, 48.475602],
+          [11.635632, 48.475287],
+          [11.635667, 48.475248],
+          [11.635814, 48.475095],
+          [11.636041, 48.474925],
+          [11.636447, 48.474683],
+          [11.636757, 48.474441],
+          [11.636876, 48.474331]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [35470520],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.636876, 48.474331],
+          [11.637103, 48.474104],
+          [11.637869, 48.47319],
+          [11.639078, 48.471924]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [35470520],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.639078, 48.471924],
+          [11.63933, 48.471657],
+          [11.639357, 48.471614],
+          [11.63944, 48.471442],
+          [11.639506, 48.471267],
+          [11.639528, 48.471087],
+          [11.639508, 48.470862],
+          [11.639438, 48.470641],
+          [11.639348, 48.470471],
+          [11.639174, 48.470226],
+          [11.639047, 48.470017],
+          [11.638977, 48.469843],
+          [11.638959, 48.469708],
+          [11.63896, 48.469574],
+          [11.63901, 48.469443],
+          [11.639121, 48.469278]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [35470520],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.639121, 48.469278],
+          [11.639289, 48.469134],
+          [11.639434, 48.469037],
+          [11.639489, 48.46901],
+          [11.639721, 48.468912],
+          [11.640208, 48.468743],
+          [11.640656, 48.468628],
+          [11.641922, 48.468418]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [35470520],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.642766, 48.468247],
+          [11.643079, 48.468163],
+          [11.643435, 48.468032],
+          [11.643754, 48.467864],
+          [11.64394, 48.467733],
+          [11.644151, 48.467557],
+          [11.64447, 48.467212],
+          [11.644793, 48.466924],
+          [11.645081, 48.466733],
+          [11.645868, 48.466383]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "vorrang",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [35470520, 259747393],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.645868, 48.466383],
+          [11.646458, 48.466142],
+          [11.646781, 48.465966],
+          [11.647086, 48.46566],
+          [11.647115, 48.465616],
+          [11.647262, 48.46531],
+          [11.647383, 48.46495]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [207451828],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.55719, 48.502676],
+          [11.559456, 48.502541],
+          [11.559859, 48.50248]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [581538935, 591002975],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.559993, 48.528244],
+          [11.560336, 48.528396],
+          [11.560932, 48.528705],
+          [11.56098, 48.528738],
+          [11.561211, 48.528908],
+          [11.561453, 48.529129],
+          [11.561709, 48.529453],
+          [11.561861, 48.529605],
+          [11.562096, 48.529772],
+          [11.562262, 48.529853],
+          [11.5625, 48.529944],
+          [11.56269, 48.529997],
+          [11.563017, 48.530068]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [207451828],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.560683, 48.502353],
+          [11.561342, 48.502251],
+          [11.562716, 48.502012],
+          [11.563965, 48.501808]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [398554134, 591002975, 637769326],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.563017, 48.530068],
+          [11.563466, 48.53014],
+          [11.563681, 48.53016],
+          [11.564031, 48.530174],
+          [11.564656, 48.530162],
+          [11.565413, 48.530111],
+          [11.567161, 48.529946]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [207451828],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.56479, 48.501678],
+          [11.566113, 48.501465],
+          [11.567141, 48.501227],
+          [11.567937, 48.500971]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.567978, 48.564668],
+          [11.56864, 48.564337],
+          [11.570096, 48.563564]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [398554134, 581541203],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.567161, 48.529946],
+          [11.567556, 48.529897],
+          [11.567816, 48.529852],
+          [11.568074, 48.529797],
+          [11.56886, 48.529587],
+          [11.569117, 48.529525],
+          [11.569313, 48.529486],
+          [11.569714, 48.529429],
+          [11.569986, 48.52941],
+          [11.570259, 48.529407],
+          [11.570464, 48.529415]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.570759, 48.563214],
+          [11.571402, 48.562877],
+          [11.572902, 48.561954],
+          [11.573349, 48.561747]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [207451828],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.568688, 48.500724],
+          [11.569115, 48.500582],
+          [11.571127, 48.499815],
+          [11.571494, 48.499694],
+          [11.571682, 48.499641]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [581541203],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.571313, 48.529491],
+          [11.572262, 48.529589],
+          [11.573352, 48.529678],
+          [11.574241, 48.529725],
+          [11.575061, 48.52978],
+          [11.575263, 48.529806],
+          [11.575528, 48.529853]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.574067, 48.561428],
+          [11.574299, 48.561332],
+          [11.575133, 48.561022],
+          [11.575827, 48.560833],
+          [11.576229, 48.560781],
+          [11.576434, 48.56077],
+          [11.577116, 48.560765],
+          [11.577593, 48.560754],
+          [11.577928, 48.560709],
+          [11.578122, 48.560666]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [1322914606],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.572495, 48.499446],
+          [11.572884, 48.499361],
+          [11.575255, 48.498931],
+          [11.575642, 48.498841],
+          [11.575956, 48.498753],
+          [11.576261, 48.498651],
+          [11.576439, 48.498583]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [581541203],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.575528, 48.529853],
+          [11.575915, 48.529941],
+          [11.576732, 48.530169],
+          [11.576928, 48.530209],
+          [11.577195, 48.530243],
+          [11.578748, 48.530387]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.578122, 48.560666],
+          [11.578317, 48.560623],
+          [11.578689, 48.560506],
+          [11.579806, 48.560062],
+          [11.580518, 48.559706],
+          [11.580851, 48.559477]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [197392270, 1322914606],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.576439, 48.498583],
+          [11.57684, 48.498411],
+          [11.577055, 48.4983],
+          [11.577853, 48.497804],
+          [11.578064, 48.49769],
+          [11.578308, 48.497606],
+          [11.57887, 48.497443],
+          [11.57904, 48.497367],
+          [11.579805, 48.496986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [57854258, 398554135],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.579959, 48.530494],
+          [11.580995, 48.530577],
+          [11.581671, 48.530616],
+          [11.582551, 48.530654],
+          [11.582819, 48.530679],
+          [11.583083, 48.530724],
+          [11.583271, 48.530775],
+          [11.583628, 48.530905],
+          [11.583798, 48.530978]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.581353, 48.559053],
+          [11.581509, 48.558902],
+          [11.582884, 48.557472],
+          [11.58319, 48.557167]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [418063757],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.58043, 48.514657],
+          [11.580556, 48.514355],
+          [11.580577, 48.514265],
+          [11.580589, 48.514081],
+          [11.580577, 48.513761],
+          [11.580581, 48.513711],
+          [11.580598, 48.513667]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [364362293],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.580598, 48.513667],
+          [11.580649, 48.513578],
+          [11.580688, 48.513545],
+          [11.580812, 48.513469],
+          [11.580904, 48.513435],
+          [11.580958, 48.513426],
+          [11.581972, 48.513421]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [418063757],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.581026, 48.517358],
+          [11.581005, 48.516668],
+          [11.581027, 48.516573],
+          [11.581184, 48.516225],
+          [11.58121, 48.516133],
+          [11.581203, 48.515996],
+          [11.581157, 48.515869],
+          [11.581094, 48.515789],
+          [11.580985, 48.515674],
+          [11.58066, 48.515383],
+          [11.580552, 48.515255]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [197391444],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.580579, 48.504123],
+          [11.58056, 48.503807],
+          [11.580592, 48.50349],
+          [11.580647, 48.503313],
+          [11.580749, 48.503097],
+          [11.580831, 48.502973],
+          [11.581009, 48.50278],
+          [11.581101, 48.502713],
+          [11.581497, 48.502521]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [197391444],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.581398, 48.506522],
+          [11.581242, 48.506385],
+          [11.58115, 48.506264],
+          [11.580992, 48.505966],
+          [11.580892, 48.505751],
+          [11.580842, 48.505619],
+          [11.580753, 48.505309],
+          [11.580657, 48.504681]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [418063757],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.582073, 48.519981],
+          [11.581998, 48.518993],
+          [11.581954, 48.518774],
+          [11.581931, 48.518723],
+          [11.581761, 48.518538],
+          [11.581455, 48.518367],
+          [11.581306, 48.518276],
+          [11.581207, 48.518198],
+          [11.581128, 48.518116],
+          [11.581102, 48.518061],
+          [11.581062, 48.517925]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.583647, 48.556699],
+          [11.583905, 48.55643],
+          [11.584479, 48.555862],
+          [11.584871, 48.555433],
+          [11.585094, 48.555203],
+          [11.58535, 48.554988],
+          [11.585577, 48.554817]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [42865294, 418063757],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.583387, 48.522418],
+          [11.582988, 48.521501],
+          [11.582942, 48.52142],
+          [11.582872, 48.521365],
+          [11.582791, 48.521328],
+          [11.582674, 48.5213],
+          [11.582478, 48.521291],
+          [11.582384, 48.52128],
+          [11.582302, 48.521232],
+          [11.582242, 48.521094],
+          [11.582304, 48.521024],
+          [11.582231, 48.520958],
+          [11.582182, 48.520857],
+          [11.582143, 48.520541]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23269506],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.58467, 48.507841],
+          [11.5842, 48.507659],
+          [11.583072, 48.507242],
+          [11.582668, 48.507073],
+          [11.58231, 48.506944]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [197391448],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.58252, 48.502132],
+          [11.583278, 48.501815],
+          [11.583815, 48.501529],
+          [11.583967, 48.501436],
+          [11.584106, 48.501334],
+          [11.584282, 48.501193],
+          [11.584433, 48.50104],
+          [11.584589, 48.500837],
+          [11.584673, 48.500711],
+          [11.584772, 48.50054],
+          [11.584835, 48.50041]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51479557, 51481556],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585845, 48.541884],
+          [11.585569, 48.542488],
+          [11.585127, 48.54353],
+          [11.584982, 48.543839]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51479556, 1101861181],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585094, 48.544436],
+          [11.5858, 48.545423],
+          [11.586001, 48.545661],
+          [11.586401, 48.546102]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [42865294],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585103, 48.524988],
+          [11.584822, 48.524675],
+          [11.584355, 48.524027],
+          [11.583802, 48.523155],
+          [11.583681, 48.522943]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [104383593, 400554813],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.582581, 48.496137],
+          [11.582576, 48.496045],
+          [11.582439, 48.495128],
+          [11.582414, 48.494899],
+          [11.582414, 48.494576],
+          [11.582452, 48.494347]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [104383593],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.582647, 48.493773],
+          [11.583078, 48.492717],
+          [11.583291, 48.492141],
+          [11.583353, 48.491825],
+          [11.583372, 48.491643]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [514020540, 581541204],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585416, 48.533646],
+          [11.585442, 48.533735],
+          [11.585607, 48.53413],
+          [11.585858, 48.53465],
+          [11.586325, 48.535792]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "feldweg",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [23679189, 608856940],
+        "flur": "kein"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585994, 48.530436],
+          [11.585887, 48.530516],
+          [11.585835, 48.530568],
+          [11.585766, 48.530664],
+          [11.585702, 48.530808],
+          [11.58566, 48.530983],
+          [11.585615, 48.531107],
+          [11.585352, 48.531471],
+          [11.585335, 48.531518]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "feldweg",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [23679189, 608856940],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585335, 48.531518],
+          [11.585315, 48.531573],
+          [11.584877, 48.531623],
+          [11.584766, 48.531658],
+          [11.584707, 48.531604]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [514020540, 898089889],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.584358, 48.531304],
+          [11.584581, 48.531487],
+          [11.584782, 48.53168],
+          [11.584959, 48.531924],
+          [11.585062, 48.532129],
+          [11.585121, 48.532306],
+          [11.585198, 48.532609],
+          [11.585338, 48.53338],
+          [11.585416, 48.533646]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.586188, 48.554403],
+          [11.586853, 48.554013],
+          [11.587338, 48.553695],
+          [11.587516, 48.553558],
+          [11.588061, 48.553093],
+          [11.588623, 48.552638],
+          [11.588774, 48.552545],
+          [11.588948, 48.552474],
+          [11.589142, 48.55243],
+          [11.589278, 48.552417]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [581541204],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.587154, 48.539175],
+          [11.587134, 48.539265],
+          [11.587047, 48.539483],
+          [11.586219, 48.541098]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [197391448],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.584984, 48.499804],
+          [11.584983, 48.499623],
+          [11.584938, 48.499445],
+          [11.584814, 48.499186],
+          [11.584574, 48.498763],
+          [11.584244, 48.498217],
+          [11.583993, 48.497874]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [104383593],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.583384, 48.491082],
+          [11.583405, 48.490445],
+          [11.58343, 48.490127],
+          [11.583626, 48.488815]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "feldweg",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [42865305],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.58744, 48.527288],
+          [11.587309, 48.527191],
+          [11.586812, 48.526766],
+          [11.585703, 48.525735]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [581541204],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.586543, 48.536331],
+          [11.586884, 48.537252],
+          [11.587006, 48.53765],
+          [11.587117, 48.538095],
+          [11.587177, 48.538454],
+          [11.587198, 48.53877],
+          [11.587182, 48.538996],
+          [11.587154, 48.539175]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [581541205],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.587131, 48.546887],
+          [11.587526, 48.547361],
+          [11.58786, 48.547856],
+          [11.588023, 48.548153],
+          [11.588199, 48.548589],
+          [11.588321, 48.548988],
+          [11.588384, 48.549347],
+          [11.588408, 48.549663]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [104383593, 953799522],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.583719, 48.488248],
+          [11.583754, 48.488067],
+          [11.5839, 48.487528],
+          [11.584042, 48.487175],
+          [11.584202, 48.486874],
+          [11.584397, 48.486581],
+          [11.58449, 48.48646],
+          [11.584598, 48.486343],
+          [11.58468, 48.486269],
+          [11.584819, 48.486168],
+          [11.58492, 48.486106],
+          [11.585084, 48.486023]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "feldweg",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [608856940],
+        "flur": "kein"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.586457, 48.530003],
+          [11.586591, 48.529735],
+          [11.586664, 48.529644],
+          [11.586863, 48.529457],
+          [11.586925, 48.529359],
+          [11.586965, 48.529199],
+          [11.586961, 48.528663],
+          [11.586942, 48.528488],
+          [11.586913, 48.528376],
+          [11.586926, 48.528214],
+          [11.587, 48.528098],
+          [11.587005, 48.528092]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "feldweg",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [608856940],
+        "flur": "genutzt"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.587005, 48.528092],
+          [11.587153, 48.527914],
+          [11.587192, 48.527849]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [581541205],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.588408, 48.549663],
+          [11.588417, 48.549984],
+          [11.588453, 48.550304],
+          [11.588508, 48.55053],
+          [11.58856, 48.550664],
+          [11.588608, 48.55075],
+          [11.58873, 48.550914],
+          [11.588801, 48.550993],
+          [11.588923, 48.551104],
+          [11.589189, 48.551315],
+          [11.589484, 48.551509]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4448994, 23159964, 272869600],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.589278, 48.552417],
+          [11.589346, 48.552412],
+          [11.589552, 48.552425],
+          [11.589749, 48.552471],
+          [11.59011, 48.552604],
+          [11.590818, 48.552886],
+          [11.591391, 48.553139],
+          [11.591552, 48.553225],
+          [11.591701, 48.55332],
+          [11.592097, 48.553636],
+          [11.592199, 48.553696]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [953799522],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.585801, 48.485705],
+          [11.58735, 48.485035],
+          [11.587756, 48.484866],
+          [11.588053, 48.484753],
+          [11.588296, 48.48467],
+          [11.58873, 48.484534]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23679188, 581541205],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.590119, 48.551857],
+          [11.590829, 48.55224],
+          [11.591042, 48.552376],
+          [11.591156, 48.552466],
+          [11.591302, 48.552606],
+          [11.59152, 48.552838],
+          [11.591714, 48.553067],
+          [11.591745, 48.553123],
+          [11.591758, 48.553196],
+          [11.591735, 48.553254],
+          [11.591678, 48.5533]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23159964],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.592838, 48.553786],
+          [11.59311, 48.553783],
+          [11.593247, 48.553792],
+          [11.593903, 48.553914],
+          [11.594861, 48.554152],
+          [11.59553, 48.554234],
+          [11.596152, 48.554422]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4264772],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.589995, 48.484166],
+          [11.590555, 48.483968],
+          [11.591669, 48.483508],
+          [11.592451, 48.483216]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [23159964],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.596899, 48.554626],
+          [11.597425, 48.554718],
+          [11.597766, 48.554721],
+          [11.598104, 48.554699],
+          [11.598571, 48.554635],
+          [11.598768, 48.554601],
+          [11.599189, 48.554576]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4264772],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.593214, 48.482954],
+          [11.593528, 48.482867],
+          [11.593791, 48.482817],
+          [11.593992, 48.482793],
+          [11.594196, 48.482781],
+          [11.594469, 48.482782],
+          [11.596238, 48.48286],
+          [11.596647, 48.482864]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4264772],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.597449, 48.482795],
+          [11.597777, 48.482737],
+          [11.597969, 48.482693],
+          [11.601404, 48.481852]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [514007088],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.60011, 48.499339],
+          [11.599825, 48.499025],
+          [11.59968, 48.49876],
+          [11.599591, 48.498539],
+          [11.599519, 48.498217],
+          [11.599515, 48.498162],
+          [11.599546, 48.498011]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [24012384],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.600635, 48.49742],
+          [11.602246, 48.49702],
+          [11.602501, 48.496936],
+          [11.60273, 48.49683],
+          [11.602913, 48.496586],
+          [11.603085, 48.496135]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4264772],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.601404, 48.481852],
+          [11.601783, 48.481752],
+          [11.60228, 48.481606],
+          [11.60289, 48.481408],
+          [11.60349, 48.481196],
+          [11.604181, 48.480909],
+          [11.605017, 48.480521]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [24012384],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.603271, 48.495603],
+          [11.603269, 48.495248],
+          [11.603219, 48.495026],
+          [11.603232, 48.494951],
+          [11.60337, 48.494694],
+          [11.603557, 48.494446],
+          [11.603857, 48.494146],
+          [11.604281, 48.493806],
+          [11.604559, 48.49361]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [24012384],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.605214, 48.49326],
+          [11.605548, 48.4931],
+          [11.607034, 48.492534],
+          [11.607469, 48.492307],
+          [11.607522, 48.492265],
+          [11.607708, 48.492032],
+          [11.607751, 48.491903]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4264772],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.605017, 48.480521],
+          [11.606855, 48.479659],
+          [11.607563, 48.479305],
+          [11.607773, 48.479189],
+          [11.607967, 48.479061],
+          [11.608225, 48.478851]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51014893],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.608445, 48.505648],
+          [11.608783, 48.505575],
+          [11.60903, 48.505498],
+          [11.609711, 48.505227]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [24012384],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.607901, 48.491354],
+          [11.607947, 48.491177],
+          [11.608114, 48.490822],
+          [11.608232, 48.490713],
+          [11.608793, 48.490396],
+          [11.60884, 48.490361],
+          [11.609077, 48.490148],
+          [11.609651, 48.489485]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195274],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.608647, 48.478304],
+          [11.608857, 48.477769],
+          [11.609016, 48.477418],
+          [11.609154, 48.477158],
+          [11.609368, 48.47682]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [24012384],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.610076, 48.488996],
+          [11.610178, 48.488879],
+          [11.610406, 48.488494],
+          [11.610455, 48.488278],
+          [11.610448, 48.487955],
+          [11.610478, 48.487682],
+          [11.610581, 48.487184],
+          [11.610628, 48.486868],
+          [11.610625, 48.486825]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "radweg",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [47845936],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.611051, 48.50491],
+          [11.612986, 48.504594],
+          [11.613533, 48.504554],
+          [11.613876, 48.504547],
+          [11.614288, 48.504549],
+          [11.614493, 48.504565]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195274],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.609784, 48.476284],
+          [11.610227, 48.475821],
+          [11.610501, 48.475558],
+          [11.610716, 48.475379],
+          [11.610945, 48.475209],
+          [11.611389, 48.474921],
+          [11.612081, 48.474545]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [24012384, 24012409],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.610626, 48.486259],
+          [11.610722, 48.485491],
+          [11.610766, 48.485301],
+          [11.610905, 48.48501],
+          [11.611064, 48.484026]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [24012437, 1570457592],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.61198, 48.480763],
+          [11.611916, 48.480401],
+          [11.611789, 48.480096],
+          [11.61146, 48.479546],
+          [11.611259, 48.479254],
+          [11.611106, 48.479005],
+          [11.610957, 48.478804],
+          [11.610815, 48.478723]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [475288951, 1570454646],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.611315, 48.483358],
+          [11.611847, 48.482419],
+          [11.612027, 48.481766],
+          [11.612056, 48.48163],
+          [11.612042, 48.481319]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195274],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.612729, 48.474193],
+          [11.613183, 48.473924],
+          [11.613467, 48.473731],
+          [11.61432, 48.473092],
+          [11.614968, 48.472572]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "radweg",
+        "belag": "unbekannt",
+        "fromPlan": 0.0,
+        "osmWays": [47845936],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.615358, 48.50466],
+          [11.615688, 48.504726],
+          [11.616266, 48.504874],
+          [11.616701, 48.505011],
+          [11.617113, 48.505178],
+          [11.618222, 48.505721]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195274, 953799521, 972020649],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.615482, 48.472136],
+          [11.615954, 48.471744],
+          [11.616111, 48.471595],
+          [11.61628, 48.471345],
+          [11.616333, 48.471213],
+          [11.616342, 48.471169],
+          [11.616326, 48.471079],
+          [11.616266, 48.470997],
+          [11.616042, 48.470775],
+          [11.615998, 48.47072],
+          [11.615971, 48.47063],
+          [11.615976, 48.470569],
+          [11.616008, 48.470479]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4439691],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.619005, 48.506249],
+          [11.619541, 48.506597],
+          [11.619765, 48.506767],
+          [11.620255, 48.507203],
+          [11.62068, 48.507613],
+          [11.620862, 48.507748],
+          [11.62111, 48.507903],
+          [11.621166, 48.507929]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195276],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.616709, 48.46969],
+          [11.617198, 48.469256],
+          [11.617916, 48.468598],
+          [11.618781, 48.467902]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.621778, 48.541717],
+          [11.621669, 48.5415],
+          [11.621456, 48.540924],
+          [11.621395, 48.540607],
+          [11.62132, 48.539695],
+          [11.621309, 48.539421]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.621331, 48.538835],
+          [11.621356, 48.53861],
+          [11.621409, 48.538342],
+          [11.621489, 48.538123],
+          [11.621571, 48.537999],
+          [11.621735, 48.537801],
+          [11.621951, 48.537627],
+          [11.622201, 48.537475],
+          [11.622552, 48.537337],
+          [11.622995, 48.537222],
+          [11.623511, 48.53711]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.622783, 48.544404],
+          [11.622332, 48.542942],
+          [11.622254, 48.54263],
+          [11.622055, 48.542245]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.624401, 48.549851],
+          [11.624049, 48.549521],
+          [11.6238, 48.549307],
+          [11.623359, 48.548853],
+          [11.623261, 48.548735],
+          [11.623178, 48.548612],
+          [11.623086, 48.548443],
+          [11.623012, 48.54827],
+          [11.622907, 48.547734]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.622898, 48.547125],
+          [11.623016, 48.546079],
+          [11.622935, 48.544895],
+          [11.622783, 48.544404]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [44374777],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.624266, 48.562767],
+          [11.624513, 48.562684],
+          [11.625395, 48.562424],
+          [11.626168, 48.562039],
+          [11.626859, 48.561736],
+          [11.626966, 48.561678],
+          [11.627208, 48.561515]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49195276, 50058796],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.619198, 48.46747],
+          [11.619834, 48.466721],
+          [11.620913, 48.465516]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4439691],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.621845, 48.508195],
+          [11.622166, 48.508276],
+          [11.6225, 48.508326],
+          [11.622772, 48.508351],
+          [11.623664, 48.50836],
+          [11.624676, 48.50848],
+          [11.625539, 48.508629],
+          [11.625939, 48.50869]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.624334, 48.536984],
+          [11.625541, 48.536802],
+          [11.626339, 48.536663],
+          [11.626935, 48.53655],
+          [11.62758, 48.536392]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.628128, 48.551261],
+          [11.627442, 48.551224],
+          [11.626965, 48.551181],
+          [11.626565, 48.551112],
+          [11.62631, 48.551044],
+          [11.625888, 48.550888],
+          [11.62556, 48.550721],
+          [11.625246, 48.550544],
+          [11.625053, 48.550413],
+          [11.624925, 48.550306]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4427661, 50058796],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.621319, 48.46504],
+          [11.62151, 48.464796],
+          [11.621627, 48.464626],
+          [11.622181, 48.463939],
+          [11.623038, 48.463077]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [208289228],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.627481, 48.561307],
+          [11.627687, 48.561078],
+          [11.627834, 48.560984],
+          [11.628004, 48.560909],
+          [11.62872, 48.56065],
+          [11.628963, 48.560569],
+          [11.629118, 48.560481],
+          [11.629281, 48.560337],
+          [11.629452, 48.560142],
+          [11.629541, 48.56002]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4439691],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.625939, 48.50869],
+          [11.62614, 48.508717],
+          [11.627164, 48.508692],
+          [11.627929, 48.508497],
+          [11.628977, 48.50829],
+          [11.629112, 48.508275]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4264773, 4427661],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.623503, 48.462612],
+          [11.623911, 48.461983],
+          [11.624264, 48.461489],
+          [11.625066, 48.460639]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [1195266636],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.631718, 48.552317],
+          [11.631486, 48.552151],
+          [11.631102, 48.551963],
+          [11.63076, 48.551813],
+          [11.630411, 48.551671],
+          [11.629985, 48.551529],
+          [11.629671, 48.551439],
+          [11.629351, 48.551361],
+          [11.629161, 48.551336]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811989],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.628366, 48.536194],
+          [11.628879, 48.536064],
+          [11.629255, 48.535953],
+          [11.629723, 48.535763],
+          [11.630229, 48.535455],
+          [11.630815, 48.534905]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [208289228, 208428521],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.63005, 48.559551],
+          [11.630748, 48.55893],
+          [11.631065, 48.558633],
+          [11.631925, 48.557701]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4264773],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.625517, 48.46016],
+          [11.625741, 48.459927],
+          [11.627326, 48.458651]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [49063602, 793150790],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.632047, 48.55793],
+          [11.631671, 48.558283],
+          [11.632106, 48.558517],
+          [11.632145, 48.558548],
+          [11.632398, 48.558758],
+          [11.632802, 48.559227],
+          [11.632921, 48.559336],
+          [11.633136, 48.559482]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [1195266636],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.633105, 48.554777],
+          [11.632811, 48.553884],
+          [11.63269, 48.553574],
+          [11.632619, 48.553445],
+          [11.632516, 48.553276],
+          [11.632277, 48.552947],
+          [11.631907, 48.552508],
+          [11.631718, 48.552317]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4439691],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.629989, 48.508239],
+          [11.630125, 48.508244],
+          [11.630788, 48.508337],
+          [11.631235, 48.508442],
+          [11.631881, 48.508688],
+          [11.632147, 48.508828],
+          [11.632395, 48.508982],
+          [11.632618, 48.50915],
+          [11.6329, 48.509419]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [208428521],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.63237, 48.55722],
+          [11.633195, 48.556316],
+          [11.633222, 48.556274],
+          [11.633326, 48.556007],
+          [11.633353, 48.555778],
+          [11.633245, 48.555324]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811990, 1581539653, 1581540022],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.631503, 48.534476],
+          [11.631618, 48.534428],
+          [11.632355, 48.534197],
+          [11.632715, 48.534071],
+          [11.632979, 48.533865],
+          [11.633072, 48.533696],
+          [11.633098, 48.533563],
+          [11.633059, 48.533158],
+          [11.633025, 48.532933],
+          [11.633037, 48.532751],
+          [11.63312, 48.53258],
+          [11.633283, 48.532381]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48450188, 48450363],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.634213, 48.559881],
+          [11.635293, 48.560152],
+          [11.63538, 48.56016],
+          [11.635515, 48.56016],
+          [11.635743, 48.560121],
+          [11.636457, 48.559865],
+          [11.637377, 48.55958]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811990, 514017715],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.633283, 48.532381],
+          [11.633425, 48.532176],
+          [11.633422, 48.532087],
+          [11.633217, 48.531967],
+          [11.633128, 48.531903],
+          [11.633085, 48.531857],
+          [11.633037, 48.531772],
+          [11.633027, 48.531719],
+          [11.633029, 48.531495],
+          [11.633131, 48.531001],
+          [11.63324, 48.530786],
+          [11.633679, 48.530325]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "radweg",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [375967033],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.633442, 48.509986],
+          [11.633623, 48.510229],
+          [11.633812, 48.51052],
+          [11.634144, 48.511211],
+          [11.634354, 48.511495],
+          [11.634814, 48.511868],
+          [11.634759, 48.511909]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811991],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.634273, 48.529851],
+          [11.635437, 48.529231],
+          [11.636628, 48.528711],
+          [11.636971, 48.528492],
+          [11.63735, 48.528065]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [514003706, 972020630, 1134803092],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.635393, 48.51227],
+          [11.635985, 48.512497],
+          [11.636213, 48.512597],
+          [11.636265, 48.512629],
+          [11.636959, 48.513189],
+          [11.637008, 48.51322],
+          [11.637281, 48.513356],
+          [11.637718, 48.513483],
+          [11.637774, 48.513515],
+          [11.638049, 48.513719],
+          [11.638289, 48.514044],
+          [11.638416, 48.514304]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48450363],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.638136, 48.559329],
+          [11.638258, 48.55929],
+          [11.638768, 48.559152],
+          [11.639936, 48.558881],
+          [11.640199, 48.558827],
+          [11.640735, 48.558741],
+          [11.641338, 48.55866]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811991],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.63735, 48.528065],
+          [11.638568, 48.526692],
+          [11.639002, 48.526124]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4439695, 514003706],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.638416, 48.514304],
+          [11.638552, 48.514606],
+          [11.638607, 48.514828],
+          [11.638636, 48.515323],
+          [11.638625, 48.515907],
+          [11.638707, 48.516218],
+          [11.638845, 48.516519]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4439695],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.63919, 48.51697],
+          [11.639395, 48.517151],
+          [11.639683, 48.517344],
+          [11.640059, 48.517539],
+          [11.640644, 48.517772],
+          [11.641099, 48.517867],
+          [11.641563, 48.517941],
+          [11.641834, 48.517959]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811991],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.639301, 48.525637],
+          [11.639564, 48.525122],
+          [11.639782, 48.524411],
+          [11.639866, 48.523961],
+          [11.6398, 48.523556]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811991],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.639709, 48.522995],
+          [11.639673, 48.522724],
+          [11.639673, 48.522543],
+          [11.639678, 48.522496],
+          [11.639747, 48.522275],
+          [11.63994, 48.521983],
+          [11.640045, 48.521866],
+          [11.640129, 48.521795],
+          [11.640288, 48.521708],
+          [11.640524, 48.521616],
+          [11.641606, 48.521336],
+          [11.641785, 48.52127]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48450363, 807585470],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.642127, 48.558736],
+          [11.64231, 48.558776],
+          [11.64264, 48.55879],
+          [11.643168, 48.55872],
+          [11.643225, 48.55872],
+          [11.643493, 48.558744],
+          [11.643872, 48.558815],
+          [11.644113, 48.558817],
+          [11.644217, 48.558805],
+          [11.644406, 48.558755],
+          [11.644497, 48.558717],
+          [11.644759, 48.558539],
+          [11.645005, 48.558185]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "kreisstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [37811991],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.642364, 48.520964],
+          [11.642518, 48.520816],
+          [11.643544, 48.519549],
+          [11.643977, 48.519092],
+          [11.644059, 48.51902]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [4439695, 51094839],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.642679, 48.517998],
+          [11.646007, 48.518133]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [807585470, 807585471],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.64543, 48.557707],
+          [11.645543, 48.557564],
+          [11.645635, 48.557383],
+          [11.645748, 48.557087],
+          [11.645824, 48.55696],
+          [11.645983, 48.556826],
+          [11.646388, 48.556579],
+          [11.646715, 48.556341],
+          [11.647248, 48.55586]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48450364],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.647993, 48.555208],
+          [11.648528, 48.554983],
+          [11.648847, 48.554799],
+          [11.649126, 48.554599],
+          [11.649331, 48.554411],
+          [11.649862, 48.553722]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51094839, 495255305],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.646922, 48.51819],
+          [11.647531, 48.518259],
+          [11.647643, 48.518277],
+          [11.648836, 48.518524],
+          [11.649191, 48.518616],
+          [11.650187, 48.518931]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [48450364],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.650246, 48.553221],
+          [11.650796, 48.552481],
+          [11.650831, 48.552445],
+          [11.651145, 48.55221],
+          [11.651682, 48.551991],
+          [11.652198, 48.551907],
+          [11.652472, 48.551917],
+          [11.652591, 48.551952]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [495255305],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.650941, 48.519227],
+          [11.651682, 48.519551],
+          [11.652474, 48.519982],
+          [11.653318, 48.520575],
+          [11.654051, 48.52123]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [230002071],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.653695, 48.552312],
+          [11.65456, 48.552495],
+          [11.655126, 48.552622],
+          [11.655598, 48.552793],
+          [11.65616, 48.553042],
+          [11.656335, 48.553111],
+          [11.656417, 48.553131],
+          [11.656706, 48.553186],
+          [11.656977, 48.553192],
+          [11.657193, 48.55318],
+          [11.657274, 48.553168]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51094841, 495255305],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.654051, 48.52123],
+          [11.654316, 48.521491],
+          [11.655039, 48.522144],
+          [11.655506, 48.52253],
+          [11.655786, 48.522726],
+          [11.65614, 48.522936]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [230002071],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.657274, 48.553168],
+          [11.657597, 48.553087],
+          [11.659109, 48.552627],
+          [11.660379, 48.552268]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51094841],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.656771, 48.523303],
+          [11.656876, 48.523362],
+          [11.657723, 48.523753],
+          [11.658309, 48.523992],
+          [11.658927, 48.524194],
+          [11.659614, 48.524404]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [230002071],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.661154, 48.552048],
+          [11.661649, 48.55191],
+          [11.663708, 48.551462],
+          [11.664355, 48.551329]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51094841],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.660398, 48.524642],
+          [11.661556, 48.525052],
+          [11.662452, 48.525622],
+          [11.663027, 48.526137]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "staatsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [51094841],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.663533, 48.526591],
+          [11.663574, 48.526627],
+          [11.66428, 48.527113],
+          [11.66511, 48.527577],
+          [11.666038, 48.52795]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "netz": "basis",
+        "weg": "ortsstrasse",
+        "belag": "asphalt",
+        "fromPlan": 0.0,
+        "osmWays": [230002071],
+        "flur": "weg"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [11.665169, 48.551228],
+          [11.66689, 48.551188],
+          [11.668061, 48.551199],
+          [11.668532, 48.551247]
+        ]
+      }
+    }
+  ]
+}

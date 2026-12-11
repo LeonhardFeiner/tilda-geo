@@ -4,11 +4,12 @@
 
 <folder> (default: this script's folder) holds `site/` (the unpacked GitHub Pages artifact) and
 `offline/`: basemap.mbtiles (OpenMapTiles vector tiles, from fetch_tiles.py ofm or Planetiler),
-ne2.mbtiles (shaded relief), static/fonts and
+ne2.mbtiles (shaded relief), dop.mbtiles (aerial images, konzept area), static/fonts and
 static/sprites (fetch_assets.py). Any of them may be missing; that layer then stays empty.
 
 The pages are not changed on disk: when one is served, the URLs of the "Hell" basemap
-(tiles.openfreemap.org) are rewritten to this server. Other basemaps (Gedeckt, OSM) still need the internet. Tiles outside the
+(tiles.openfreemap.org) and the konzept page's Luftbild (geoservices.bayern.de WMS) are rewritten
+to this server. Other basemaps (Gedeckt, OSM) still need the internet. Tiles outside the
 downloaded area answer 204 (empty). Standard library only; listens on 127.0.0.1 only.
 """
 import argparse
@@ -24,6 +25,8 @@ import urllib.parse
 import webbrowser
 
 OFM = 'https://tiles.openfreemap.org'
+DOP_RE = re.compile(r'https://geoservices\.bayern\.de/od/wms/dop/v1/dop20\?[^"\']*?\{bbox-epsg-3857\}[^"\']*')
+DOP_MAXZOOM_RE = re.compile(r'(/offline/dop/\{z\}/\{x\}/\{y\}\.jpg["\']\]\s*,\s*tileSize\s*:\s*512\s*,\s*maxzoom\s*:\s*)19')
 
 
 class Tiles:
@@ -59,6 +62,7 @@ def make_handler(root):
     off = os.path.join(root, 'offline')
     basemap = Tiles(os.path.join(off, 'basemap.mbtiles'))
     ne2 = Tiles(os.path.join(off, 'ne2.mbtiles'))
+    dop = Tiles(os.path.join(off, 'dop.mbtiles'))
     static = os.path.join(off, 'static')
 
     class Handler(http.server.BaseHTTPRequestHandler):
@@ -87,6 +91,10 @@ def make_handler(root):
             text = text.replace(OFM + '/fonts/', b + '/fonts/')
             text = text.replace(OFM + '/sprites/', b + '/sprites/')
             text = text.replace(OFM + '/natural_earth/ne2sr/', b + '/ne2/')
+            text = DOP_RE.sub(b + '/dop/{z}/{x}/{y}.jpg', text)
+            if dop.maxzoom:
+                # beyond the downloaded zoom the map scales the last tiles up instead of going blank
+                text = DOP_MAXZOOM_RE.sub(lambda m: m.group(1) + str(dop.maxzoom), text)
             return text
 
         def tile(self, tiles, parts, ctype):
@@ -117,6 +125,8 @@ def make_handler(root):
                 return self.tile(basemap, parts[1:], 'application/x-protobuf')
             if parts[0] == 'ne2':
                 return self.tile(ne2, parts[1:], 'image/png')
+            if parts[0] == 'dop':
+                return self.tile(dop, parts[1:], 'image/jpeg')
             if parts[0] in ('fonts', 'sprites'):
                 return self.file(os.path.join(static, *parts), rewrite=False, missing=204)
             self.send(404)
@@ -159,7 +169,7 @@ def make_handler(root):
                 return self.send(404, body, 'text/html; charset=utf-8')
             self.file(target)
 
-    return Handler, {'basemap': basemap, 'ne2': ne2}
+    return Handler, {'basemap': basemap, 'ne2': ne2, 'dop': dop}
 
 
 class Server(http.server.ThreadingHTTPServer):
@@ -185,9 +195,9 @@ def main():
         print(f'{name:8} {"offline bis Zoom " + str(t.maxzoom) if t.path else "fehlt (bleibt leer)"}')
     server = Server(('127.0.0.1', args.port), handler)
     url = f'http://localhost:{args.port}/'
-    print(f'\nKarte:   {url}\nBeenden mit Strg+C')
+    print(f'\nKarte:   {url}\nKonzept: {url}konzept\nBeenden mit Strg+C')
     if not args.no_browser:
-        threading.Timer(0.5, lambda: webbrowser.open(url)).start()
+        threading.Timer(0.5, lambda: webbrowser.open(url + 'konzept')).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:

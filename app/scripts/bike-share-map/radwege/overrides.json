@@ -1,0 +1,745 @@
+{
+  "kurz|aufham-ampertshausen": {
+    "hinweis": [
+      {
+        "at": [11.621812, 48.483316],
+        "text": "Der Pfad, dem Plan und Linie hier folgen, ist vor Ort befahrbar (Erde, Gras), führt im Kataster aber über Wald- und Wiesenflurstücke ohne eingetragenen Weg. Etwa 40–60 m östlich verzeichnet das Kataster als Nutzung einen knapp 3 m breiten Weg diagonal durch den Wald, ebenfalls ohne eigenes Flurstück; im Luftbild ist er stellenweise als Fahrspur zu sehen. Für eine Ausweisung oder einen Ausbau wäre auf beiden Trassen eine Einigung mit den Eigentümern nötig."
+      }
+    ]
+  },
+  "kurz|suenzhausen-holzhausen": {
+    "hinweis": [
+      {
+        "at": [11.64845, 48.5118],
+        "text": "Vor Ort geprüft (Prüffahrt 23.11.2026): Zwischen dem Feldweg von Sünzhausen und dem Weg nach Holzhausen gibt es keinen Weg. Laut Flurkarte führt hier auch kein durchgehendes Wegeflurstück: Die Linie folgt im Norden einer Grenze zwischen zwei Äckern, quert einen Feldweg und liegt im Süden nur auf etwa 75 m auf einem schmalen Wegeflurstück. Für einen Weg wäre Grunderwerb nötig."
+      },
+      {
+        "at": [11.64875, 48.5094],
+        "text": "Vor Ort geprüft (Prüffahrt 23.11.2026): Zwischen dem Feldweg von Sünzhausen und dem Weg nach Holzhausen gibt es keinen Weg. Laut Flurkarte führt hier auch kein durchgehendes Wegeflurstück: Die Linie folgt im Norden einer Grenze zwischen zwei Äckern, quert einen Feldweg und liegt im Süden nur auf etwa 75 m auf einem schmalen Wegeflurstück. Für einen Weg wäre Grunderwerb nötig."
+      }
+    ]
+  },
+  "lang|suenzhausen-holzhausen": {
+    "hinweis": [
+      {
+        "at": [11.64845, 48.5118],
+        "text": "Vor Ort geprüft (Prüffahrt 23.11.2026): Zwischen dem Feldweg von Sünzhausen und dem Weg nach Holzhausen gibt es keinen Weg. Laut Flurkarte führt hier auch kein durchgehendes Wegeflurstück: Die Linie folgt im Norden einer Grenze zwischen zwei Äckern, quert einen Feldweg und liegt im Süden nur auf etwa 75 m auf einem schmalen Wegeflurstück. Für einen Weg wäre Grunderwerb nötig."
+      },
+      {
+        "at": [11.64875, 48.5094],
+        "text": "Vor Ort geprüft (Prüffahrt 23.11.2026): Zwischen dem Feldweg von Sünzhausen und dem Weg nach Holzhausen gibt es keinen Weg. Laut Flurkarte führt hier auch kein durchgehendes Wegeflurstück: Die Linie folgt im Norden einer Grenze zwischen zwei Äckern, quert einen Feldweg und liegt im Süden nur auf etwa 75 m auf einem schmalen Wegeflurstück. Für einen Weg wäre Grunderwerb nötig."
+      }
+    ]
+  },
+  "kurz|pfaffenhofen-schweitenkirchen": {
+    "branches": [
+      [
+        [82.5, 619.5],
+        [281.5, 696.4]
+      ]
+    ],
+    "adopt": [[11.5565, 48.51781]],
+    "replace": {
+      "coords": [
+        [11.53797, 48.520927],
+        [11.53797, 48.520889],
+        [11.53798, 48.520859],
+        [11.538007, 48.520832],
+        [11.538104, 48.520753],
+        [11.539457, 48.519885],
+        [11.5396, 48.519757],
+        [11.539712, 48.519621],
+        [11.539799, 48.519465],
+        [11.539824, 48.519302],
+        [11.539783, 48.5191],
+        [11.539774, 48.518978],
+        [11.539801, 48.518906],
+        [11.539818, 48.518858],
+        [11.539979, 48.518662],
+        [11.540172, 48.518522],
+        [11.54047, 48.518375],
+        [11.540742, 48.51824],
+        [11.540899, 48.518135],
+        [11.541025, 48.517999],
+        [11.541305, 48.51766],
+        [11.541617, 48.517364],
+        [11.541664, 48.517313],
+        [11.541824, 48.517163],
+        [11.54236, 48.516666],
+        [11.543, 48.516058],
+        [11.54324, 48.515818],
+        [11.543353, 48.515707],
+        [11.543488, 48.515575],
+        [11.544323, 48.514996],
+        [11.545727, 48.514026],
+        [11.545986, 48.513898],
+        [11.546417, 48.513808],
+        [11.546681, 48.513797],
+        [11.546883, 48.513812],
+        [11.547011, 48.513853],
+        [11.547112, 48.513913],
+        [11.54716, 48.51396],
+        [11.547192, 48.514011],
+        [11.547188, 48.514215],
+        [11.547189, 48.514273],
+        [11.547201, 48.514331],
+        [11.547224, 48.514392],
+        [11.547303, 48.514519],
+        [11.547434, 48.514666],
+        [11.547965, 48.515095],
+        [11.548156, 48.51525],
+        [11.548312, 48.515325],
+        [11.54844, 48.515373],
+        [11.548553, 48.515397],
+        [11.548665, 48.515394],
+        [11.5488, 48.51537],
+        [11.549267, 48.515253],
+        [11.549658, 48.515159],
+        [11.549965, 48.515104],
+        [11.550243, 48.515082],
+        [11.550572, 48.51508],
+        [11.550837, 48.515102],
+        [11.551301, 48.515208],
+        [11.551566, 48.515214],
+        [11.551816, 48.515185],
+        [11.552395, 48.51508],
+        [11.553162, 48.515001],
+        [11.553783, 48.514915],
+        [11.554594, 48.514829],
+        [11.55514, 48.5148],
+        [11.555193, 48.514798],
+        [11.555363, 48.514789],
+        [11.555764, 48.51468],
+        [11.555939, 48.514601],
+        [11.556065, 48.514491],
+        [11.556283, 48.514347],
+        [11.55633, 48.51431],
+        [11.556674, 48.514043],
+        [11.556838, 48.513913],
+        [11.556992, 48.513745],
+        [11.557059, 48.513749],
+        [11.557115, 48.513749],
+        [11.55724, 48.513726],
+        [11.557324, 48.513722],
+        [11.557419, 48.513731],
+        [11.557912, 48.513738],
+        [11.558096, 48.513738],
+        [11.558257, 48.513759],
+        [11.5584, 48.513779],
+        [11.558495, 48.513802],
+        [11.558618, 48.513847],
+        [11.558996, 48.514026],
+        [11.559282, 48.51424],
+        [11.559338, 48.514274],
+        [11.559369, 48.51428],
+        [11.559436, 48.514281],
+        [11.559514, 48.514277],
+        [11.559637, 48.514261],
+        [11.559742, 48.51425],
+        [11.559836, 48.514248],
+        [11.560508, 48.514231],
+        [11.561229, 48.514262],
+        [11.561911, 48.514336],
+        [11.562727, 48.514352],
+        [11.562646, 48.51466],
+        [11.562612, 48.514797],
+        [11.562599, 48.515071],
+        [11.562533, 48.515318],
+        [11.562408, 48.515528],
+        [11.562314, 48.515829],
+        [11.562228, 48.516104],
+        [11.562078, 48.516456],
+        [11.561886, 48.516743],
+        [11.561782, 48.516897],
+        [11.561768, 48.516951],
+        [11.561777, 48.516995],
+        [11.561886, 48.516991],
+        [11.562086, 48.51699],
+        [11.562327, 48.516988],
+        [11.56254, 48.516988],
+        [11.562838, 48.516978],
+        [11.563032, 48.516958],
+        [11.563221, 48.516929],
+        [11.56378, 48.51685],
+        [11.563977, 48.516816],
+        [11.564152, 48.51677],
+        [11.564236, 48.516741],
+        [11.5643, 48.516706],
+        [11.564455, 48.516629],
+        [11.564636, 48.516599],
+        [11.564782, 48.516581],
+        [11.564898, 48.516565],
+        [11.565149, 48.516555],
+        [11.568561, 48.515503],
+        [11.568563, 48.515515],
+        [11.568561, 48.515503],
+        [11.568547, 48.515313],
+        [11.568669, 48.514983],
+        [11.568841, 48.51464],
+        [11.569298, 48.514439],
+        [11.569237, 48.514136],
+        [11.569258, 48.513756],
+        [11.569405, 48.513456],
+        [11.56976, 48.513244],
+        [11.570654, 48.512902],
+        [11.571314, 48.512706],
+        [11.571489, 48.512636],
+        [11.571641, 48.512496],
+        [11.572084, 48.512275],
+        [11.57239, 48.512193],
+        [11.572428, 48.512173],
+        [11.572584, 48.51207],
+        [11.57264, 48.512012],
+        [11.572909, 48.511679],
+        [11.573456, 48.511328],
+        [11.573948, 48.511001],
+        [11.574129, 48.510961],
+        [11.574377, 48.510965],
+        [11.574879, 48.510919],
+        [11.575361, 48.510815],
+        [11.575856, 48.510736],
+        [11.576005, 48.510745],
+        [11.576785, 48.510742],
+        [11.577739, 48.510736],
+        [11.577907, 48.510714],
+        [11.57814, 48.510651],
+        [11.578199, 48.510624],
+        [11.57826, 48.51067],
+        [11.57834, 48.51071],
+        [11.57846, 48.51075],
+        [11.57868, 48.51079],
+        [11.57902, 48.51077],
+        [11.57934, 48.51075],
+        [11.57996, 48.51066],
+        [11.58045, 48.51057],
+        [11.58096, 48.51044],
+        [11.58126, 48.51039],
+        [11.58154, 48.51038],
+        [11.58156, 48.51056],
+        [11.5816, 48.51078],
+        [11.58168, 48.51095],
+        [11.5817, 48.51111],
+        [11.58169, 48.51122]
+      ],
+      "why": "Der Plan zeichnet die Waldroute nur schematisch bis an die St 2045. Tatsächlich führt sie von der Äußeren Moosburger Straße (Pfaffenhofen) durch den Schindelhauser Forst über Kuglhof zur Liebigstraße und nie auf der Staatsstraße (PAFundDU 20.10.2021, Rundschau 4/2021). Verlauf: OSM-Relation 16448191 „Radweg Schindelhauser Forst“, im Gewerbegebiet weiter über Liebigstraße und Robert-Koch-Straße. Das im Plan anschließende, unbeschriftete Stück entlang der St 2045 gehört zur schematischen Zeichnung der Waldroute (adopt) und entfällt mit ihr."
+    }
+  },
+  "kurz|st2045-preinersdorf-landkreisgrenze": {
+    "branches": [
+      [
+        [595.6, 752.7],
+        [1006.7, 451.3]
+      ]
+    ],
+    "geprueft": [
+      {
+        "at": [11.65368, 48.52164],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: neuer Geh- und Radweg an der St 2045; die Zeichnung liegt nur 60–100 m daneben."
+      }
+    ]
+  },
+  "lang|st2045-preinersdorf-landkreisgrenze": {
+    "branches": [
+      [
+        [595.6, 752.7],
+        [1006.7, 451.3]
+      ]
+    ],
+    "geprueft": [
+      {
+        "at": [11.65368, 48.52164],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: neuer Geh- und Radweg an der St 2045; die Zeichnung liegt nur 60–100 m daneben."
+      }
+    ]
+  },
+  "kurz|preinerszell-hirschhausen": {
+    "branches": [["Preinerszell", [567.8, 533.5]]]
+  },
+  "kurz|duernzhausen-schmiedhausen": {
+    "branches": [
+      [
+        [567.8, 533.5],
+        [500.8, 641.5]
+      ]
+    ],
+    "redraw": {
+      "from": [11.609987, 48.516592],
+      "via": [
+        [11.609987, 48.516592],
+        [11.609538, 48.516388],
+        [11.609529, 48.516382],
+        [11.609312, 48.516286],
+        [11.608675, 48.51605],
+        [11.608642, 48.516089],
+        [11.608413, 48.516005],
+        [11.608218, 48.51589],
+        [11.607721, 48.51553],
+        [11.607575, 48.51539],
+        [11.60751, 48.515264],
+        [11.607477, 48.515145],
+        [11.607573, 48.514852]
+      ],
+      "radweg": [
+        [11.609987, 48.516592],
+        [11.609538, 48.516388],
+        [11.609529, 48.516382],
+        [11.609312, 48.516286],
+        [11.608675, 48.51605]
+      ],
+      "why": "Ortsausfahrt Schmiedhausen: Gemeinsamer Geh- und Radweg (Zeichen 240) links der PAF 25, erst als eigener Weg, dann an der Straße erfasst (OpenStreetMap, vor Ort 23.11.2026). Die Zeichnung liegt hier auf der Straße; die Linie folgt dem Radweg und danach der Smidostraße bis zum Ende der Trasse."
+    }
+  },
+  "kurz|schmiedhausen-schweitenkirchen-paf25": {
+    "label": [500, 700],
+    "branches": [
+      [
+        [500.8, 641.5],
+        [504.0, 757.6]
+      ]
+    ],
+    "geprueft": [
+      {
+        "at": [11.606697, 48.508782],
+        "note": "Ortskenntnis und OpenStreetMap, 22.11.2026: Zwischen den beiden Stücken des Geh- und Radwegs führt die Verbindung durch die Fahrgasse des Friedhofsparkplatzes (osm-zusatz.json); die Ecke ist die Parkplatzeinfahrt."
+      },
+      {
+        "at": [11.606802, 48.50976],
+        "note": "Wie oben: nördliche Parkplatzeinfahrt, Übergang von der Fahrgasse auf den Geh- und Radweg."
+      }
+    ],
+    "hinweis": [
+      {
+        "at": [11.6067, 48.5091],
+        "text": "Am Friedhof hat der Weg eine Lücke von rund 100 m. Radfahrer können durch die Fahrgasse des Parkplatzes fahren; ein Radweg ist das nicht, Schilder fehlen."
+      },
+      {
+        "at": [11.6068, 48.5077],
+        "text": "Vor Ort (November 2026): schmaler Weg (ca. 1,3 m, aus dem Luftbild gemessen) neben der PAF 25, mit Grünstreifen und Beleuchtung, ohne Schild. Radfahren ist erlaubt, aber es ist kein ausgewiesener Radweg; für einen gemeinsamen Geh- und Radweg (2,50 m) zu schmal. Die Gemeinde nannte ihn 2015 einen Gehweg."
+      },
+      {
+        "at": [11.60668, 48.5104],
+        "text": "Vor Ort (November 2026): schmaler Weg (ca. 1,3 m, aus dem Luftbild gemessen) neben der PAF 25, mit Grünstreifen, ohne Schild. Radfahren ist erlaubt, aber es ist kein ausgewiesener Radweg; für einen gemeinsamen Geh- und Radweg (2,50 m) zu schmal."
+      }
+    ]
+  },
+  "kurz|preinerszell-hirschhausen-hellblau": {
+    "branches": [[[567.8, 533.5], "Hirschhausen"]]
+  },
+  "kurz|duernzhausen-schmiedhausen-hellblau": {
+    "branches": [["Dürnzhausen", [545.0, 500.5]]]
+  },
+  "kurz|oberthann-schweitenkirchen": {
+    "branches": [
+      ["Oberthann", [381.3, 782.8]],
+      [
+        [306.0, 749.5],
+        [315.8, 734.7]
+      ]
+    ],
+    "beside": {
+      "ref": "St 2045",
+      "max": 120,
+      "why": "Die Zeichnung quert die A9 rund 70–90 m südlich der St 2045, wo es keine Unterführung gibt; die einzige Unterführung ist die der St 2045 (Hinweis Ortskenntnis). Der Weg ist daher direkt an der St 2045 gemeint; die Zeichnung liegt vermutlich wegen der Autobahnauffahrt südlich davon."
+    }
+  },
+  "kurz|oberthann-schweitenkirchen-alternative": {
+    "branches": [
+      [
+        [348.5, 782.8],
+        [314.2, 818.2]
+      ]
+    ],
+    "redraw": {
+      "from": [11.58651, 48.50261],
+      "via": [
+        [11.58633, 48.502694],
+        [11.585678, 48.502436],
+        [11.584931, 48.502034],
+        [11.584832, 48.501947],
+        [11.584566, 48.501483],
+        [11.584428, 48.501306]
+      ],
+      "why": "Ab dem Wegeflurstück am Waldrand weiter auf dem Feldweg am Feldrand (OSM 1243619616), den der Plan dort meint; der Plan zeichnet den Übergang nur schematisch."
+    },
+    "ohneWeg": {
+      "lines": [
+        [
+          [11.58764, 48.50349],
+          [11.58651, 48.50261],
+          [11.58615, 48.50254]
+        ]
+      ],
+      "why": "Der Plan führt die Route gerade über ein schmales Wegeflurstück; der Waldweg südlich davon ist nicht gemeint (Flurkarte und Luftbild, 21.11.2026)."
+    },
+    "hinweis": [
+      {
+        "at": [11.58708, 48.50305],
+        "text": "Der Plan führt den Weg hier gerade über ein schmales Wegeflurstück am Waldrand. Einen Weg gibt es dort in OpenStreetMap nicht; der Waldweg südlich davon ist nicht gemeint."
+      }
+    ]
+  },
+  "kurz|frickendorf-oberthann": {
+    "branches": [["Frickendorf", [278.2, 623.5]]],
+    "adopt": [[11.580525, 48.515223]],
+    "geprueft": [
+      {
+        "at": [11.586292, 48.520978],
+        "note": "Gegen den Plan geprüft, 20.11.2026: Der Plan zeichnet dieselbe Ecke (von der Straße aus Norden nach Westen Richtung Oberthann), nur etwa 20 m versetzt; die Zuordnung folgt der einzigen Straße dort."
+      }
+    ]
+  },
+  "kurz|landkreisgrenze-holzhausen": {
+    "branches": [[[959.6, 832.0], "Holzhausen"]]
+  },
+  "kurz|oberthann-guentersdorf": {
+    "branches": [["Oberthann", "Niederthann", "Güntersdorf"]],
+    "beside": {
+      "ref": "PAF 6",
+      "max": 75,
+      "why": "Der Plan zeichnet Oberthann – Güntersdorf gleichmäßig 23–30 m westlich und Güntersdorf – Nörting 54–68 m östlich der PAF 6 (Seitenwechsel in Güntersdorf). Gemeint ist ein Weg an der PAF 6 auf der jeweiligen Seite; dass die Zeichnung die Blumenstraße berührt, folgt nur aus dem Abstand. Annahme ohne Quelle (Hinweis Ortskenntnis), solange nichts anderes bekannt ist."
+    }
+  },
+  "lang|oberthann-guentersdorf": {
+    "branches": [["Oberthann", "Niederthann", "Güntersdorf"]],
+    "beside": {
+      "ref": "PAF 6",
+      "max": 75,
+      "why": "Der Plan zeichnet Oberthann – Güntersdorf gleichmäßig 23–30 m westlich und Güntersdorf – Nörting 54–68 m östlich der PAF 6 (Seitenwechsel in Güntersdorf). Gemeint ist ein Weg an der PAF 6 auf der jeweiligen Seite; dass die Zeichnung die Blumenstraße berührt, folgt nur aus dem Abstand. Annahme ohne Quelle (Hinweis Ortskenntnis), solange nichts anderes bekannt ist."
+    }
+  },
+  "kurz|paf23-preinerszell": {
+    "branches": [[[325.8, 355.4], "Preinerszell"]]
+  },
+  "lang|paf23-preinerszell": {
+    "branches": [[[325.8, 355.4], "Preinerszell"]]
+  },
+  "lang|aufham-guentersdorf-dietersdorf-ampertshausen": {
+    "branches": [
+      ["Aufham", [648.8, 984.4]],
+      [
+        [567.0, 1095.0],
+        [597.3, 1095.5]
+      ]
+    ],
+    "geprueft": [
+      {
+        "at": [11.622019, 48.486018],
+        "note": "Flurkarte und Luftbild, 19.11.2026: Es gibt zwei Verbindungen. Der Feldweg in OpenStreetMap (432519407) biegt nach Süden ab; geradeaus führt eine Fahrspur am Südrand des Hopfengartens weiter, wie die Zeichnung (in OSM nicht erfasst, daher folgt die Zuordnung dem Bogen). Laut Flurkarte fehlt zwischen dem Wegeflurstück von der Dietersdorfer Straße und dem Weg durch den Wald ein Wegeflurstück; für den Ausbau wäre vermutlich Grunderwerb nötig (das Konzept sagt „ausschließlich Gemeindewege“). Keine Sperre bekannt. Besuch vor Ort geplant: Zustand der geraden Spur prüfen, ggf. in OSM erfassen und neu zuordnen."
+      }
+    ]
+  },
+  "kurz|ampertshausen-saulhof-kirchdorf": {
+    "branches": [
+      ["Dietersdorf", "Ampertshausen"],
+      ["Ampertshausen", "Saulhof", "open"]
+    ]
+  },
+  "lang|loipersdorf-st2045": {
+    "branches": [["Loipersdorf", [716.7, 706.9]]]
+  },
+  "lang|schmiedhausen-hirschhausen": {
+    "branches": [
+      [
+        [521.2, 619.7],
+        [614.3, 638.9]
+      ]
+    ]
+  },
+  "lang|hirschhausen-holzhaeuseln": {
+    "branches": [
+      [
+        [630.0, 636.7],
+        [724.5, 650.4]
+      ]
+    ]
+  },
+  "lang|dietersdorf-schweitenkirchen": {
+    "branches": [
+      [
+        [619.5, 937.3],
+        [534.0, 826.8]
+      ]
+    ],
+    "hinweis": [
+      {
+        "at": [11.6148, 48.5036],
+        "text": "Der Plan zeichnet den Weg östlich am Hof entlang; dort liegt laut Flurkarte kein Wegeflurstück, die Erläuterung spricht von Gemeindewegen. Westlich des Hofs verläuft ein schmales Wegeflurstück zwischen den beiden Straßen, im Luftbild ohne Weg. Welcher Weg gemeint ist, geht aus dem Konzept nicht hervor."
+      },
+      {
+        "at": [11.614517, 48.502605],
+        "text": "Der Plan zeichnet den Weg östlich am Hof entlang; dort liegt laut Flurkarte kein Wegeflurstück, die Erläuterung spricht von Gemeindewegen. Westlich des Hofs verläuft ein schmales Wegeflurstück zwischen den beiden Straßen, im Luftbild ohne Weg. Welcher Weg gemeint ist, geht aus dem Konzept nicht hervor."
+      },
+      {
+        "at": [11.6143, 48.5015],
+        "text": "Der Plan zeichnet den Weg östlich am Hof entlang; dort liegt laut Flurkarte kein Wegeflurstück, die Erläuterung spricht von Gemeindewegen. Westlich des Hofs verläuft ein schmales Wegeflurstück zwischen den beiden Straßen, im Luftbild ohne Weg. Welcher Weg gemeint ist, geht aus dem Konzept nicht hervor."
+      }
+    ]
+  },
+  "lang|hirschhausen-reisdorf-schweitenkirchen": {
+    "branches": [
+      [
+        [615.8, 673.9],
+        [560.7, 718.3]
+      ],
+      [
+        [547.3, 739.2],
+        [525.9, 755.4]
+      ]
+    ]
+  },
+  "lang|paunzhausen-wehrbach-oedhof": {
+    "branches": [
+      [
+        [197.8, 1143.5],
+        [315.7, 1003.5]
+      ]
+    ]
+  },
+  "kurz|paunzhausen-wehrbach-oedhof": {
+    "adopt": [[11.583472, 48.486282]]
+  },
+  "kurz|giegenhausen-schweitenkirchen": {
+    "adopt": [[11.591349, 48.505217]]
+  },
+  "kurz|hueb-preinerszell": {
+    "adopt": [[11.604856, 48.531588]]
+  },
+  "lang|st2045-pfaffenhofen-schweitenkirchen": {
+    "line": {
+      "coords": [
+        [11.555206, 48.518161],
+        [11.555586, 48.518124],
+        [11.555708, 48.518117],
+        [11.556732, 48.518056],
+        [11.557297, 48.518032],
+        [11.557864, 48.517998],
+        [11.55813, 48.517972],
+        [11.558403, 48.51794],
+        [11.558669, 48.5179],
+        [11.558883, 48.517865],
+        [11.559302, 48.517772],
+        [11.559725, 48.517662],
+        [11.559991, 48.517582],
+        [11.560255, 48.517502],
+        [11.560657, 48.517395],
+        [11.560926, 48.517332],
+        [11.561079, 48.517296],
+        [11.561428, 48.517228],
+        [11.561602, 48.517203],
+        [11.561795, 48.517175],
+        [11.562035, 48.517146],
+        [11.562328, 48.517115],
+        [11.562941, 48.517059],
+        [11.563385, 48.517013],
+        [11.563649, 48.516978],
+        [11.564006, 48.516922],
+        [11.56432, 48.516866],
+        [11.56441, 48.516846],
+        [11.564522, 48.51682],
+        [11.564726, 48.516773],
+        [11.564994, 48.516705],
+        [11.565312, 48.516619],
+        [11.565639, 48.516527],
+        [11.566021, 48.516414],
+        [11.566458, 48.516282],
+        [11.566952, 48.516136],
+        [11.567246, 48.516047],
+        [11.567554, 48.515953],
+        [11.567751, 48.515894],
+        [11.568265, 48.515743],
+        [11.568573, 48.515649],
+        [11.569272, 48.515438],
+        [11.569799, 48.515267],
+        [11.570117, 48.515158],
+        [11.570319, 48.515079],
+        [11.570543, 48.514982],
+        [11.570762, 48.514883],
+        [11.571217, 48.514645],
+        [11.57158, 48.514444],
+        [11.572035, 48.514156],
+        [11.572499, 48.513869],
+        [11.572748, 48.513709],
+        [11.573193, 48.513446],
+        [11.573393, 48.513348],
+        [11.57367, 48.513206],
+        [11.574082, 48.513021],
+        [11.574427, 48.512872],
+        [11.57494, 48.512675],
+        [11.575261, 48.512583],
+        [11.575692, 48.512453],
+        [11.576098, 48.512359],
+        [11.576518, 48.512268],
+        [11.576924, 48.512195],
+        [11.577147, 48.512159],
+        [11.577867, 48.512059],
+        [11.578594, 48.511969],
+        [11.578926, 48.511934],
+        [11.579255, 48.511893],
+        [11.579489, 48.511862],
+        [11.579733, 48.511827],
+        [11.580014, 48.511784],
+        [11.580311, 48.511733],
+        [11.580548, 48.511686],
+        [11.580772, 48.511641],
+        [11.580917, 48.511605]
+      ],
+      "why": "Plan 5/2 zeigt hier nur die Radvorrangroute des Landkreises (orange, nachrichtlich) entlang der St 2045, vom Planrand Richtung Pfaffenhofen bis zum Kreisel an der Liebigstraße. Gefordert ist ein Radweg direkt entlang der Staatsstraße (Gemeinderat 13.09.2022, 24.01.2023); der Plan zeichnet die Linie schematisch bis 300 m daneben, daher Verlauf der St 2045 aus OpenStreetMap.",
+      "onto": "St 2045"
+    }
+  },
+  "kurz|guentersdorf-noerting": {
+    "beside": {
+      "ref": "PAF 6",
+      "max": 75,
+      "why": "Der Plan zeichnet Oberthann – Güntersdorf gleichmäßig 23–30 m westlich und Güntersdorf – Nörting 54–68 m östlich der PAF 6 (Seitenwechsel in Güntersdorf). Gemeint ist ein Weg an der PAF 6 auf der jeweiligen Seite; dass die Zeichnung die Blumenstraße berührt, folgt nur aus dem Abstand. Annahme ohne Quelle (Hinweis Ortskenntnis), solange nichts anderes bekannt ist."
+    }
+  },
+  "lang|guentersdorf-noerting": {
+    "beside": {
+      "ref": "PAF 6",
+      "max": 75,
+      "why": "Der Plan zeichnet Oberthann – Güntersdorf gleichmäßig 23–30 m westlich und Güntersdorf – Nörting 54–68 m östlich der PAF 6 (Seitenwechsel in Güntersdorf). Gemeint ist ein Weg an der PAF 6 auf der jeweiligen Seite; dass die Zeichnung die Blumenstraße berührt, folgt nur aus dem Abstand. Annahme ohne Quelle (Hinweis Ortskenntnis), solange nichts anderes bekannt ist."
+    }
+  },
+  "lang|oberthann-schweitenkirchen": {
+    "beside": {
+      "ref": "St 2045",
+      "max": 120,
+      "why": "Die Zeichnung quert die A9 rund 70–90 m südlich der St 2045, wo es keine Unterführung gibt; die einzige Unterführung ist die der St 2045 (Hinweis Ortskenntnis). Der Weg ist daher direkt an der St 2045 gemeint; die Zeichnung liegt vermutlich wegen der Autobahnauffahrt südlich davon."
+    },
+    "andereSeite": {
+      "at": [[11.5955, 48.5046]],
+      "radius": 350,
+      "why": "Der Plan zeichnet den Weg zwischen Giegenhausen und der Robert-Koch-Straße südlich der St 2045 als Vollausbau. Auf der Nordseite liegt seit 2015 ein Geh- und Radweg; gemeint ist vermutlich dieser (die Pläne sind schematisch, auch bei Preinersdorf liegt die Zeichnung auf der anderen Straßenseite als der Radweg). Zugeordnet ist der vorhandene Weg (Luftbild und OpenStreetMap, 22.11.2026)."
+    },
+    "hinweis": [
+      {
+        "at": [11.5955, 48.5046],
+        "text": "Der Plan zeichnet den Weg hier südlich der St 2045 als Vollausbau; vorhanden ist der Geh- und Radweg auf der Nordseite (gebaut 2015). Die Karte ordnet die Linie diesem Weg zu und zählt das Stück als vorhanden. Dass das Konzept einen zweiten Weg auf der Südseite meint, ist unwahrscheinlich, aber nicht ausgeschlossen."
+      }
+    ]
+  },
+  "kurz|weikenhausen-gundelshausen": {
+    "geprueft": [
+      {
+        "at": [11.65243, 48.54039],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: die Hofzufahrt führt dicht am Stadel vorbei; Zuordnung stimmt."
+      }
+    ]
+  },
+  "kurz|dietersdorf-schweitenkirchen": {
+    "geprueft": [
+      {
+        "at": [11.614, 48.50211],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: am Feldrand entlang der Zeichnung ist kein Weg zu sehen; der vorhandene Weg führt am Hof Thomashecke vorbei."
+      }
+    ],
+    "hinweis": [
+      {
+        "at": [11.6148, 48.5036],
+        "text": "Der Plan zeichnet den Weg östlich am Hof entlang; dort liegt laut Flurkarte kein Wegeflurstück, die Erläuterung spricht von Gemeindewegen. Westlich des Hofs verläuft ein schmales Wegeflurstück zwischen den beiden Straßen, im Luftbild ohne Weg. Welcher Weg gemeint ist, geht aus dem Konzept nicht hervor. Zwischen dem Feldweg im Norden und der Thomashecke fehlt heute ein Weg; über den Hof führt nur private Fläche."
+      },
+      {
+        "at": [11.614517, 48.502605],
+        "text": "Der Plan zeichnet den Weg östlich am Hof entlang; dort liegt laut Flurkarte kein Wegeflurstück, die Erläuterung spricht von Gemeindewegen. Westlich des Hofs verläuft ein schmales Wegeflurstück zwischen den beiden Straßen, im Luftbild ohne Weg. Welcher Weg gemeint ist, geht aus dem Konzept nicht hervor. Zwischen dem Feldweg im Norden und der Thomashecke fehlt heute ein Weg; über den Hof führt nur private Fläche."
+      },
+      {
+        "at": [11.6143, 48.5015],
+        "text": "Der Plan zeichnet den Weg östlich am Hof entlang; dort liegt laut Flurkarte kein Wegeflurstück, die Erläuterung spricht von Gemeindewegen. Westlich des Hofs verläuft ein schmales Wegeflurstück zwischen den beiden Straßen, im Luftbild ohne Weg. Welcher Weg gemeint ist, geht aus dem Konzept nicht hervor. Zwischen dem Feldweg im Norden und der Thomashecke fehlt heute ein Weg; über den Hof führt nur private Fläche."
+      }
+    ],
+    "ohneWeg": {
+      "lines": [
+        [
+          [11.614179, 48.501611],
+          [11.614273, 48.502023],
+          [11.614782, 48.503011]
+        ]
+      ],
+      "why": "Zwischen dem Feldweg im Norden und der Straße Thomashecke gibt es keinen Weg: am Feldrand östlich des Hofs ist keiner zu sehen, die Verbindung über den Hof (Hofeinfahrt, Gewächshäuser) ist privat (Luftbild, Flurkarte, OpenStreetMap, 22.11.2026). Die Linie bleibt dort wie gezeichnet: vom Ende der Straße gerade nach Norden, nicht über die Hofeinfahrt."
+    }
+  },
+  "kurz|geisenhausen-altkaslehen": {
+    "geprueft": [
+      {
+        "at": [11.58922, 48.5501],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: der Wirtschaftsweg verläuft im Bogen; die Zeichnung ist nur begradigt."
+      },
+      {
+        "at": [11.58748, 48.538114],
+        "note": "Gegen den Plan geprüft, 20.11.2026: Der Plan zeichnet dieselbe Ecke (von der Straße aus Süden nach Osten), nur etwa 40 m nach Westen versetzt; die Zuordnung folgt der Straße."
+      }
+    ]
+  },
+  "kurz|loipertshausen-suenzhausen": {
+    "geprueft": [
+      {
+        "at": [11.65572, 48.51916],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: Ecke an einer Einmündung im Ort; die Zeichnung biegt dort ebenfalls ab."
+      },
+      {
+        "at": [11.655059, 48.518352],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: Zuordnung folgt den Ortsstraßen wie die Zeichnung."
+      }
+    ]
+  },
+  "kurz|frickendorf-schmiedhausen": {
+    "geprueft": [
+      {
+        "at": [11.58865, 48.5171],
+        "note": "Am Luftbild (DOP20) geprüft, 18.11.2026: Ecke an einer Einmündung; die Zeichnung biegt dort ebenfalls ab."
+      }
+    ]
+  },
+  "kurz|bestand": {
+    "befund": [
+      {
+        "from": [11.637942, 48.513267],
+        "to": [11.63889, 48.514997],
+        "route": "holzhaeuseln-gehweg",
+        "ausbau": "freigabe",
+        "onto": "St 2045",
+        "max": 40,
+        "hinweis": "Vor Ort (November 2026): breiter Gehweg innerorts ohne Radweg-Schild. Der Plan zeichnet hier einen vorhandenen Radweg; Radfahren ist auf dem Gehweg nur Kindern erlaubt. Es fehlt die Beschilderung.",
+        "why": "Hinweis Ortskenntnis, November 2026; Street View 2023 zeigt ebenfalls kein Radweg-Schild. Die Linie liegt deshalb auf der St 2045 statt auf der Zeichnung."
+      },
+      {
+        "at": [11.63386, 48.51064],
+        "hinweis": "Vor Ort (November 2026): eigener Weg neben der Straße, das Radweg-Schild ist entfernt. Radfahren ist erlaubt, aber nicht vorgeschrieben.",
+        "why": "Hinweis Ortskenntnis, November 2026."
+      },
+      {
+        "from": [11.648717, 48.462261],
+        "to": [11.649187, 48.46166],
+        "route": "bestand",
+        "ausbau": "bestand",
+        "onto": "FS 8",
+        "max": 50,
+        "hinweis": "Vor Ort (November 2026): Gehweg mit „Radfahrer frei“ an der Sternstraße (FS 8) in Kirchdorf. Er beginnt und endet an der Sternstraße und wechselt unterwegs die Straßenseite. Radfahren ist erlaubt, aber nur in Schrittgeschwindigkeit; es ist kein Radweg.",
+        "why": "Hinweis Ortskenntnis, November 2026. Der Plan zeichnet den Gehweg versetzt neben die FS 8; die Zuordnung lief über die Berghofstraße und durch ein Haus. In OpenStreetMap fehlt der Gehweg (Stand 19.11.2026); sobald er dort erfasst ist, diese beiden Einträge entfernen."
+      },
+      {
+        "from": [11.648525, 48.46158],
+        "to": [11.648764, 48.460599],
+        "route": "bestand",
+        "ausbau": "bestand",
+        "onto": "FS 8",
+        "max": 50,
+        "hinweis": "Vor Ort (November 2026): Gehweg mit „Radfahrer frei“ an der Sternstraße (FS 8) in Kirchdorf. Er beginnt und endet an der Sternstraße und wechselt unterwegs die Straßenseite. Radfahren ist erlaubt, aber nur in Schrittgeschwindigkeit; es ist kein Radweg.",
+        "why": "Wie der Eintrag davor (südliches Stück der Zeichnung)."
+      }
+    ]
+  },
+  "kurz|ohne-beschriftung-ergaenzend": {
+    "hinweis": [
+      {
+        "at": [11.622277, 48.504022],
+        "text": "Der Plan zeichnet den Weg hier am Feldrand entlang eines Wegeflurstücks. Dort ist laut Luftbild und tatsächlicher Nutzung (Flurkarte) Acker, kein Weg (vor Ort bestätigt, November 2026). Die Linie folgt dem vorhandenen Weg südlich davon; ein Weg wie im Plan müsste erst angelegt werden."
+      },
+      {
+        "at": [11.63147, 48.50419],
+        "text": "Der Plan führt den Weg hier über ein schmales Wegeflurstück am Westrand des Feldes. Es wird als Acker bewirtschaftet; im Luftbild ist kein Weg zu sehen. Ein Weg müsste erst angelegt werden."
+      }
+    ]
+  }
+}
