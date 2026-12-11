@@ -31,6 +31,7 @@
     "stats:export-csv": "bun --bun --env-file=../.env --env-file=../.env.local ./scripts/export-stats-csv.ts",
     "bike-share-map:export-stats-geojson": "bun --bun --env-file=../.env --env-file=../.env.local ./scripts/bike-share-map/export-stats-geojson.ts",
     "bike-share-map:viewer": "bun ./scripts/bike-share-map/buildViewer.ts",
+    "bike-share-map:data": "bash ./scripts/bike-share-map/dataBranch.sh pull",
     "bike-share-map:share-pages": "bun ./scripts/bike-share-map/generateSharePages.ts",
     "bike-share-map:gemeinde-demographics": "bun ./scripts/bike-share-map/fetchGemeindeDemographics.ts",
     "bike-share-map:transit-stop-counts": "bun --bun --env-file=../.env --env-file=../.env.local ./scripts/bike-share-map/fetchTransitStopCounts.ts",

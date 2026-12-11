@@ -6,6 +6,14 @@ Pages from the `local` branch of the fork by `.github/workflows/pages-viewer.yml
 
 Everything here runs from `app/` (`bun run bike-share-map:<script>`).
 
+**Data lives on the `data` branch, not on `local`.** `output/` is gitignored here. The branch
+`data` holds exactly one parentless commit with the whole `output/` tree and is force-pushed on every
+refresh, so the ~25 MB of changed JSON/msgpack per refresh never piles up in the history.
+`data-version.json` (next to this README, committed on `local`) names the data commit the code was
+fitted against. After cloning or when the data changed: `bun run bike-share-map:data` (=
+`dataBranch.sh pull`, unpacks `origin/data` into `output/`). CI does the same with a second checkout.
+Until 2026-12-11 `output/` was committed on `local`; those commits are still in the history.
+
 ## Layout
 
 | Path                                           | What it is                                                                                                 |
@@ -58,8 +66,9 @@ current export, so run the export first.
 4. **Build**: `bun run bike-share-map:viewer`.
 5. **Refit the model**: `bun run bike-share-map:fit-model`, then `bun run format`, then build again.
    `fitExtendedModel.test.ts` fails while the committed configs don't match the data.
-6. **Check and commit**: `bunx vitest run scripts/bike-share-map`, commit `output/**` and the
-   generated config, push to `local`. CI tests, builds and deploys to github.io (about 12
+6. **Check and publish**: `bunx vitest run scripts/bike-share-map`, then
+   `scripts/bike-share-map/dataBranch.sh publish` (replaces the `data` branch, writes
+   `data-version.json`), and commit `data-version.json` plus the generated config on `local` and push. CI tests, builds and deploys to github.io (about 12
    minutes). The BFS subdomain (`radweg.bfschweitenkirchen.de`) only changes on a release:
    publish a GitHub Release on the fork, or run the workflow by hand with `mirror` ticked
    (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). The mirror is the same build,

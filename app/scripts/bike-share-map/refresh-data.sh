@@ -7,8 +7,9 @@
 #
 # Steps: processing (boundaries, roads_bikelanes; downloads the current Geofabrik extract) →
 # export → context datasets → populate-context → build → refit model → format → build → tests.
-# It never commits or pushes: check the log, then commit output/** (including the new
-# output/history/<date>.json snapshot) and the generated model config.
+# It never commits or pushes: check the log, then `dataBranch.sh publish` (output/ -> branch
+# `data`, incl. the new output/history/<date>.json snapshot) and commit data-version.json plus
+# the generated model config on `local`.
 #
 # Schedule it e.g. weekly with cron (Sunday 03:00, log next to the repo):
 #   0 3 * * 0  /path/to/tilda-geo/app/scripts/bike-share-map/refresh-data.sh >/dev/null 2>&1
@@ -102,4 +103,4 @@ run bun run format
 run bun run bike-share-map:viewer
 run bunx vitest run scripts/bike-share-map
 
-log "DONE — OSM data from $after. Nothing committed: review 'git status', then commit output/** (incl. output/history/) and structuralModelConfigs.generated.ts."
+log "DONE — OSM data from $after. Nothing committed: review the output, then scripts/bike-share-map/dataBranch.sh publish and commit data-version.json + structuralModelConfigs.generated.ts."
