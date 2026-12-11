@@ -35,12 +35,12 @@ jobs:
     timeout-minutes: 45
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The viewer data is not on this branch: it lives on the orphan branch `data` (one commit,
       # force-pushed on every refresh; scripts/bike-share-map/dataBranch.sh).
       - name: Checkout viewer data (branch data)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: data
           path: app/scripts/bike-share-map/output
@@ -61,7 +61,7 @@ jobs:
           bun-version: 1.3.13
 
       - name: Cache Bun dependencies
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: bun-${{ runner.os }}-${{ hashFiles('app/bun.lock') }}
@@ -116,9 +116,11 @@ jobs:
           fi
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # v4+ leaves dotfiles out by default; keep .nojekyll etc. as before
+          include-hidden-files: true
 
   deploy:
     runs-on: ubuntu-latest
@@ -130,7 +132,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # Second copy of the same build under the BFS subdomain. A Pages site has exactly one address
   # (with a custom domain, github.io only redirects), so the subdomain is served from its own repo
@@ -185,7 +187,7 @@ jobs:
 
       - name: Download Pages artifact
         if: steps.key.outputs.present == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: github-pages
           path: _artifact
@@ -245,7 +247,7 @@ jobs:
       # hosting/radweg-subdomain.htaccess) and the mirror repo can go.
       - name: Checkout (.htaccess for Hetzner)
         if: steps.key.outputs.hetzner == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: _src
           sparse-checkout: |
