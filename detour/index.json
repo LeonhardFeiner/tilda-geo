@@ -1,0 +1,11 @@
+{
+  "landkreise": [
+    {
+      "id": "relation/62371",
+      "name": "Landkreis Pfaffenhofen an der Ilm",
+      "file": "relation-62371.msgpack",
+      "places": 327,
+      "builtAt": "2026-12-14T04:12:01.598Z"
+    }
+  ]
+}
