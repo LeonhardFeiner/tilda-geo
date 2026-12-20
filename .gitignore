@@ -1,0 +1,9 @@
+# Written by dataBranch.sh publish: files in output/ that are not part of the data branch.
+/viewer/r/
+/viewer/daten/
+/viewer/package*.json
+/viewer/vendor/
+/viewer/node_modules/
+/worklists/
+/stats.geojson
+node_modules/
