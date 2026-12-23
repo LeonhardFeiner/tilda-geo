@@ -1,4 +1,5 @@
 import { BASEMAP_OPTIONS, buildBasemapStyleJson, DEFAULT_BASEMAP } from './basemaps'
+import { bfsBackLinkCss, bfsBackLinkHeadScript, bfsBackLinkHtml } from './bfsBackLink'
 import { COLOR_SCALES, DEFAULT_COLOR_SCALE } from './colorScales'
 import {
   BIKE_SHARE_COLOR_CAP_PCT,
@@ -236,6 +237,7 @@ export function generateViewerHtml(
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
+  ${bfsBackLinkHeadScript()}
   <!-- "on": Gemeinden of a Landkreis with a routing graph link to the detour map (umweg.html).
        The release copy on Hetzner (www.bfschweitenkirchen.de/radweg/) flips this to "off": the page
        is served there but unlinked; see the hetzner job in .github/workflows/pages-viewer.yml. -->
@@ -337,6 +339,7 @@ export function generateViewerHtml(
     /* Desktop scrim is inert; the mobile bottom-sheet block below activates it. */
     #sheet-scrim { display: none; }
     .search-fab { display: none; }
+${bfsBackLinkCss({ desktop: DESKTOP_MEDIA, phone: PHONE_MEDIA, shortLandscape: SHORT_LANDSCAPE_MEDIA, sideSheetWidth: SIDE_SHEET_WIDTH })}
     @media ${DESKTOP_MEDIA} {
       #share-fab {
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -1715,6 +1718,7 @@ ${REGION_DETAIL_IN_PANEL_CSS}
   </noscript>
   <main id="app-root">
     <a class="skip-link" href="#region-search-input">Zur Suche springen</a>
+    ${bfsBackLinkHtml()}
     <div id="map" role="region" aria-label="Interaktive Karte der Radinfrastruktur" aria-describedby="legend-sr"></div>
     <div id="sheet-scrim" aria-hidden="true"></div>
   <button type="button" id="share-fab" class="share-fab" title="Teilen &amp; Exportieren" aria-label="Ansicht teilen und exportieren" aria-haspopup="dialog">
