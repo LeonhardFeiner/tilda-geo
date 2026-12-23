@@ -18,7 +18,7 @@ const vectorConfigBase = {
   type: 'vector',
   inspector: {
     enabled: true,
-    documentedKeys: false,
+    rows: 'all',
     disableTranslations: true,
   },
   layers: [lineLayer],
@@ -39,7 +39,7 @@ const seedUploads = async () => {
       attributionHtml: '',
       configs: [
         {
-          name: 'Zielnetz (Seed)',
+          title: 'Zielnetz (Seed)',
           categoryKey: 'nudafa/general',
           ...vectorConfigBase,
         },
@@ -59,13 +59,13 @@ const seedUploads = async () => {
       attributionHtml: 'Seed-Daten',
       configs: [
         {
-          name: 'Parkflächen eUVM (Seed)',
+          title: 'Parkflächen eUVM (Seed)',
           subId: 'euvm',
           categoryKey: 'parkraum/euvm',
           ...vectorConfigBase,
         },
         {
-          name: 'Weitere Parkdaten (Seed)',
+          title: 'Weitere Parkdaten (Seed)',
           subId: 'misc',
           categoryKey: 'parkraum/misc',
           ...vectorConfigBase,
@@ -83,7 +83,7 @@ const seedUploads = async () => {
       attributionHtml: '',
       configs: [
         {
-          name: 'Platzhalter-Datensatz (Seed)',
+          title: 'Platzhalter-Datensatz (Seed)',
           categoryKey: null,
           ...vectorConfigBase,
         },

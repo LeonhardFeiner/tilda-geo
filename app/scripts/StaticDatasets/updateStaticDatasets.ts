@@ -5,6 +5,10 @@ import { parseArgs } from 'node:util'
 import { select } from '@clack/prompts'
 import { parse } from 'parse-gitignore'
 import slugify from 'slugify'
+import {
+  documentedKeysMigrationGuide,
+  usesDocumentedKeys,
+} from '@/components/regionen/pageRegionSlug/SidebarInspector/TagsTable/inspectorRows/legacyDocumentedKeys'
 import { type AppInstance, appInstanceNames } from '@/components/shared/utils/appInstances.const'
 import { S3_UPLOAD_FOLDER_BY_APP_ENV } from '@/server/s3UploadEnvFolder.const'
 import { styleGroupProblems } from '@/server/uploads/mapDatasetUploadStyleGroups'
@@ -129,6 +133,8 @@ const datasetFileFolderData = regionGroupFolderPaths
 
 // Track folders that failed so we can summarize at the end without scrolling
 const failedFolders: { folder: string; error: string }[] = []
+const foldersWithoutTileEncoding: string[] = []
+let rejectedDocumentedKeys = false
 
 for (const { datasetFolderPath, regionFolder, datasetFolder } of datasetFileFolderData) {
   const regionAndDatasetFolder = `${regionFolder}/${datasetFolder}`
@@ -156,6 +162,13 @@ for (const { datasetFolderPath, regionFolder, datasetFolder } of datasetFileFold
     if (metaData === null) {
       yellow(`  File 'meta.ts' is missing in folder ${datasetFolderPath}`)
       continue
+    }
+
+    if (usesDocumentedKeys(metaData.configs)) {
+      rejectedDocumentedKeys = true
+      throw new Error(
+        'Not uploaded: `inspector.documentedKeys` is deprecated, use `inspector.rows`',
+      )
     }
 
     // Create database entries dataset per region (from meta.ts)
@@ -197,6 +210,7 @@ for (const { datasetFolderPath, regionFolder, datasetFolder } of datasetFileFold
           regionAndDatasetFolder,
           api,
           appEnv,
+          instance,
         )
         break
       }
@@ -205,13 +219,20 @@ for (const { datasetFolderPath, regionFolder, datasetFolder } of datasetFileFold
         if (!geojsonFullFilename) {
           continue
         }
-        const transformedFilepath = await transformFile(
+        const { outputFullFilename: transformedFilepath, mapFilter } = await transformFile(
           datasetFolderPath,
           geojsonFullFilename,
           tempFolder,
+          {
+            geojsonPrevalidated:
+              'geojsonPrevalidated' in metaData && metaData.geojsonPrevalidated === true,
+            featureIdKeys: 'featureIdKeys' in metaData ? metaData.featureIdKeys : undefined,
+            mapFilter: 'mapFilter' in metaData ? metaData.mapFilter : undefined,
+          },
         )
         await processLocalSource(
           metaData,
+          mapFilter,
           uploadSlug,
           regionSlugs,
           transformedFilepath,
@@ -219,7 +240,11 @@ for (const { datasetFolderPath, regionFolder, datasetFolder } of datasetFileFold
           regionAndDatasetFolder,
           api,
           appEnv,
+          instance,
         )
+        if (!metaData.tileEncoding && metaData.mapRenderFormat !== 'geojson') {
+          foldersWithoutTileEncoding.push(regionAndDatasetFolder)
+        }
         break
       }
     }
@@ -253,11 +278,27 @@ if (!keepTemporaryFiles) {
   fs.rmSync(tempFolder, { recursive: true, force: true })
 }
 
+// The script runs from agents. This tells the agent to let the user decide about MLT per dataset.
+if (foldersWithoutTileEncoding.length > 0) {
+  yellow(
+    `${foldersWithoutTileEncoding.length} dataset(s) have no \`tileEncoding\` in meta.ts, so their PMTiles use Mapbox Vector Tiles (MVT):`,
+  )
+  for (const folder of foldersWithoutTileEncoding.slice(0, 20)) yellow(`  - ${folder}`)
+  if (foldersWithoutTileEncoding.length > 20) {
+    yellow(`  - … and ${foldersWithoutTileEncoding.length - 20} more`)
+  }
+  yellow(
+    "  Set `tileEncoding` explicitly for every dataset you update, so this list gets shorter with each update. Ask the user which one: `'mlt'` (MapLibre Tiles, about 20 % smaller files) only if no other app loads the PMTiles file (search the other FMC repos for the upload slug; nudafa, Trassenscout, infravelo-apps and the iD radnetz editor cannot read MLT yet), otherwise `'mvt'`. Add it below `dataSourceType` in meta.ts; for `'mlt'` run the script again for that folder.",
+  )
+}
+
 if (failedFolders.length > 0) {
   red(`Pipeline finished with ${failedFolders.length} failed folder(s):`)
   for (const { folder, error } of failedFolders) {
     red(`  - ${folder}: ${error}`)
   }
+  // The script runs from agents. This tells the agent to migrate the dataset on its own.
+  if (rejectedDocumentedKeys) yellow(documentedKeysMigrationGuide)
   inverse('DONE (with errors)')
   process.exit(1)
 }

@@ -2,7 +2,7 @@ import { IntlProvider } from 'react-intl'
 import { useRegionDatasetsQuery } from '@/components/regionen/pageRegionSlug/hooks/useRegionDataQueries'
 import { quote } from '@/components/shared/text/Quotes'
 import { parseSourceKeyStaticDatasets } from '../utils/sourceKeyUtils/sourceKeyUtilsStaticDataset'
-import { staticDatasetDisplayName } from '../utils/staticDatasetDisplayName'
+import { regionDatasetFullName } from '../utils/staticDatasetFullName'
 import { Disclosure } from './Disclosure/Disclosure'
 import type { InspectorFeature } from './Inspector'
 import { TagsTable } from './TagsTable/TagsTable'
@@ -15,7 +15,7 @@ export const InspectorFeatureStaticDataset = ({ sourceKey, feature }: InspectorF
   const { data: regionDatasets } = useRegionDatasetsQuery()
   if (!sourceKey || !feature.properties) return null
 
-  // The documentedKeys info is placed on the source object
+  // The inspector config is placed on the source object
   const { sourceId, subId } = parseSourceKeyStaticDatasets(sourceKey)
   const sourceData = regionDatasets.find(
     (dataset) => dataset.id === sourceId && dataset.subId === subId,
@@ -29,7 +29,7 @@ export const InspectorFeatureStaticDataset = ({ sourceKey, feature }: InspectorF
   return (
     <IntlProvider messages={datasetTranslations} locale="de" defaultLocale="de">
       <Disclosure
-        title={<>Statische Daten {quote(staticDatasetDisplayName(sourceData))}</>}
+        title={<>Statische Daten {quote(regionDatasetFullName(sourceData))}</>}
         objectId={feature.properties.osm_id}
         showLockIcon={!sourceData.public}
       >
@@ -40,9 +40,9 @@ export const InspectorFeatureStaticDataset = ({ sourceKey, feature }: InspectorF
         />
         <TagsTable
           properties={feature.properties}
-          sourceDocumentedKeys={sourceData.inspector.documentedKeys}
+          rows={sourceData.inspector.rows}
           sourceId={sourceId}
-          charts={sourceData.inspector.charts}
+          relatedTildaFeaturesKeys={sourceData.inspector.relatedTildaFeatures?.keys}
         />
 
         <ToolsWrapper>

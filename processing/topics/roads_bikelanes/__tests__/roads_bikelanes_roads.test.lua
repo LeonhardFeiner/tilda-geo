@@ -30,8 +30,9 @@ describe('roads_bikelanes_roads', function()
     object_tags._id = 42
     object_tags._length = 100
     local object_geom = {}
-    local cycleways = bikelanes(object_tags)
+    local cycleways = bikelanes(object_tags, 'way/42')
     roads_bikelanes_roads({
+      id = 'way/42',
       object_meta = {},
       object_tags = object_tags,
       object_geom = object_geom,
@@ -52,19 +53,19 @@ describe('roads_bikelanes_roads', function()
   describe('`unusual_width` todo', function()
     it('is left to bikelanes when the self row has it', function()
       local cycleways = run({ highway = 'cycleway', width = '0' })
-      assert.are.equal(self_row(cycleways)._todo_list.unusual_width, 'prio2')
+      assert.are.equal(self_row(cycleways)._todo_list.unusual_width, 2)
       assert.are.equal(#rows.todos_lines, 0)
     end)
 
     it('stays on the path when the self row reads another width', function()
       local cycleways = run({ highway = 'path', bicycle = 'designated', width = 'narrow', ['cycleway:width'] = '2' })
       assert.is_nil(self_row(cycleways)._todo_list.unusual_width)
-      assert.are.equal(rows.todos_lines[1].tags.unusual_width, 'prio2')
+      assert.are.equal(rows.todos_lines[1].tags.unusual_width, 2)
     end)
 
     it('stays on a road next to lanes', function()
       run({ highway = 'residential', width = '0', ['cycleway:right'] = 'lane', ['cycleway:right:width'] = '1.5' })
-      assert.are.equal(rows.todos_lines[1].tags.unusual_width, 'prio2')
+      assert.are.equal(rows.todos_lines[1].tags.unusual_width, 2)
     end)
   end)
 
@@ -96,6 +97,28 @@ describe('roads_bikelanes_roads', function()
       run({ highway = 'residential', surface = 'sett', ['surface:right'] = 'asphalt' })
       assert.are.equal(rows.roads[1].tags.description,
         'TILDA_surface_right=asphalt')
+    end)
+
+    it('adds the hint for ground sett to the road and the Fahrradstraße', function()
+      local cycleways = run({
+        highway = 'residential', bicycle_road = 'yes', traffic_sign = 'DE:244.1',
+        surface = 'sett', ['sett:length'] = '0.15', smoothness = 'intermediate',
+        description = 'Kopfsteinpflaster geschliffen (2026)',
+      })
+      local expected = 'TILDA_sett_grinding;OSM-`description`: Kopfsteinpflaster geschliffen (2026)'
+      assert.are.equal(rows.roads[1].tags.surface, 'large_sett')
+      assert.are.equal(rows.roads[1].tags.description, expected)
+      assert.are.equal(self_row(cycleways).description, expected)
+    end)
+
+    it('adds the hint for ground sett next to a side value, and only for `surface=sett` with the fixed sentence', function()
+      local text = 'Kopfsteinpflaster geschliffen (2026)'
+      run({ highway = 'residential', surface = 'sett', ['surface:right'] = 'asphalt', description = text })
+      assert.are.equal(rows.roads[1].tags.description, 'TILDA_sett_grinding;TILDA_surface_right=asphalt;OSM-`description`: ' .. text)
+      run({ highway = 'residential', surface = 'asphalt', description = text })
+      assert.are.equal(rows.roads[1].tags.description, 'OSM-`description`: ' .. text)
+      run({ highway = 'residential', surface = 'sett', description = 'Kopfsteinpflaster' })
+      assert.are.equal(rows.roads[1].tags.description, 'OSM-`description`: Kopfsteinpflaster')
     end)
 
     -- https://www.openstreetmap.org/way/840977557
@@ -287,11 +310,12 @@ describe('roads_bikelanes_roads', function()
         return reversed_geom
       end
       roads_bikelanes_roads({
+        id = 'way/42',
         object_meta = {},
         object_tags = object_tags,
         object_geom = object_geom,
         shared_result_tags = result_tags(object_tags),
-        cycleways = bikelanes(object_tags, object_geom),
+        cycleways = bikelanes(object_tags, 'way/42'),
         cycleway_presence = cycleway_presence,
         access = ACCESS.IN_ALL_TABLES,
       })
@@ -312,8 +336,10 @@ describe('roads_bikelanes_roads', function()
       local tags = rows.roads[1].tags
       assert.are.equal(tags.bikelane_left, 'missing')
       assert.are.equal(tags.bikelane_right, 'cyclewayOnHighway_advisory')
-      assert.are.equal(tags['osm_maxspeed:forward'], '50')
-      assert.are.equal(tags['osm_maxspeed:backward'], '30')
+      assert.are.equal(tags.maxspeed, 50)
+      assert.are.equal(tags.maxspeed_conditional, 30)
+      assert.are.equal(tags.maxspeed_conditional_category, 'direction')
+      assert.are.equal(tags.maxspeed_conditional_direction, 'backward')
     end)
 
     it('reverses the bike suitability line', function()

@@ -34,7 +34,7 @@ const envServerSchema = z.object({
   S3_REGION: z.literal('eu-central-1'),
   S3_BUCKET: requiredString,
   ATLAS_API_KEY: requiredString,
-  MAPROULETTE_API_KEY: requiredString,
+  MAPROULETTE_TOKEN: requiredString,
   BREVO_API_KEY: z.string().optional(),
 })
 
@@ -50,7 +50,6 @@ const envScriptOnlySchemaPart = z.object({
 
 /** Env keys used by processing pipeline (see processing/utils/parameters.ts). Not validated at app startup, for types/FYI only. */
 const envProcessingSchema = z.object({
-  WAIT_FOR_FRESH_DATA: z.string().optional(),
   SKIP_DOWNLOAD: z.string().optional(),
   SKIP_WARM_CACHE: z.string().optional(),
   PROCESS_GEOFABRIK_OAUTH_OSM_USERNAME: z.string().optional(),

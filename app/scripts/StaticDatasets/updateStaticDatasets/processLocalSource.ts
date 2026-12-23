@@ -1,7 +1,10 @@
+import type { AppInstance } from '@/components/shared/utils/appInstances.const'
 import { getStaticDatasetUrlForEnvironment } from '@/components/shared/utils/getStaticDatasetUrl'
 import type { EnvironmentValues } from '@/server/envSchema'
+import type { StaticDatasetMapFilter } from '@/server/uploads/mapDatasetUploadConfigs.schema'
 import { createUpload, type StaticDatasetsApiConfig } from '../api'
 import type { MetaData } from '../types'
+import { FEATURE_ID_PROPERTY } from './addUniqueIds'
 import { generatePMTilesFile } from './generatePMTilesFile'
 import { isCompressedSmallerThan } from './isCompressedSmallerThan'
 import { uploadFileToS3 } from './uploadFileToS3'
@@ -17,6 +20,7 @@ export function getRenderStrategy(mapRenderFormat: LocalMapRenderFormat, isSmall
 
 export async function processLocalSource(
   metaData: Extract<MetaData, { dataSourceType: 'local' }>,
+  mapFilter: StaticDatasetMapFilter | undefined,
   uploadSlug: string,
   regionSlugs: string[],
   transformedFilepath: string,
@@ -24,6 +28,7 @@ export async function processLocalSource(
   regionAndDatasetFolder: string,
   api: StaticDatasetsApiConfig,
   appEnv: EnvironmentValues,
+  instance: AppInstance,
 ) {
   console.log(`  Uploading GeoJSON file to S3...`)
   const geojsonUrl = await uploadFileToS3(transformedFilepath, uploadSlug, appEnv)
@@ -46,6 +51,7 @@ export async function processLocalSource(
       tempFolder,
       metaData.geometricPrecision,
       metaData.minZoom,
+      metaData.tileEncoding,
     )
 
     console.log(`  Uploading PMTiles file to S3...`)
@@ -69,10 +75,12 @@ export async function processLocalSource(
     regionSlugs,
     isPublic: metaData.public,
     hideDownloadLink: metaData.hideDownloadLink ?? false,
-    configs: metaData.configs,
+    configs: mapFilter
+      ? metaData.configs.map((config) => ({ ...config, mapFilter }))
+      : metaData.configs,
     styleGroups: 'styleGroups' in metaData ? (metaData.styleGroups ?? null) : null,
     mapRenderFormat: renderFormat,
-    mapRenderUrl: getStaticDatasetUrlForEnvironment(uploadSlug, renderFormat, appEnv),
+    mapRenderUrl: getStaticDatasetUrlForEnvironment(uploadSlug, renderFormat, appEnv, instance),
     pmtilesUrl,
     geojsonUrl,
     githubUrl: `https://github.com/FixMyBerlin/tilda-static-data/tree/main/geojson/${regionAndDatasetFolder}`,
@@ -82,5 +90,6 @@ export async function processLocalSource(
     dataUpdatedNote: metaData.dataUpdatedNote ?? null,
     licence: metaData.licence ?? null,
     licenceOsmCompatible: metaData.licenceOsmCompatible ?? null,
+    promoteId: 'featureIdKeys' in metaData && metaData.featureIdKeys ? FEATURE_ID_PROPERTY : null,
   })
 }

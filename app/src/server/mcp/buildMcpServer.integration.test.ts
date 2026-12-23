@@ -160,7 +160,9 @@ describe.skipIf(!integrationDb)('admin MCP tools (integration)', () => {
   test('map_dataset_uploads_* list, get, remove region, delete', async () => {
     const categoryKey = `${CATEGORY_GROUP}/uploads`
     const config = {
-      name: 'Vitest view',
+      pretitle: 'Vitest',
+      title: 'view',
+      subtitle: 'MCP',
       categoryKey,
       layers: [{ id: 'vitest-layer', type: 'line' }],
       inspector: { enabled: false },
@@ -202,7 +204,15 @@ describe.skipIf(!integrationDb)('admin MCP tools (integration)', () => {
       updatedAt: expect.any(String),
       dataUpdatedNote: '2026-01-01',
       regionSlugs: [REGION_SLUG, SECOND_REGION_SLUG],
-      configs: [{ name: 'Vitest view', categoryKey }],
+      configs: [
+        {
+          pretitle: 'Vitest',
+          title: 'view',
+          subtitle: 'MCP',
+          fullName: 'Vitest – view (MCP)',
+          categoryKey,
+        },
+      ],
     })
 
     const byRegion = await callTool(client, 'map_dataset_uploads_list', { regionSlug: REGION_SLUG })
@@ -216,6 +226,17 @@ describe.skipIf(!integrationDb)('admin MCP tools (integration)', () => {
       configs: [config],
       regionSlugs: [REGION_SLUG, SECOND_REGION_SLUG],
     })
+    expect(got.json()).not.toHaveProperty('migrationHint')
+
+    await db.mapDatasetUpload.update({
+      where: { slug: SECOND_UPLOAD_SLUG },
+      data: { configs: [{ ...config, inspector: { enabled: true, documentedKeys: false } }] },
+    })
+    const deprecated = await callTool(client, 'map_dataset_uploads_get', {
+      slug: SECOND_UPLOAD_SLUG,
+    })
+    expect(deprecated.json()).toHaveProperty('migrationHint')
+
     const missing = await callTool(client, 'map_dataset_uploads_get', { slug: 'vitest-mcp-nope' })
     expect(missing.text).toBe('Error: Map dataset upload not found: vitest-mcp-nope')
 
