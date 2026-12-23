@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
     inputs:
       mirror:
-        description: 'Also deploy this build to radweg.bfschweitenkirchen.de (a release)'
+        description: 'Also deploy this build to www.bfschweitenkirchen.de/radweg/ (a release)'
         type: boolean
         default: false
-  # Publishing a GitHub Release on the fork is "a release": it deploys to github.io and the BFS
-  # subdomain. Every other run only updates github.io.
+  # Publishing a GitHub Release on the fork is "a release": it deploys to github.io and to
+  # www.bfschweitenkirchen.de/radweg/. Every other run only updates github.io.
   release:
     types: [published]
   push:
@@ -134,43 +134,38 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-  # Second copy of the same build under the BFS subdomain. A Pages site has exactly one address
-  # (with a custom domain, github.io only redirects), so the subdomain is served from its own repo
-  # and this repo keeps working on github.io. The build is reused; only the absolute base URL in
-  # canonical/og:* tags (SHARE_PAGE_BASE_URL, HTML only) is swapped. Skipped until the
-  # MIRROR_DEPLOY_KEY secret exists (private half of a deploy key with write access on MIRROR_REPO).
-  # Runs independently of `deploy`, so a failure here never blocks the github.io site.
+  # Second copy of the same build on the BFS site's webspace at Hetzner (Webhosting S, Apache, no
+  # SSH: upload by FTPS), served as www.bfschweitenkirchen.de/radweg/. The build is reused; only the
+  # absolute base URL in canonical/og:* tags (SHARE_PAGE_BASE_URL, HTML only) is swapped. The old
+  # address radweg.bfschweitenkirchen.de (GitHub Pages from the LeonhardFeiner/radweg repo until
+  # 2026-12-23) redirects here (bfs repo, public/.htaccess). Runs independently of `deploy`, so a
+  # failure here never blocks the github.io site.
   #
   # Only on a release: a published GitHub Release, or a manual run with `mirror` ticked
   # (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). Pushes to `local` leave the
-  # subdomain alone, so github.io is the place to debug a build before the public address sees it.
-  mirror:
+  # public copy alone, so github.io is the place to debug a build before the public address sees it.
+  hetzner:
     if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.mirror)
     runs-on: ubuntu-latest
-    # The first FTPS upload to Hetzner (~23 000 files) takes 1–2 h; later ones only send changes.
+    # The archive upload takes minutes; the file-by-file fallback up to 1–2 h for a full upload.
     timeout-minutes: 180
     needs: build
     env:
-      MIRROR_REPO: LeonhardFeiner/radweg
-      MIRROR_DOMAIN: radweg.bfschweitenkirchen.de # also COUNTED_HOST in app/scripts/bike-share-map/visitCounter.ts
       SOURCE_BASE_URL: https://leonhardfeiner.github.io/tilda-geo/
-      MIRROR_DEPLOY_KEY: ${{ secrets.MIRROR_DEPLOY_KEY }}
-      # Hetzner Webhosting S (Apache, no SSH: upload by FTPS): the BFS site's webspace, served there as
-      # www.bfschweitenkirchen.de/radweg/ (HETZNER_BASE_URL; BFS_SITE_HOST/BFS_SITE_PATH in
-      # constants.ts). HETZNER_DEPLOY_PATH is that folder, public_html/radweg; nothing else is
-      # accepted, because the upload runs mirror --delete and must never point at the www site's root
-      # or the home directory. The BFS site's own deploy leaves the folder alone (--exclude ^radweg/).
+      # HETZNER_BASE_URL: BFS_SITE_HOST/BFS_SITE_PATH in constants.ts. HETZNER_DEPLOY_PATH is that
+      # folder, public_html/radweg; nothing else is accepted, because the upload runs mirror --delete
+      # and must never point at the www site's root or the home directory. The BFS site's own deploy
+      # leaves the folder alone (--exclude "^radweg(/|\.new/|\.old/|-deploy-)").
       HETZNER_BASE_URL: https://www.bfschweitenkirchen.de/radweg/
       HETZNER_DEPLOY_HOST: ${{ secrets.HETZNER_DEPLOY_HOST }}
       HETZNER_DEPLOY_USER: ${{ secrets.HETZNER_DEPLOY_USER }}
       HETZNER_DEPLOY_PASSWORD: ${{ secrets.HETZNER_DEPLOY_PASSWORD }}
       HETZNER_DEPLOY_PATH: ${{ secrets.HETZNER_DEPLOY_PATH }}
     steps:
-      - name: Check for deploy keys
+      - name: Check for deploy secrets
         id: key
         run: |
-          gh=false; hz=false
-          if [ -n "$MIRROR_DEPLOY_KEY" ]; then gh=true; else echo "MIRROR_DEPLOY_KEY not set; skipping the GitHub mirror repo."; fi
+          hz=false
           if [ -n "$HETZNER_DEPLOY_HOST" ] && [ -n "$HETZNER_DEPLOY_USER" ] && [ -n "$HETZNER_DEPLOY_PASSWORD" ] && [ -n "$HETZNER_DEPLOY_PATH" ]; then
             case "${HETZNER_DEPLOY_PATH%/}" in
               public_html/radweg|*/public_html/radweg) hz=true ;;
@@ -179,36 +174,31 @@ jobs:
           else
             echo "HETZNER_DEPLOY_* not set; skipping the Hetzner upload."
           fi
-          {
-            echo "github=$gh"
-            echo "hetzner=$hz"
-            if [ "$gh" = true ] || [ "$hz" = true ]; then echo "present=true"; else echo "present=false"; fi
-          } >> "$GITHUB_OUTPUT"
+          echo "hetzner=$hz" >> "$GITHUB_OUTPUT"
 
       - name: Download Pages artifact
-        if: steps.key.outputs.present == 'true'
+        if: steps.key.outputs.hetzner == 'true'
         uses: actions/download-artifact@v8
         with:
           name: github-pages
           path: _artifact
 
-      - name: Prepare mirror site
-        if: steps.key.outputs.present == 'true'
+      - name: Prepare site
+        if: steps.key.outputs.hetzner == 'true'
         run: |
           mkdir -p _site
           tar -xf _artifact/artifact.tar -C _site
-          new_base="https://${MIRROR_DOMAIN}/"
           files=$(grep -rlF --include='*.html' "$SOURCE_BASE_URL" _site || true)
           if [ -z "$files" ]; then
             echo "::error::No HTML file contains $SOURCE_BASE_URL; SHARE_PAGE_BASE_URL in constants.ts changed? Update SOURCE_BASE_URL here."
             exit 1
           fi
-          printf '%s\n' "$files" | xargs sed -i "s#${SOURCE_BASE_URL}#${new_base}#g"
+          printf '%s\n' "$files" | xargs sed -i "s#${SOURCE_BASE_URL}#${HETZNER_BASE_URL}#g"
           if grep -rqF --include='*.html' "$SOURCE_BASE_URL" _site; then
             echo "::error::Old base URL still present after rewrite"
             exit 1
           fi
-          # The local pages (/station, /umweg) are on the subdomain too, but unlinked: only
+          # The local pages (/station, /umweg) are on the public copy too, but unlinked: only
           # who knows the address finds them. index.html's viewer-detour and viewer-local-pages
           # metas switch the region card's links to them off.
           for name in viewer-detour viewer-local-pages; do
@@ -219,32 +209,10 @@ jobs:
             fi
             sed -i "s#${flag}#${flag/\"on\"/\"off\"}#" _site/index.html
           done
-          echo "$MIRROR_DOMAIN" > _site/CNAME
-          touch _site/.nojekyll
           du -sh _site
 
-      # Orphan force-push: the branch always holds one commit, so the mirror repo doesn't grow
-      # by ~500 MB per deploy.
-      - name: Push to mirror repo
-        if: steps.key.outputs.github == 'true'
-        run: |
-          install -m 600 /dev/null ~/deploy_key
-          printf '%s\n' "$MIRROR_DEPLOY_KEY" > ~/deploy_key
-          export GIT_SSH_COMMAND="ssh -i ~/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          cd _site
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Deploy ${GITHUB_SHA}"
-          git push --force "git@github.com:${MIRROR_REPO}.git" gh-pages
-          rm -f ~/deploy_key
-
-      # Same files on Hetzner, under www.bfschweitenkirchen.de/radweg/. Apache needs what GitHub Pages
-      # does by itself: /x serves x.html, 404.html, compression and types for the data files
-      # (app/scripts/bike-share-map/hetzner.htaccess). Until www points at Hetzner this only fills the
-      # folder. Afterwards radweg.bfschweitenkirchen.de redirects there (bfs repo,
-      # hosting/radweg-subdomain.htaccess) and the mirror repo can go.
+      # Apache needs what GitHub Pages does by itself: /x serves x.html, 404.html, compression and
+      # types for the data files (app/scripts/bike-share-map/hetzner.htaccess).
       - name: Checkout (.htaccess for Hetzner)
         if: steps.key.outputs.hetzner == 'true'
         uses: actions/checkout@v7
@@ -259,14 +227,6 @@ jobs:
         if: steps.key.outputs.hetzner == 'true'
         run: |
           cp _src/app/scripts/bike-share-map/hetzner.htaccess _site/.htaccess
-          rm -f _site/CNAME _site/.nojekyll
-          # canonical/og:* point at the www address, not the subdomain the mirror step put in
-          mirror_base="https://${MIRROR_DOMAIN}/"
-          grep -rlF --include='*.html' "$mirror_base" _site | xargs -r sed -i "s#${mirror_base}#${HETZNER_BASE_URL}#g"
-          if grep -rqF --include='*.html' "$mirror_base" _site; then
-            echo "::error::Subdomain base URL still present after rewrite"
-            exit 1
-          fi
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp zip >/dev/null
           set -o pipefail # an lftp failure must fail the step despite | tail
           export LFTP_PASSWORD="$HETZNER_DEPLOY_PASSWORD"
@@ -279,7 +239,7 @@ jobs:
 
           # Fast path: one archive by FTPS, unpacked on the server by hetzner-unpack.php (called
           # over HTTPS with a one-time token), then swapped in whole. Needs the www domain to be
-          # served by this webspace; until then (or if anything in it fails before the swap)
+          # served by this webspace (since 2026-12-23); if anything in it fails before the swap,
           # fall back to the file-by-file mirror below. The work folder starts with the target's
           # name, so the BFS site's deploy (--exclude "^radweg(/|\.new/|\.old/|-deploy-)") leaves it alone.
           work="${target}-deploy-$(openssl rand -hex 12)"
@@ -306,7 +266,7 @@ jobs:
               if [ "$(jq -r .done <<<"$r")" = true ]; then fast=true; break; fi
             done
           else
-            echo "Archive unpacking not available (domain not on Hetzner yet?); using the file-by-file upload."
+            echo "::warning::Archive unpacking failed; using the file-by-file upload."
           fi
 
           if [ "$fast" = true ]; then

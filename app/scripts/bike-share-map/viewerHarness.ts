@@ -210,8 +210,8 @@ type BootOptions = {
   /** A basemap tile that never arrives: the style is ready, but 'load' and 'idle' never fire. */
   stalledBasemap?: boolean
   /**
-   * The mirror build (radweg.bfschweitenkirchen.de): the same rewrite the workflow's mirror job
-   * applies to index.html, which turns the links to the local pages off.
+   * The release build on Hetzner (www.bfschweitenkirchen.de/radweg/): the same rewrite the
+   * workflow's hetzner job applies to index.html, which turns the links to the local pages off.
    */
   mirror?: boolean
   /** Served instead of the file in output/viewer/ at that path (e.g. a data file with test data). */

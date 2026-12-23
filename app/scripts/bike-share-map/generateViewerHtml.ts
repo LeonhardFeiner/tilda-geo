@@ -35,7 +35,6 @@ import {
   ROAD_CLASS_ORDER,
 } from './statsClassSums'
 import { viewerRegionNavScript } from './viewerRegionNavScript'
-import { visitCounterHeadScript } from './visitCounter'
 
 // Bottom-sheet ("phone") layout: narrow screens, short ones (a phone held sideways is wide but
 // too low for the side panel), and touch tablets up to 1024 px, where the 400 px panel plus the
@@ -238,8 +237,8 @@ export function generateViewerHtml(
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" />
   <!-- "on": Gemeinden of a Landkreis with a routing graph link to the detour map (umweg.html).
-       The mirror deploy (radweg.bfschweitenkirchen.de) flips this to "off": the page is served
-       there but unlinked; see .github/workflows/pages-viewer.yml. -->
+       The release copy on Hetzner (www.bfschweitenkirchen.de/radweg/) flips this to "off": the page
+       is served there but unlinked; see the hetzner job in .github/workflows/pages-viewer.yml. -->
   <meta name="viewer-detour" content="on" />
   <!-- "on": the region card links the unlisted local pages of LOCAL_PAGES (constants.ts); "off"
        hides them, like viewer-detour. -->
@@ -266,7 +265,6 @@ export function generateViewerHtml(
     });
   </script>
   ${siteIconHeadLinks()}
-  ${visitCounterHeadScript()}
   <!-- By far the largest resource on the page (stats-core.msgpack) — without this hint the
        browser only discovers it once the inline controller script runs, after every script tag
        above it has downloaded and executed. Preloading lets it start immediately, in parallel

@@ -70,29 +70,25 @@ current export, so run the export first.
 6. **Check and publish**: `bunx vitest run scripts/bike-share-map`, then
    `scripts/bike-share-map/dataBranch.sh publish` (replaces the `data` branch, writes
    `data-version.json`), and commit `data-version.json` plus the generated config on `local` and push. CI tests, builds and deploys to github.io (about 12
-   minutes). The BFS subdomain (`radweg.bfschweitenkirchen.de`) only changes on a release:
-   publish a GitHub Release on the fork, or run the workflow by hand with `mirror` ticked
-   (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). The mirror is the same build,
-   local pages included (`/station`, `/umweg`; GitHub Pages serves `x.html` at `/x`),
-   but unlinked there: the `viewer-detour` and `viewer-local-pages` metas are flipped to `off`.
-   The same release job also uploads the build by FTPS (`lftp mirror`, Webhosting S has no SSH) to
-   Hetzner Webhosting (the BFS site's account) as `https://www.bfschweitenkirchen.de/radweg/` once
-   the `HETZNER_DEPLOY_{HOST,USER,PASSWORD,PATH}` secrets exist; the path must be
-   `public_html/radweg` (mirror `--delete`; the BFS site's own deploy skips it with `--exclude ^radweg/`).
-   Once www is served by that webspace, the release uploads one `site.zip` instead plus
-   `hetzner-unpack.php` (into a random `radweg-deploy-*` folder, with a one-time token whose hash
-   is put into the script), unpacks it over HTTPS in ~20 s steps into `radweg.new`, swaps it for
-   `radweg` and deletes the old copy and the work folder: a few minutes even when a new OSM extract
-   changes every share page. Until then, or if that path fails before the swap, it falls back to
-   the file-by-file mirror (file times derived from the content, so only changed files are sent;
-   the first full upload of ~23 000 files takes 1–2 h).
+   minutes). The public copy at `https://www.bfschweitenkirchen.de/radweg/` only changes on a
+   release: publish a GitHub Release on the fork, or run the workflow by hand with `mirror` ticked
+   (`gh workflow run pages-viewer.yml --ref local -f mirror=true`). It is the same build, local
+   pages included (`/station`, `/umweg`), but unlinked there: the `viewer-detour` and
+   `viewer-local-pages` metas are flipped to `off`. The release job (`hetzner`) uploads it to
+   Hetzner Webhosting (the BFS site's account, no SSH) once the
+   `HETZNER_DEPLOY_{HOST,USER,PASSWORD,PATH}` secrets exist; the path must be `public_html/radweg`
+   (the BFS site's own deploy skips it with `--exclude "^radweg(/|\.new/|\.old/|-deploy-)"`).
+   It uploads one `site.zip` plus `hetzner-unpack.php` (into a random `radweg-deploy-*` folder, with
+   a one-time token whose hash is put into the script), unpacks it over HTTPS in ~20 s steps into
+   `radweg.new`, swaps it for `radweg` and deletes the old copy and the work folder. If that path
+   fails before the swap, it falls back to a file-by-file FTPS mirror (file times derived from the
+   content, so only changed files are sent; a full upload of ~23 000 files takes 1–2 h).
    Canonical/og URLs are rewritten to the www address. `hetzner.htaccess` recreates GitHub Pages'
    behaviour on Apache under `/radweg/` (`/x` → `x.html`, `/radweg/404.html`, compression); the
-   404 page knows the `/radweg/` prefix, so `/radweg/schweitenkirchen` opens that Gemeinde. Until
-   www points at Hetzner, that copy is unused; afterwards `radweg.bfschweitenkirchen.de` redirects
-   there (bfs repo, `hosting/radweg-subdomain.htaccess`), and the `LeonhardFeiner/radweg` mirror
-   repo and GoatCounter can go. The MapTiler key needs `www.bfschweitenkirchen.de` as an allowed
-   origin (`basemaps.ts`).
+   404 page knows the `/radweg/` prefix, so `/radweg/schweitenkirchen` opens that Gemeinde. The old
+   address `radweg.bfschweitenkirchen.de` (GitHub Pages until 2026-12-23) now points at the same
+   webspace and redirects to `/radweg/…` with path and query (bfs repo, `public/.htaccess`). The
+   MapTiler key needs `www.bfschweitenkirchen.de` as an allowed origin (`basemaps.ts`).
    Renamed pages can forward from their old name via `PAGE_REDIRECTS` in `constants.ts` (empty
    now: the old names were dropped on 2026-11-24). Debug on github.io first. The
    workflow fails before uploading if the deploy folder exceeds 900 MB (GitHub Pages allows 1 GB;
@@ -108,14 +104,10 @@ after changing a bundled module.
 
 ## Visit counts
 
-Page views on `radweg.bfschweitenkirchen.de` go to GoatCounter (cookie-less, no stored IPs):
-dashboard at `https://radweg-bfs.goatcounter.com`. `visitCounter.ts` adds the loader to the
-viewer, Methodik, Impressum, station and detour pages; it only runs on that host, so github.io,
-local builds and the copy at `www.bfschweitenkirchen.de/radweg/` never count. That copy is covered
-by Hetzner's access logs (anonymised IPs, AWStats in konsoleH), so the page itself runs no counter
-there; once the subdomain only redirects, GoatCounter can go. The share stubs under `r/` aren't
-counted (they redirect straight into the viewer, which counts). Changing the site code or host:
-`visitCounter.ts`, and the Datenschutz text in `legalPage.ts` describes the counting.
+The pages run no counter. The copy at `www.bfschweitenkirchen.de/radweg/` is covered by Hetzner's
+access logs (anonymised IPs, AWStats in konsoleH); github.io and local builds aren't counted.
+GoatCounter (on the old subdomain) was dropped on 2026-12-23 when it became a redirect; the
+Datenschutz text in `legalPage.ts` describes the counting.
 
 ## Detour map (`umweg.html`)
 
