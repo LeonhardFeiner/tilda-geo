@@ -12,7 +12,7 @@
 --                              plus 'independent' for ways not along a road
 --
 -- Attribution:
---   * on-road lanes (have _parent_highway): road key from their own `road` tag (exact);
+--   * on-road lanes (have parent_road): road key from their own `road` tag (exact);
 --     authority from the nearest road within 20 m
 --   * separate ways with _is_sidepath = assumed_no: 'independent' (not along a road)
 --   * other separate ways: nearest road within 30 m, else 'independent'. Where TILDA's sidepath
@@ -81,7 +81,7 @@ ANALYZE temp_roads_ref;
 DROP TABLE IF EXISTS temp_bikelanes_road_segmentized;
 CREATE TABLE temp_bikelanes_road_segmentized AS
   SELECT
-    tags ? '_parent_highway' AS on_road,
+    tags ? 'parent_road' AS on_road,
     tags->>'road' AS own_road,
     tags->>'adjoining_road' AS adjoining_road,
     tags->>'_is_sidepath' AS sidepath,
