@@ -132,7 +132,7 @@ the built `detourRouting.js`.
 ## Radwege tracker (moved)
 
 The Radwegekonzept tracker (formerly `konzept.html`) moved to the BFS site repo in 2026-12
-(`LeonhardFeiner/bfs`, `werkzeuge/radwegekonzept/`, history included) and is served at
+(`bfschweitenkirchen/website`, `werkzeuge/radwegekonzept/`, history included) and is served at
 https://www.bfschweitenkirchen.de/radwegekonzept/. `/konzept` here forwards there
 (`PAGE_REDIRECTS`; on Hetzner a 301 in `hetzner.htaccess`). Its line extraction still reads this
 repo's database and `routing/cache/places-de.json`.

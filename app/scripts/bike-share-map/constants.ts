@@ -106,7 +106,7 @@ export const DETOUR_DIR = 'detour'
 /**
  * Radwege tracker: every route of the Schweitenkirchen Radwegekonzept and its documented
  * progress. Until 2026-12 it was built here (konzept.html); since then it lives in the BFS site
- * repo (LeonhardFeiner/bfs, werkzeuge/radwegekonzept/) and /konzept forwards there.
+ * repo (bfschweitenkirchen/website, werkzeuge/radwegekonzept/) and /konzept forwards there.
  */
 export const RADWEGEKONZEPT_URL = 'https://www.bfschweitenkirchen.de/radwegekonzept/'
 
