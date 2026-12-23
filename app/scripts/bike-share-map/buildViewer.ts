@@ -28,7 +28,6 @@ import {
   DETOUR_DIR,
   DETOUR_PAGE_STEM,
   PAGE_REDIRECTS,
-  RADWEGE_PAGE_STEM,
   STATION_AREAS_PAGE_STEM,
   VIEWER_SOURCE_REPO_URL,
 } from './constants'
@@ -52,8 +51,6 @@ import { legalPageHtml } from './legalPage'
 import { methodologyPageHtml } from './methodologyPage'
 import { minifyInlineScripts } from './minifyPageHtml'
 import { notFoundPageHtml } from './notFoundPage'
-import { loadRadwegeData } from './radwegeData'
-import { radwegePageHtml } from './radwegePage'
 import { buildRegionContextIndexes, type DemographicsRow } from './regionContextIndexes'
 import { buildRegionIndex, computeLazyDarstellungPresence } from './regionNavigation'
 import { writeSiteIcons } from './siteIcon'
@@ -585,26 +582,13 @@ if (detourLandkreise.length) {
   )
 }
 
-// Radwege tracker (see RADWEGE_PAGE_STEM): routes + lines from radwege/.
-{
-  const dataPath = join(viewerDir, `${RADWEGE_PAGE_STEM}.json`)
-  const radwege = loadRadwegeData()
-  writeFileSync(dataPath, JSON.stringify(radwege))
-  writeFileSync(
-    join(viewerDir, `${RADWEGE_PAGE_STEM}.html`),
-    radwegePageHtml({
-      dataHref: `./${RADWEGE_PAGE_STEM}.json?v=${contentHash([dataPath])}`,
-      projectLead: PROJECT_LEAD,
-      konzeptUrl: radwege.sources.konzeptseite,
-    }),
-    'utf8',
-  )
-  process.stdout.write(`Radwege tracker: ${viewerDir}/${RADWEGE_PAGE_STEM}.html\n`)
-}
+// The Radwege tracker moved to the BFS site (2026-12, RADWEGEKONZEPT_URL): its old data file goes,
+// so the data branch and the deploy stop carrying it. konzept.html becomes a redirect below.
+rmSync(join(viewerDir, 'konzept.json'), { force: true })
 
 // Old page names (PAGE_REDIRECTS) forward to the current ones, query and hash included.
 for (const [oldStem, stem] of Object.entries(PAGE_REDIRECTS)) {
-  const target = `./${stem}.html`
+  const target = /^https?:\/\//.test(stem) ? stem : `./${stem}.html`
   writeFileSync(
     join(viewerDir, `${oldStem}.html`),
     `<!doctype html>
@@ -616,7 +600,7 @@ for (const [oldStem, stem] of Object.entries(PAGE_REDIRECTS)) {
 <script>location.replace(${JSON.stringify(target)} + location.search + location.hash)</script>
 <meta http-equiv="refresh" content="0; url=${target}" />
 </head>
-<body><p>Die Seite ist umgezogen: <a href="${target}">${target.slice(2)}</a></p></body>
+<body><p>Die Seite ist umgezogen: <a href="${target}">${target.replace(/^\.\//, '')}</a></p></body>
 </html>
 `,
     'utf8',
@@ -721,7 +705,6 @@ for (const page of [
   'impressum.html',
   `${STATION_AREAS_PAGE_STEM}.html`,
   `${DETOUR_PAGE_STEM}.html`,
-  `${RADWEGE_PAGE_STEM}.html`,
 ]) {
   const path = join(viewerDir, page)
   if (!existsSync(path)) continue

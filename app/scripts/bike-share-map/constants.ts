@@ -104,16 +104,18 @@ export const DETOUR_PAGE_STEM = 'umweg'
 export const DETOUR_DIR = 'detour'
 
 /**
- * Radwege tracker (radwegePage.ts), served at /konzept: every route of the Schweitenkirchen
- * Radwegekonzept and its documented progress. Its data file uses the same stem.
+ * Radwege tracker: every route of the Schweitenkirchen Radwegekonzept and its documented
+ * progress. Until 2026-12 it was built here (konzept.html); since then it lives in the BFS site
+ * repo (LeonhardFeiner/bfs, werkzeuge/radwegekonzept/) and /konzept forwards there.
  */
-export const RADWEGE_PAGE_STEM = 'konzept'
+export const RADWEGEKONZEPT_URL = 'https://www.bfschweitenkirchen.de/radwegekonzept/'
 
 /**
- * Former page names → current stem. buildViewer writes a small redirect page under each old
- * name, keeping query and hash, so links and QR codes already handed out keep working.
+ * Former page names → current stem, or an absolute URL for a page that moved off this site.
+ * buildViewer writes a small redirect page under each old name, keeping query and hash, so links
+ * and QR codes already handed out keep working.
  */
-export const PAGE_REDIRECTS: Readonly<Record<string, string>> = {}
+export const PAGE_REDIRECTS: Readonly<Record<string, string>> = { konzept: RADWEGEKONZEPT_URL }
 
 /**
  * Unlisted local pages the region card offers under "Weitere Auswertungen", only for the regions
@@ -130,7 +132,7 @@ export const LOCAL_PAGES: ReadonlyArray<{
   {
     id: 'region-detail-radwege',
     regionIds: ['relation/396557'], // Schweitenkirchen
-    href: `./${RADWEGE_PAGE_STEM}.html`,
+    href: RADWEGEKONZEPT_URL,
     label: 'Radwegekonzept: was daraus geworden ist',
     title:
       'Jede Trasse des Radwegekonzepts der Gemeinde mit den öffentlich dokumentierten Schritten und Quellen',

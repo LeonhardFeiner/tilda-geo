@@ -9,11 +9,11 @@ if not errorlevel 1 goto win
 echo Kein passendes Python gefunden. In WSL im Ordner starten: python3 serve.py
 goto end
 :wsl
-start "" cmd /c "ping -n 4 127.0.0.1 >nul & start http://localhost:8000/konzept"
+start "" cmd /c "ping -n 4 127.0.0.1 >nul & start http://localhost:8000/"
 wsl python3 serve.py --no-browser
 goto end
 :win
-start "" cmd /c "ping -n 4 127.0.0.1 >nul & start http://localhost:8000/konzept"
+start "" cmd /c "ping -n 4 127.0.0.1 >nul & start http://localhost:8000/"
 python serve.py --no-browser
 :end
 pause

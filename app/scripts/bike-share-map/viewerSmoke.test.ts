@@ -990,7 +990,7 @@ describe('viewer smoke test (page from source, jsdom)', () => {
       const more = p.q('#region-detail-pages')
       expect(more.textContent).toContain('Weitere Auswertungen')
       expect(more.querySelector('#region-detail-radwege')?.getAttribute('href')).toBe(
-        './konzept.html',
+        'https://www.bfschweitenkirchen.de/radwegekonzept/',
       )
       expect(more.querySelector('#region-detail-stations')).toBeTruthy()
       p.close()
